@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tato.ai · Real-world video data for AI labs</title>
+<meta name="description" content="Request a sample of real-world video from Brazilian operations: workshops, kitchens, warehouses, construction and driving. Consented, anonymized and licensed for training.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--w:#f5f5f3;--g1:#a1a1a0;--g2:#6b6b6a;--line:#1f1f1e;--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#000;color:var(--w);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo .wm{height:20px;width:auto;display:block}
+.nav-r{display:flex;gap:18px;align-items:center;font-size:14px}
+.nav-r a.home{opacity:.75}.nav-r a.home:hover{opacity:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:7px;font:500 14px var(--sans);border:1px solid transparent;cursor:pointer;transition:opacity .15s}
+.b:hover{opacity:.88}
+.b-white{background:#fff;color:var(--ink)}
+.b-big{height:46px;padding:0 20px;font-size:15px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.tag::before{content:"";width:0;height:0;border-top:7px solid var(--g1);border-left:7px solid transparent}
+.hero{padding:120px 0 72px;text-align:center}
+.hero h1{font-weight:400;font-size:clamp(40px,5vw,68px);letter-spacing:-.035em;line-height:1.06;max-width:900px;margin:22px auto 0}
+.hero p{max-width:640px;margin:22px auto 34px;color:#d6d6d4;font-size:18px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:24px 0 110px}
+.spec{background:#000;padding:28px 26px}
+.spec b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
+.spec p{color:#bdbdbb;font-size:15px}
+.k{font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;padding-bottom:130px;border-top:1px solid var(--line);padding-top:90px}
+.split h2{font-weight:400;font-size:clamp(32px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-top:18px}
+.split .lead{color:#d6d6d4;margin-top:18px}
+.steps{list-style:none;margin-top:34px;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;color:#d6d6d4;font-size:15.5px}
+.steps li span{font:400 12px var(--mono);color:var(--g2);padding-top:3px}
+.steps li b{color:var(--w);font-weight:500}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+form .full{grid-column:1/-1}
+label.lbl{grid-column:1/-1;font:400 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g2);margin-top:8px}
+input,select,textarea{width:100%;font:400 15px var(--sans);color:var(--w);background:#0f0f0e;border:1px solid #262625;border-radius:8px;padding:13px 14px;outline:none}
+input::placeholder,textarea::placeholder{color:#5e5e5d}
+input:focus,select:focus,textarea:focus{border-color:#5a5a58}
+textarea{min-height:110px;resize:vertical}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:8px 13px;border:1px solid #2c2c2b;border-radius:999px;font-size:14px;color:#cfcfcd;transition:background .15s,border-color .15s}
+.chips input:checked+span{background:#fff;color:var(--ink);border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.f-foot{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}
+.f-foot .b{width:100%}
+.status{font-size:13px;color:var(--g2);text-align:center;min-height:18px}
+.err{font-size:13px;color:#ff8a80}
+footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--g2);font-size:13.5px}
+@media(max-width:860px){.specs{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:40px}form{grid-template-columns:1fr}.hero{padding-top:80px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="/" aria-label="tato.ai home"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="tato.ai"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
+  <div class="nav-r"><a class="home" href="/">Home</a><a class="b b-white" href="#request">Request a sample</a></div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="tag">For AI &amp; robotics labs</span>
+    <h1>Real-world video from Brazil, ready for training.</h1>
+    <p>Workshops, kitchens, warehouses, construction sites and roads: environments that aren't on the internet. Sourced through contracts with operating companies, consented and anonymized.</p>
+    <a class="b b-big b-white" href="#request">Request a sample ›</a>
+  </section>
+
+  <section class="wrap">
+    <div class="specs">
+      <div class="spec"><span class="k">Viewpoints</span><b>First-person, fixed, vehicle</b><p>Head or chest-mounted, overhead workstation cameras and dashcams.</p></div>
+      <div class="spec"><span class="k">Environments</span><b>Professional operations</b><p>Auto repair, commercial kitchens, warehousing, construction, field service, fleets.</p></div>
+      <div class="spec"><span class="k">Delivery</span><b>MP4 + per-clip manifest</b><p>1080p or higher, task metadata, labels in your schema when needed.</p></div>
+      <div class="spec"><span class="k">Rights</span><b>Consent per participant</b><p>Company contract plus individual consent; commercial license for training and evaluation.</p></div>
+      <div class="spec"><span class="k">Privacy</span><b>Anonymized before delivery</b><p>Faces, license plates, screens and documents blurred.</p></div>
+      <div class="spec"><span class="k">Licensing</span><b>Batch or ongoing</b><p>Non-exclusive or exclusive, by batch or continuous volume.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap split" id="request">
+    <div>
+      <span class="tag">Request a sample</span>
+      <h2>Tell us what your models are missing.</h2>
+      <p class="lead">We reply within two business days with what we can source, a sample plan and timelines.</p>
+      <ol class="steps">
+        <li><span>01</span><div><b>Scope.</b> Tasks, environments, viewpoints and volume you need.</div></li>
+        <li><span>02</span><div><b>Sample.</b> A short batch against your spec, so you can check quality and fit.</div></li>
+        <li><span>03</span><div><b>Collection.</b> Capture through partner operations, review and anonymization.</div></li>
+        <li><span>04</span><div><b>Delivery.</b> Clips, manifests and labels in your format, under a clear license.</div></li>
+      </ol>
+    </div>
+    <form id="form" novalidate>
+      <input name="name" placeholder="Name" required autocomplete="name" aria-label="Name">
+      <input name="company" placeholder="Company / lab" required autocomplete="organization" aria-label="Company or lab">
+      <input class="full" name="email" type="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
+      <label class="lbl">Focus</label>
+      <div class="chips" role="group" aria-label="Focus">
+        <label><input type="checkbox" name="focus" value="Robotics & manipulation"><span>Robotics &amp; manipulation</span></label>
+        <label><input type="checkbox" name="focus" value="World models"><span>World models</span></label>
+        <label><input type="checkbox" name="focus" value="Autonomous driving"><span>Autonomous driving</span></label>
+        <label><input type="checkbox" name="focus" value="Computer vision"><span>Computer vision</span></label>
+      </div>
+      <label class="lbl">Environments of interest</label>
+      <div class="chips" role="group" aria-label="Environments of interest">
+        <label><input type="checkbox" name="env" value="Workshops"><span>Workshops</span></label>
+        <label><input type="checkbox" name="env" value="Commercial kitchens"><span>Commercial kitchens</span></label>
+        <label><input type="checkbox" name="env" value="Warehouses"><span>Warehouses</span></label>
+        <label><input type="checkbox" name="env" value="Construction"><span>Construction</span></label>
+        <label><input type="checkbox" name="env" value="Field service"><span>Field service</span></label>
+        <label><input type="checkbox" name="env" value="Driving"><span>Driving</span></label>
+        <label><input type="checkbox" name="env" value="Manufacturing"><span>Manufacturing</span></label>
+      </div>
+      <select name="volume" aria-label="Volume needed">
+        <option value="">Volume needed</option><option>Sample only</option><option>Under 100 hours</option><option>100–1,000 hours</option><option>1,000+ hours</option>
+      </select>
+      <select name="timeline" aria-label="Timeline">
+        <option value="">Timeline</option><option>This month</option><option>Next quarter</option><option>Exploring</option>
+      </select>
+      <textarea class="full" name="msg" placeholder="Tasks, viewpoint (head/chest), resolution, labels or anything else that matters" aria-label="Details"></textarea>
+      <div class="f-foot">
+        <button class="b b-big b-white" type="submit">Send request ›</button>
+        <span class="err" id="err" role="alert"></span>
+        <span class="status" id="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 tato.ai · Rio de Janeiro, Brazil</span>
+  <a href="mailto:miguelkleinwork@gmail.com">miguelkleinwork@gmail.com</a>
+</footer>
+
+<script>
+(function(){
+  const EMAIL='miguelkleinwork@gmail.com';
+  const f=document.getElementById('form'),err=document.getElementById('err'),st=document.getElementById('status');
+  f.addEventListener('input',()=>{err.textContent='';});
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=new FormData(f);
+    if(!d.get('name')||!d.get('company')||!d.get('email')){err.textContent='Please add your name, company and work email.';return;}
+    if(!f.email.checkValidity()){err.textContent='Please enter a valid email.';return;}
+    const body=`Name: ${d.get('name')}\nCompany: ${d.get('company')}\nEmail: ${d.get('email')}\nFocus: ${d.getAll('focus').join(', ')||'-'}\nEnvironments: ${d.getAll('env').join(', ')||'-'}\nVolume: ${d.get('volume')||'-'}\nTimeline: ${d.get('timeline')||'-'}\n\n${d.get('msg')||''}`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Sample request: '+d.get('company'))+'&body='+encodeURIComponent(body);
+    st.textContent='Opening your email app…';
+  });
+})();
+</script>
+</body>
+</html>
