@@ -197,7 +197,7 @@ footer nav a:hover{color:var(--w)}
     <span class="tag">Empresas</span>
     <h2>Seu vídeo parado vale dinheiro.</h2>
     <p>Câmeras de frota, de segurança ou em primeira pessoa. A gente anonimiza, organiza e licencia. Você recebe a cada entrega.</p>
-    <a class="b b-big b-white" href="#contato">Para empresas <span class="chev">›</span></a>
+    <a class="b b-big b-white" href="#contato" data-perfil="empresa">Para empresas <span class="chev">›</span></a>
     <div class="facts">
       <div><b>R$ 0</b>Custo de entrada</div>
       <div><b>1–2 semanas</b>Para avaliar uma amostra</div>
@@ -212,7 +212,7 @@ footer nav a:hover{color:var(--w)}
     <span class="tag">Laboratórios</span>
     <h2>Dados que não estão na internet.</h2>
     <p>Oficinas, cozinhas, armazéns, obras e estradas do Brasil. Primeira pessoa, câmeras fixas e veiculares, com rótulos no formato que você precisa.</p>
-    <a class="b b-big b-white" href="#contato">Para laboratórios <span class="chev">›</span></a>
+    <a class="b b-big b-white" href="#contato" data-perfil="lab">Para laboratórios <span class="chev">›</span></a>
     <div class="facts">
       <div><b>Até 4K</b>MP4 com manifesto por clipe</div>
       <div><b>Por participante</b>Termo de consentimento</div>
@@ -253,9 +253,9 @@ footer nav a:hover{color:var(--w)}
     <input name="nome" placeholder="Nome" required autocomplete="name">
     <input name="empresa" placeholder="Empresa" required autocomplete="organization">
     <input class="full" name="email" type="email" placeholder="E-mail de trabalho" required autocomplete="email">
-    <select name="perfil"><option>Sou uma empresa</option><option>Sou um laboratório</option><option>Outro</option></select>
+    <select name="perfil" id="perfilSel"><option value="empresa">Sou uma empresa</option><option value="lab">Sou um laboratório</option><option value="outro">Outro</option></select>
     <select name="setor" id="setorSel"></select>
-    <textarea class="full" name="msg" placeholder="O que vocês gravam hoje? Quantas câmeras, que tipo de trabalho"></textarea>
+    <textarea class="full" name="msg" id="msgTa"></textarea>
     <div class="f-foot"><button class="b b-big b-white" type="submit">Enviar <span class="chev">›</span></button><span class="status" id="status"></span></div>
   </form>
 </section>
@@ -392,7 +392,21 @@ footer nav a:hover{color:var(--w)}
   $$('.fade').forEach(el=>fo.observe(el));
 
   // form
-  function fillSetor(){const v=$('#setorSel').selectedIndex;$('#setorSel').innerHTML='<option value="">'+tr('Setor')+'</option>'+S.map(s=>'<option value="'+s.t+'">'+sname(s)+'</option>').join('')+'<option>'+tr('Outro')+'</option>';if(v>0)$('#setorSel').selectedIndex=v;}
+  const LAB={pt:{h:'Foco',o:['Robótica e manipulação','Modelos de mundo','Direção autônoma','Visão computacional','Outro'],m:'Que tipo de dado vocês procuram? Volume, formato, setores de interesse'},
+             en:{h:'Focus',o:['Robotics & manipulation','World models','Autonomous driving','Computer vision','Other'],m:'What data are you looking for? Volume, format, sectors of interest'}};
+  const COMP={pt:'O que vocês gravam hoje? Quantas câmeras, que tipo de trabalho',en:'What do you record today? How many cameras, what kind of work'};
+  const OTH={pt:'Conte um pouco sobre você e o que procura',en:'Tell us a bit about you and what you’re looking for'};
+  let lastPerfil=null;
+  function fillSetor(){
+    const sel=$('#setorSel'),pf=$('#perfilSel').value,keep=pf===lastPerfil?sel.selectedIndex:0;
+    if(pf==='lab'){const L=LAB[lang];sel.innerHTML='<option value="">'+L.h+'</option>'+L.o.map((o,i)=>'<option value="'+LAB.pt.o[i]+'">'+o+'</option>').join('');}
+    else{sel.innerHTML='<option value="">'+tr('Setor')+'</option>'+S.map(s=>'<option value="'+s.t+'">'+sname(s)+'</option>').join('')+'<option value="Outro">'+tr('Outro')+'</option>';}
+    if(keep>0)sel.selectedIndex=keep;
+    $('#msgTa').setAttribute('placeholder',(pf==='lab'?LAB[lang].m:pf==='outro'?OTH[lang]:COMP[lang]));
+    lastPerfil=pf;
+  }
+  $('#perfilSel').addEventListener('change',fillSetor);
+  $$('[data-perfil]').forEach(a=>a.addEventListener('click',()=>{$('#perfilSel').value=a.dataset.perfil;fillSetor();}));
   function setLang(l){
     lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';
     tnodes.forEach(([n,t])=>{n.nodeValue=n.nodeValue.replace(l==='en'?t:EN[t],l==='en'?EN[t]:t);});
@@ -409,7 +423,7 @@ footer nav a:hover{color:var(--w)}
   setLang(saved||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en'));
   $('#form').addEventListener('submit',e=>{
     e.preventDefault();const d=new FormData(e.target);
-    const body=`Nome: ${d.get('nome')}\nEmpresa: ${d.get('empresa')}\nE-mail: ${d.get('email')}\nPerfil: ${d.get('perfil')}\nSetor: ${d.get('setor')}\n\n${d.get('msg')||''}`;
+    const body=`Nome: ${d.get('nome')}\nEmpresa: ${d.get('empresa')}\nE-mail: ${d.get('email')}\nPerfil: ${$('#perfilSel').selectedOptions[0].text}\n${$('#perfilSel').value==='lab'?'Foco':'Setor'}: ${d.get('setor')}\n\n${d.get('msg')||''}`;
     location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('tato.ai: '+d.get('empresa'))+'&body='+encodeURIComponent(body);
     $('#status').textContent=lang==='en'?'Opening your email...':'Abrindo seu e-mail...';
   });
