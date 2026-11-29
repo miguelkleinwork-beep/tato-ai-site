@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tato.ai · Vídeo do mundo real para IA</title>
+<meta name="description" content="A Tato transforma o vídeo de operações reais em dados de treino para laboratórios de IA e robótica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--w:#f5f5f3;--g1:#a1a1a0;--g2:#6b6b6a;--g3:#2a2a29;--rec:#ff3b30;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:#000;color:var(--w);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+video{display:block}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff;color:var(--ink);transition:background .3s,color .3s}
+.nav.dark{background:rgba(0,0,0,.72);color:var(--w);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-l{display:flex;align-items:center;gap:34px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px;letter-spacing:-.04em}
+.logo .wm{height:20px;width:auto;display:block}
+.links{display:flex;gap:26px;font-size:14px;font-weight:450}
+.links a{opacity:.85}.links a:hover{opacity:1}
+.nav-r{display:flex;gap:10px;align-items:center}
+.lang{display:flex;height:38px;padding:3px;border:1px solid #e3e3e1;border-radius:8px}
+.nav.dark .lang{border-color:#333}
+.lang button{font:500 12.5px var(--sans);letter-spacing:.02em;padding:0 10px;border:0;border-radius:5px;background:transparent;color:inherit;opacity:.55;cursor:pointer}
+.lang button[aria-pressed=true]{opacity:1;background:#f0f0ee}
+.nav.dark .lang button[aria-pressed=true]{background:#262625}
+.b{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:7px;font:500 14px var(--sans);border:1px solid transparent;cursor:pointer;transition:opacity .15s,background .15s}
+.b:hover{opacity:.88}
+.b-dark{background:var(--ink);color:#fff}
+.nav.dark .b-dark{background:#fff;color:var(--ink)}
+.b-line{border-color:#e3e3e1;color:inherit;background:transparent}
+.nav.dark .b-line{border-color:#333}
+.b-big{height:46px;padding:0 20px;font-size:15px;border-radius:8px}
+.b-white{background:#fff;color:var(--ink)}
+.b-ghost{border-color:#333;color:var(--w)}
+.chev{font-size:12px;opacity:.7}
+
+/* hero */
+.hero-wrap{background:#fff;padding:64px 12px 12px}
+.hero{position:relative;height:calc(100vh - 76px);min-height:560px;border-radius:12px;overflow:hidden;background:#111}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52)}
+.hero-fb{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 40%,#2c2c2a,#0c0c0b)}
+.hero-c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.hero h1{font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1.08;letter-spacing:-.035em;max-width:1100px;color:#fff}
+.hero-foot{position:absolute;z-index:2;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:end;color:#fff;font-size:13px}
+.rec{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.rec i{width:7px;height:7px;border-radius:50%;background:var(--rec);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.2}}
+.scroll{display:flex;align-items:center;gap:12px;opacity:.9}
+.scroll span{width:30px;height:30px;border:1px solid rgba(255,255,255,.5);border-radius:6px;display:grid;place-items:center;font-size:13px}
+
+/* statement */
+.statement{padding:200px 24px 120px;text-align:center}
+.statement h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.statement p{max-width:900px;margin:22px auto 0;font-size:clamp(17px,1.4vw,19px);color:var(--w)}
+.statement p .w{transition:opacity .25s;opacity:.22}
+.statement p .w.on{opacity:1}
+
+/* chapter */
+.chapter{padding:110px 24px 120px;text-align:center}
+.stage{height:340px;perspective:1300px;display:flex;align-items:center;justify-content:center;margin-bottom:46px}
+.stack{position:relative;width:min(380px,74vw);aspect-ratio:16/10;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(8deg);transition:transform .1s linear}
+.layer{position:absolute;inset:0;border-radius:12px;border:1px solid rgba(255,255,255,.75);overflow:hidden}
+.layer.back{transform:translateZ(-110px) translateX(-60px);background:rgba(0,0,0,.4)}
+.layer.mid{transform:translateZ(0);border-color:rgba(255,255,255,.25);background:#1a1a19}
+.layer.mid video,.layer.mid .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer.mid .fb{background:linear-gradient(135deg,#3b4350,#1b1d22)}
+.layer.front{transform:translateZ(90px) translateX(54px);background:transparent}
+.layer svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:22px}
+.tag::before{content:"";width:0;height:0;border-top:7px solid var(--g1);border-left:7px solid transparent}
+.chapter h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.chapter p{max-width:760px;margin:16px auto 30px;color:#d6d6d4;font-size:17px}
+.facts{display:flex;justify-content:center;gap:40px;margin-top:54px;flex-wrap:wrap;font:400 12.5px var(--mono);color:var(--g2);letter-spacing:.04em;text-transform:uppercase}
+.facts b{display:block;font:400 22px var(--sans);letter-spacing:-.02em;color:var(--w);text-transform:none;margin-bottom:4px}
+
+/* sectors */
+.sectors{padding:110px 0 120px;text-align:center}
+.sectors h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1;padding:0 24px}
+.sectors>p{max-width:620px;margin:16px auto 52px;color:#d6d6d4;padding:0 24px}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 24px;max-width:1360px;margin:0 auto}
+.tile{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#151514;text-align:left;cursor:default}
+.tile video,.tile .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .fb{background:linear-gradient(160deg,#262624,#0f0f0e)}
+.tile video{opacity:.75;transition:opacity .4s,transform .8s}
+.tile:hover video{opacity:1;transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8))}
+.tile-t{position:absolute;z-index:2;left:18px;right:18px;bottom:16px}
+.tile-t strong{display:block;font-weight:500;font-size:19px;letter-spacing:-.02em}
+.tile-t span{font:400 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+
+/* numbers */
+.numbers{padding:100px 24px 120px;border-top:1px solid #1c1c1b}
+.nums{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.num{padding:28px 0 0;border-top:1px solid #2a2a29}
+.num b{display:block;font-weight:400;font-size:clamp(40px,4vw,56px);letter-spacing:-.04em;line-height:1}
+.num p{margin:14px 0 14px;color:#bdbdbb;font-size:15.5px;max-width:320px}
+.num a{font:400 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g2)}
+.num a:hover{color:var(--w)}
+.numbers .tag{display:flex;justify-content:center;margin-bottom:40px}
+
+/* cta */
+.cta{padding:150px 24px 150px;text-align:center;border-top:1px solid #1c1c1b}
+.cta h2{font-weight:400;font-size:clamp(40px,4.8vw,64px);letter-spacing:-.035em;line-height:1.05}
+.cta p{color:#d6d6d4;margin:18px auto 34px;max-width:560px}
+.cta-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+form{max-width:640px;margin:56px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;font:400 15px var(--sans);color:var(--w);background:#0f0f0e;border:1px solid #262625;border-radius:8px;padding:13px 14px;outline:none}
+input::placeholder,textarea::placeholder{color:#5e5e5d}
+input:focus,select:focus,textarea:focus{border-color:#5a5a58}
+textarea{min-height:90px;resize:vertical}
+.f-foot{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+.status{font-size:13px;color:var(--g2)}
+
+footer{border-top:1px solid #1c1c1b;padding:40px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--g2);font-size:13.5px}
+footer .logo{color:var(--w)}
+footer .logo .wm{height:17px}
+footer nav{display:flex;gap:22px}
+footer nav a:hover{color:var(--w)}
+
+.fade{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.fade.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .links{display:none}
+  .rail{grid-template-columns:repeat(2,1fr)}
+  .nums{grid-template-columns:1fr}
+  .stage{height:260px}
+}
+@media(max-width:560px){
+  .lang button{padding:0 8px}
+  .hero-wrap{padding:64px 8px 8px}
+  .hero{height:calc(100svh - 72px)}
+  .statement{padding:130px 22px 80px}
+  .chapter,.sectors,.numbers{padding-top:80px;padding-bottom:90px}
+  form{grid-template-columns:1fr}
+  .facts{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}.statement p .w{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-l">
+    <a class="logo" href="#top" aria-label="tato.ai">
+      <svg class="wm" viewBox="0 0 150 40" role="img" aria-label="tato.ai"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg>
+    </a>
+    <nav class="links">
+      <a href="#empresas">Empresas</a>
+      <a href="#laboratorios">Laboratórios</a>
+      <a href="#setores">Setores</a>
+      <a href="#privacidade">Privacidade</a>
+    </nav>
+  </div>
+  <div class="nav-r">
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <a class="b b-dark" href="#contato">Começar</a>
+  </div>
+</header>
+
+<div class="hero-wrap" id="top">
+  <section class="hero" aria-label="Apresentação">
+    <div class="hero-fb"></div>
+    <video class="on" muted playsinline preload="auto"></video>
+    <video muted playsinline preload="auto"></video>
+    <div class="hero-c">
+      <h1>A próxima geração de IA aprende vendo o mundo real.</h1>
+    </div>
+    <div class="hero-foot">
+      <span class="rec"><i></i><span id="heroLabel">Oficina · 1ª pessoa</span></span>
+      <a class="scroll" href="#manifesto">Role para ver <span>↓</span></a>
+    </div>
+  </section>
+</div>
+
+<section class="statement" id="manifesto">
+  <h2 class="fade">Robôs não aprendem com texto.</h2>
+  <p id="reveal">Eles aprendem vendo gente trabalhar. A Tato transforma o vídeo de operações reais em dados de treino para laboratórios de IA e robótica, com anonimização, consentimento e contrato. Você não paga nada.</p>
+</section>
+
+<section class="chapter" id="empresas">
+  <div class="stage fade"><div class="stack" data-src="35731170/15143848_640_360_60fps.mp4"></div></div>
+  <div class="fade">
+    <span class="tag">Empresas</span>
+    <h2>Seu vídeo parado vale dinheiro.</h2>
+    <p>Câmeras de frota, de segurança ou em primeira pessoa. A gente anonimiza, organiza e licencia. Você recebe a cada entrega.</p>
+    <a class="b b-big b-white" href="#contato">Para empresas <span class="chev">›</span></a>
+    <div class="facts">
+      <div><b>R$ 0</b>Custo de entrada</div>
+      <div><b>1–2 semanas</b>Para avaliar uma amostra</div>
+      <div><b>Sem exclusividade</b>Você decide o que entra</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="laboratorios">
+  <div class="stage fade"><div class="stack" data-src="8469674/8469674-sd_640_360_25fps.mp4" data-dir="1"></div></div>
+  <div class="fade">
+    <span class="tag">Laboratórios</span>
+    <h2>Dados que não estão na internet.</h2>
+    <p>Oficinas, cozinhas, armazéns, obras e estradas do Brasil. Primeira pessoa, câmeras fixas e veiculares, com rótulos no formato que você precisa.</p>
+    <a class="b b-big b-white" href="#contato">Para laboratórios <span class="chev">›</span></a>
+    <div class="facts">
+      <div><b>Até 4K</b>MP4 com manifesto por clipe</div>
+      <div><b>Por participante</b>Termo de consentimento</div>
+      <div><b>Comercial</b>Licença para treino e avaliação</div>
+    </div>
+  </div>
+</section>
+
+<section class="sectors" id="setores">
+  <span class="tag fade">Setores</span>
+  <h2 class="fade">Onde tem trabalho, tem dado.</h2>
+  <p class="fade">Qualquer operação com pessoas, mãos ou veículos.</p>
+  <div class="rail fade" id="rail"></div>
+</section>
+
+<section class="chapter" id="privacidade">
+  <div class="stage fade"><div class="stack" data-src="6169088/6169088-sd_640_360_25fps.mp4" data-blur="1"></div></div>
+  <div class="fade">
+    <span class="tag">Privacidade</span>
+    <h2>Ninguém aparece sem saber.</h2>
+    <p>Rostos, placas e telas são borrados antes de qualquer envio. Cada pessoa assina um termo e pode sair quando quiser. O uso é restrito a treinar modelos, nunca a identificar ou avaliar quem aparece.</p>
+  </div>
+</section>
+
+<section class="numbers">
+  <span class="tag">Mercado</span>
+  <div class="nums fade">
+    <div class="num"><b>US$ 3 bi+</b><p>em gastos estimados da indústria com dados de robótica nos próximos dois anos.</p><a href="https://www.bvp.com/atlas/bessemer-predicts-robotics-and-physical-ai" target="_blank" rel="noopener">Bessemer Venture Partners ↗</a></div>
+    <div class="num"><b>US$ 7+</b><p>por hora de vídeo bruto de trabalho em primeira pessoa, em 2026.</p><a href="https://origindatapartners.com/guides/video-data-prices-tracker" target="_blank" rel="noopener">Origin Data Partners ↗</a></div>
+    <div class="num"><b>~1 mi h</b><p>de vídeo em primeira pessoa: a escala que a indústria busca para treinar robôs.</p><a href="https://sequoiacap.com/podcast/inside-the-robot-data-factory-how-mecka-sensorizes-humans-to-train-robots" target="_blank" rel="noopener">Sequoia Capital ↗</a></div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <h2 class="fade">Vamos conversar.</h2>
+  <p class="fade">Conte o que sua operação grava, ou poderia gravar. Respondemos em até dois dias úteis.</p>
+  <form id="form" class="fade">
+    <input name="nome" placeholder="Nome" required autocomplete="name">
+    <input name="empresa" placeholder="Empresa" required autocomplete="organization">
+    <input class="full" name="email" type="email" placeholder="E-mail de trabalho" required autocomplete="email">
+    <select name="perfil"><option>Sou uma empresa</option><option>Sou um laboratório</option><option>Outro</option></select>
+    <select name="setor" id="setorSel"></select>
+    <textarea class="full" name="msg" placeholder="O que vocês gravam hoje? Quantas câmeras, que tipo de trabalho"></textarea>
+    <div class="f-foot"><button class="b b-big b-white" type="submit">Enviar <span class="chev">›</span></button><span class="status" id="status"></span></div>
+  </form>
+</section>
+
+<footer>
+  <a class="logo" href="#top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="tato.ai"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
+  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios</a><a href="#privacidade">Privacidade</a><a href="mailto:miguelkleinwork@gmail.com">Contato</a></nav>
+  <span>© 2026 tato.ai · Rio de Janeiro · Vídeos ilustrativos: Pexels</span>
+</footer>
+
+<script>
+(function(){
+  const EMAIL='miguelkleinwork@gmail.com';
+  const V='https://videos.pexels.com/video-files/';
+  const S=[
+    {t:'Frotas',k:'Câmera veicular',src:'35731170/15143848_640_360_60fps.mp4'},
+    {t:'Oficinas',k:'1ª pessoa',src:'8469674/8469674-sd_640_360_25fps.mp4'},
+    {t:'Armazéns',k:'Fixa ou 1ª pessoa',src:'6169088/6169088-sd_640_360_25fps.mp4'},
+    {t:'Cozinhas',k:'1ª pessoa',src:'10039842/10039842-sd_640_360_24fps.mp4'},
+    {t:'Lavanderias',k:'1ª pessoa',src:'7308220/7308220-sd_640_360_24fps.mp4'},
+    {t:'Construção',k:'1ª pessoa',src:'8488109/8488109-sd_640_360_30fps.mp4'},
+    {t:'Elétrica e campo',k:'1ª pessoa',src:'18780266/18780266-sd_640_360_30fps.mp4'},
+    {t:'Indústria',k:'Fixa ou 1ª pessoa',src:'30288953/12984263_640_360_25fps.mp4'}
+  ];
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hideOnErr=v=>v.addEventListener('error',()=>v.style.display='none');
+
+  // ---------- i18n ----------
+  const EN={'Empresas':'Companies','Laboratórios':'Labs','Setores':'Sectors','Privacidade':'Privacy','Começar':'Get started','Contato':'Contact','Mercado':'Market',
+  'A próxima geração de IA aprende vendo o mundo real.':'The next generation of AI learns by watching the real world.',
+  'Role para ver':'Scroll to explore','Robôs não aprendem com texto.':'Robots don’t learn from text.',
+  'Seu vídeo parado vale dinheiro.':'Your idle footage is worth money.',
+  'Câmeras de frota, de segurança ou em primeira pessoa. A gente anonimiza, organiza e licencia. Você recebe a cada entrega.':'Fleet, security or first-person cameras. We anonymize, organize and license it. You get paid with every delivery.',
+  'Para empresas':'For companies','R$ 0':'$0','Custo de entrada':'Upfront cost','1–2 semanas':'1–2 weeks','Para avaliar uma amostra':'To evaluate a sample','Sem exclusividade':'Non-exclusive','Você decide o que entra':'You choose what’s included',
+  'Dados que não estão na internet.':'Data that isn’t on the internet.',
+  'Oficinas, cozinhas, armazéns, obras e estradas do Brasil. Primeira pessoa, câmeras fixas e veiculares, com rótulos no formato que você precisa.':'Workshops, kitchens, warehouses, construction sites and roads across Brazil. First-person, fixed and vehicle cameras, labeled in the format you need.',
+  'Para laboratórios':'For labs','Até 4K':'Up to 4K','MP4 com manifesto por clipe':'MP4 with per-clip manifest','Por participante':'Per participant','Termo de consentimento':'Signed consent','Comercial':'Commercial','Licença para treino e avaliação':'Licensed for training and evaluation',
+  'Onde tem trabalho, tem dado.':'Wherever there’s work, there’s data.','Qualquer operação com pessoas, mãos ou veículos.':'Any operation with people, hands or vehicles.',
+  'Ninguém aparece sem saber.':'No one appears without knowing.',
+  'Rostos, placas e telas são borrados antes de qualquer envio. Cada pessoa assina um termo e pode sair quando quiser. O uso é restrito a treinar modelos, nunca a identificar ou avaliar quem aparece.':'Faces, plates and screens are blurred before anything leaves. Every person signs a consent form and can opt out at any time. Use is limited to training models, never to identify or evaluate anyone on camera.',
+  'US$ 3 bi+':'$3B+','US$ 7+':'$7+','~1 mi h':'~1M hrs',
+  'em gastos estimados da indústria com dados de robótica nos próximos dois anos.':'in estimated industry spend on robotics data over the next two years.',
+  'por hora de vídeo bruto de trabalho em primeira pessoa, em 2026.':'per hour of raw first-person work video in 2026.',
+  'de vídeo em primeira pessoa: a escala que a indústria busca para treinar robôs.':'of first-person video: the scale the industry is aiming for to train robots.',
+  'Vamos conversar.':'Let’s talk.','Conte o que sua operação grava, ou poderia gravar. Respondemos em até dois dias úteis.':'Tell us what your operation records, or could record. We reply within two business days.',
+  'Nome':'Name','Empresa':'Company','E-mail de trabalho':'Work email','Sou uma empresa':'I’m a company','Sou um laboratório':'I’m a lab','Outro':'Other','Setor':'Sector',
+  'O que vocês gravam hoje? Quantas câmeras, que tipo de trabalho':'What do you record today? How many cameras, what kind of work','Enviar':'Send',
+  '© 2026 tato.ai · Rio de Janeiro · Vídeos ilustrativos: Pexels':'© 2026 tato.ai · Rio de Janeiro, Brazil · Illustrative footage: Pexels'};
+  const SEN={'Frotas':['Fleets','Vehicle camera'],'Oficinas':['Workshops','First-person'],'Armazéns':['Warehouses','Fixed or first-person'],'Cozinhas':['Kitchens','First-person'],'Lavanderias':['Laundries','First-person'],'Construção':['Construction','First-person'],'Elétrica e campo':['Electrical & field','First-person'],'Indústria':['Manufacturing','Fixed or first-person']};
+  const REV={pt:'Eles aprendem vendo gente trabalhar. A Tato transforma o vídeo de operações reais em dados de treino para laboratórios de IA e robótica, com anonimização, consentimento e contrato. Você não paga nada.',
+    en:'They learn by watching people work. Tato turns footage from real operations into training data for AI and robotics labs, with anonymization, consent and contracts. You pay nothing.'};
+  let lang='pt';
+  const tnodes=[];
+  (function collect(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&EN[t]&&!n.parentElement.closest('script'))tnodes.push([n,t]);}})(document.body);
+  const phs=$$('[placeholder]').map(el=>[el,el.getAttribute('placeholder')]);
+  const tr=t=>lang==='en'&&EN[t]?EN[t]:t;
+  const sname=s=>lang==='en'?SEN[s.t][0]:s.t, skind=s=>lang==='en'?SEN[s.t][1]:s.k;
+
+  // hero: crossfade through sectors
+  const hv=$$('.hero video'), order=[1,0,2,3,5,7], lbl=$('#heroLabel');
+  let idx=0,cur=0;
+  hv.forEach(hideOnErr);
+  function load(v,i){v.src=V+S[order[i]].src;v.load();}
+  load(hv[0],0); hv[0].play().catch(()=>{});
+  if(!reduce){
+    load(hv[1],1);
+    setInterval(()=>{
+      idx=(idx+1)%order.length; const nxt=1-cur;
+      hv[nxt].currentTime=0; hv[nxt].play().catch(()=>{});
+      hv[nxt].classList.add('on'); hv[cur].classList.remove('on');
+      lbl.textContent=sname(S[order[idx]])+' · '+skind(S[order[idx]]);
+      const old=cur; cur=nxt;
+      setTimeout(()=>{hv[old].pause();load(hv[old],(idx+1)%order.length);},1300);
+    },5200);
+  }
+
+  // annotation SVGs
+  const wire=`<svg viewBox="0 0 160 100" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width=".35">
+    <rect x="18" y="30" width="34" height="38" stroke-dasharray="1.5 1.2"/><rect x="88" y="22" width="44" height="50"/>
+    <polyline points="30,62 38,52 44,46 50,40 56,37"/><polyline points="38,52 40,44 41,37"/><polyline points="44,46 48,40 49,33"/>
+    <g fill="#fff" stroke="none"><circle cx="30" cy="62" r=".9"/><circle cx="38" cy="52" r=".9"/><circle cx="44" cy="46" r=".9"/><circle cx="50" cy="40" r=".9"/><circle cx="56" cy="37" r=".9"/><circle cx="41" cy="37" r=".9"/><circle cx="49" cy="33" r=".9"/></g>
+    <path d="M132 30 H150" stroke-dasharray="1 1"/><path d="M52 66 H70 V84 H92" stroke-dasharray="1 1"/><path d="M8 12 C40 20 60 8 92 16 S140 10 154 18" opacity=".6"/>
+    <path d="M6 88 C30 80 52 92 80 86 S128 94 156 84" opacity=".6"/></svg>`;
+  const labels=`<svg viewBox="0 0 160 100" preserveAspectRatio="none" fill="#fff" font-family="Geist Mono,monospace" font-size="3.6">
+    <text x="120" y="12">mão.direita</text><text x="6" y="96">ferramenta 0.92</text><text x="110" y="92">t=00:14.2</text>
+    <g stroke="#fff" stroke-width=".35" fill="none"><path d="M118 10 H100 L94 20"/><path d="M40 93 L52 80"/></g></svg>`;
+  $$('.stack').forEach(st=>{
+    const blur=st.dataset.blur?'filter:blur(0px)':'';
+    st.innerHTML=`<div class="layer back">${wire}</div>
+      <div class="layer mid"><div class="fb"></div><video muted loop playsinline preload="none" src="${V+st.dataset.src}"></video></div>
+      <div class="layer front">${labels}</div>`;
+    hideOnErr(st.querySelector('video'));
+  });
+  // play stage videos when visible; rotate with scroll
+  const stacks=$$('.stack');
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause();}),{threshold:.2});
+  stacks.forEach(s=>vio.observe(s));
+  function tilt(){
+    const h=innerHeight;
+    stacks.forEach(s=>{
+      const r=s.getBoundingClientRect(); const p=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/(h/2)));
+      const d=s.dataset.dir?-1:1;
+      s.style.transform=`rotateY(${d*(-24+p*14)}deg) rotateX(${8+p*6}deg)`;
+    });
+  }
+
+  // word reveal
+  const rp=$('#reveal');let words=[];
+  function splitRev(){rp.innerHTML=REV[lang].split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');words=$$('#reveal .w');}
+  splitRev();
+  function reveal(){
+    const r=rp.getBoundingClientRect(); const h=innerHeight;
+    const p=Math.max(0,Math.min(1,(h*.85-r.top)/(h*.5)));
+    const n=Math.round(p*words.length); words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+
+  // nav color
+  const nav=$('#nav'), heroEl=$('.hero');
+  function navc(){nav.classList.toggle('dark',heroEl.getBoundingClientRect().bottom<64);}
+
+  function onScroll(){navc();reveal();if(!reduce)tilt();}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  // sector rail
+  $('#rail').innerHTML=S.map(s=>`<div class="tile"><div class="fb"></div><video muted loop playsinline preload="metadata" src="${V+s.src}#t=1"></video><div class="tile-t"><strong data-s="${s.t}">${s.t}</strong><span>${s.k}</span></div></div>`).join('');
+  const hover=matchMedia('(hover:hover)').matches;
+  $$('.tile').forEach(t=>{const v=t.querySelector('video');hideOnErr(v);
+    if(hover){t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>v.pause());}});
+  if(!hover&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.6});$$('.tile').forEach(t=>io.observe(t));}
+
+  // fades
+  const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}}),{threshold:.15});
+  $$('.fade').forEach(el=>fo.observe(el));
+
+  // form
+  function fillSetor(){const v=$('#setorSel').selectedIndex;$('#setorSel').innerHTML='<option value="">'+tr('Setor')+'</option>'+S.map(s=>'<option value="'+s.t+'">'+sname(s)+'</option>').join('')+'<option>'+tr('Outro')+'</option>';if(v>0)$('#setorSel').selectedIndex=v;}
+  function setLang(l){
+    lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';
+    tnodes.forEach(([n,t])=>{n.nodeValue=n.nodeValue.replace(l==='en'?t:EN[t],l==='en'?EN[t]:t);});
+    phs.forEach(([el,t])=>el.setAttribute('placeholder',tr(t)));
+    splitRev();reveal();fillSetor();
+    $$('#rail .tile-t').forEach(el=>{const s=S.find(x=>x.t===el.querySelector('strong').dataset.s);el.querySelector('strong').textContent=sname(s);el.querySelector('span').textContent=skind(s);});
+    lbl.textContent=sname(S[order[idx]])+' · '+skind(S[order[idx]]);
+    document.title=l==='en'?'tato.ai · Real-world video for AI':'tato.ai · Vídeo do mundo real para IA';
+    $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+    try{localStorage.setItem('tato-lang',l)}catch(e){}
+  }
+  $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  let saved=null;try{saved=localStorage.getItem('tato-lang')}catch(e){}
+  setLang(saved||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en'));
+  $('#form').addEventListener('submit',e=>{
+    e.preventDefault();const d=new FormData(e.target);
+    const body=`Nome: ${d.get('nome')}\nEmpresa: ${d.get('empresa')}\nE-mail: ${d.get('email')}\nPerfil: ${d.get('perfil')}\nSetor: ${d.get('setor')}\n\n${d.get('msg')||''}`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('tato.ai: '+d.get('empresa'))+'&body='+encodeURIComponent(body);
+    $('#status').textContent=lang==='en'?'Opening your email...':'Abrindo seu e-mail...';
+  });
+})();
+</script>
+</body>
+</html>
