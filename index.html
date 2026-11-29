@@ -120,7 +120,8 @@ input,select,textarea{width:100%;font:400 15px var(--sans);color:var(--w);backgr
 input::placeholder,textarea::placeholder{color:#5e5e5d}
 input:focus,select:focus,textarea:focus{border-color:#5a5a58}
 textarea{min-height:90px;resize:vertical}
-.f-foot{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+.f-foot{grid-column:1/-1;display:grid;gap:10px;justify-items:center}
+.f-foot .b{width:100%;justify-content:center}
 .status{font-size:13px;color:var(--g2)}
 
 footer{border-top:1px solid #1c1c1b;padding:40px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--g2);font-size:13.5px}
