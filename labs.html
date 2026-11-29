@@ -10,31 +10,106 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0a0a0a;--w:#f5f5f3;--g1:#a1a1a0;--g2:#6b6b6a;--line:#1f1f1e;--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+:root{--ink:#0a0a0a;--w:#f5f5f3;--g1:#a1a1a0;--g2:#6b6b6a;--line:#1f1f1e;--rec:#ff3b30;--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:#000;color:var(--w);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55}
 a{color:inherit;text-decoration:none}
-.nav{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+video{display:block}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff;color:var(--ink);transition:background .3s,color .3s}
+.nav.dark{background:rgba(0,0,0,.72);color:var(--w);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .logo .wm{height:20px;width:auto;display:block}
 .nav-r{display:flex;gap:18px;align-items:center;font-size:14px}
-.nav-r a.home{opacity:.75}.nav-r a.home:hover{opacity:1}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:7px;font:500 14px var(--sans);border:1px solid transparent;cursor:pointer;transition:opacity .15s}
+.nav-r a.home{opacity:.7}.nav-r a.home:hover{opacity:1}
+.lang{display:flex;height:38px;padding:3px;border:1px solid #e3e3e1;border-radius:8px}
+.nav.dark .lang{border-color:#333}
+.lang button{font:500 12.5px var(--sans);letter-spacing:.02em;padding:0 10px;border:0;border-radius:5px;background:transparent;color:inherit;opacity:.55;cursor:pointer}
+.lang button[aria-pressed=true]{opacity:1;background:#f0f0ee}
+.nav.dark .lang button[aria-pressed=true]{background:#262625}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:7px;font:500 14px var(--sans);border:1px solid transparent;cursor:pointer;transition:opacity .15s,background .15s}
 .b:hover{opacity:.88}
+.b-dark{background:var(--ink);color:#fff}
+.nav.dark .b-dark{background:#fff;color:var(--ink)}
 .b-white{background:#fff;color:var(--ink)}
 .b-big{height:46px;padding:0 20px;font-size:15px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.tag{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.chev{font-size:12px;opacity:.7}
+
+/* hero */
+.hero-wrap{background:#fff;padding:64px 12px 12px}
+.hero{position:relative;height:calc(100vh - 76px);min-height:560px;border-radius:12px;overflow:hidden;background:#111}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.hero-fb{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 40%,#2c2c2a,#0c0c0b)}
+.hud{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hud{opacity:.55}.hud .box{position:absolute;border:1px solid rgba(255,255,255,.7);border-radius:3px;transition:all 1.4s cubic-bezier(.6,0,.2,1)}
+.hud .box span{position:absolute;top:-19px;left:-1px;font:500 10.5px var(--mono);letter-spacing:.04em;background:rgba(255,255,255,.9);color:#000;padding:2px 6px;border-radius:2px;white-space:nowrap}
+.hero-c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:22px}
 .tag::before{content:"";width:0;height:0;border-top:7px solid var(--g1);border-left:7px solid transparent}
-.hero{padding:120px 0 72px;text-align:center}
-.hero h1{font-weight:400;font-size:clamp(40px,5vw,68px);letter-spacing:-.035em;line-height:1.06;max-width:900px;margin:22px auto 0}
-.hero p{max-width:640px;margin:22px auto 34px;color:#d6d6d4;font-size:18px}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:24px 0 110px}
-.spec{background:#000;padding:28px 26px}
+.hero .tag{color:#e6e6e4}.hero .tag::before{border-top-color:#e6e6e4}
+.hero h1{font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1.08;letter-spacing:-.035em;max-width:1050px;color:#fff}
+.hero-c .b{margin-top:34px}
+.hero-foot{position:absolute;z-index:2;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:end;color:#fff;font-size:13px}
+.rec{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.rec i{width:7px;height:7px;border-radius:50%;background:var(--rec);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.2}}
+.tc{font:500 11.5px var(--mono);letter-spacing:.06em;opacity:.85}
+
+/* statement */
+.statement{padding:190px 24px 110px;text-align:center}
+.statement h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.statement p{max-width:880px;margin:22px auto 0;font-size:clamp(17px,1.4vw,19px)}
+.statement p .w{transition:opacity .25s;opacity:.22}
+.statement p .w.on{opacity:1}
+
+/* chapter with 3D stack */
+.chapter{padding:90px 24px 120px;text-align:center}
+.stage{height:360px;perspective:1300px;display:flex;align-items:center;justify-content:center;margin-bottom:46px}
+.stack{position:relative;width:min(400px,76vw);aspect-ratio:16/10;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(8deg);transition:transform .1s linear}
+.layer{position:absolute;inset:0;border-radius:12px;border:1px solid rgba(255,255,255,.75);overflow:hidden}
+.layer.back{transform:translateZ(-110px) translateX(-60px);background:rgba(0,0,0,.4)}
+.layer.mid{transform:translateZ(0);border-color:rgba(255,255,255,.25);background:#1a1a19}
+.layer.mid video,.layer.mid .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer.mid .fb{background:linear-gradient(135deg,#3b4350,#1b1d22)}
+.layer.front{transform:translateZ(90px) translateX(54px)}
+.layer svg{position:absolute;inset:0;width:100%;height:100%}
+.chapter h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.chapter p{max-width:720px;margin:16px auto 0;color:#d6d6d4}
+.layers-key{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:44px;font:400 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--g2)}
+.layers-key b{display:block;font:400 20px var(--sans);letter-spacing:-.02em;color:var(--w);text-transform:none;margin-bottom:4px}
+
+/* environments */
+.envs{padding:100px 0 110px;text-align:center;border-top:1px solid var(--line)}
+.envs h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1;padding:0 24px}
+.envs>p{max-width:620px;margin:16px auto 52px;color:#d6d6d4;padding:0 24px}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 24px;max-width:1360px;margin:0 auto}
+.tile{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#151514;text-align:left}
+.tile video,.tile .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .fb{background:linear-gradient(160deg,#262624,#0f0f0e)}
+.tile video{opacity:.75;transition:opacity .4s,transform .8s}
+.tile:hover video{opacity:1;transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.82))}
+.tile-t{position:absolute;z-index:2;left:18px;right:18px;bottom:16px}
+.tile-t strong{display:block;font-weight:500;font-size:19px;letter-spacing:-.02em}
+.tile-t span{font:400 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+
+/* specs */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.specs-sec{padding:100px 0 30px;border-top:1px solid var(--line);text-align:center}
+.specs-sec h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:52px 0 110px;text-align:left}
+.spec{background:#000;padding:28px 26px;transition:background .3s}
+.spec:hover{background:#0b0b0a}
 .spec b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
 .spec p{color:#bdbdbb;font-size:15px}
 .k{font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+
+/* request */
 .split{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;padding-bottom:130px;border-top:1px solid var(--line);padding-top:90px}
-.split h2{font-weight:400;font-size:clamp(32px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-top:18px}
+.split h2{font-weight:400;font-size:clamp(32px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1}
 .split .lead{color:#d6d6d4;margin-top:18px}
 .steps{list-style:none;margin-top:34px;display:grid;gap:18px}
 .steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;color:#d6d6d4;font-size:15.5px}
@@ -58,103 +133,276 @@ textarea{min-height:110px;resize:vertical}
 .status{font-size:13px;color:var(--g2);text-align:center;min-height:18px}
 .err{font-size:13px;color:#ff8a80}
 footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--g2);font-size:13.5px}
-@media(max-width:860px){.specs{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:40px}form{grid-template-columns:1fr}.hero{padding-top:80px}}
+
+.fade{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.fade.in{opacity:1;transform:none}
+.specs .spec.fade{transition-delay:calc(var(--i,0)*70ms)}
+
+@media(max-width:900px){.rail{grid-template-columns:repeat(2,1fr)}.specs{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:40px}.stage{height:270px}}
+@media(max-width:560px){.lang button{padding:0 8px}.nav-r{gap:10px}.nav-r .b-dark{padding:0 12px}.hero-wrap{padding:64px 8px 8px}.hero{height:calc(100svh - 72px)}.statement{padding:130px 22px 80px}form{grid-template-columns:1fr}.hud{display:none}.nav-r a.home{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}.statement p .w{opacity:1}}
 </style>
 </head>
 <body>
 
-<header class="nav">
+<header class="nav" id="nav">
   <a class="logo" href="/" aria-label="tato.ai home"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="tato.ai"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
-  <div class="nav-r"><a class="home" href="/">Home</a><a class="b b-white" href="#request">Request a sample</a></div>
+  <div class="nav-r"><a class="home" href="/">Home</a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a class="b b-dark" href="#request">Request a sample</a></div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <span class="tag">For AI &amp; robotics labs</span>
-    <h1>Real-world video from Brazil, ready for training.</h1>
-    <p>Workshops, kitchens, warehouses, construction sites and roads: environments that aren't on the internet. Sourced through contracts with operating companies, consented and anonymized.</p>
-    <a class="b b-big b-white" href="#request">Request a sample ›</a>
-  </section>
-
-  <section class="wrap">
-    <div class="specs">
-      <div class="spec"><span class="k">Viewpoints</span><b>First-person, fixed, vehicle</b><p>Head or chest-mounted, overhead workstation cameras and dashcams.</p></div>
-      <div class="spec"><span class="k">Environments</span><b>Professional operations</b><p>Auto repair, commercial kitchens, warehousing, construction, field service, fleets.</p></div>
-      <div class="spec"><span class="k">Delivery</span><b>MP4 + per-clip manifest</b><p>1080p or higher, task metadata, labels in your schema when needed.</p></div>
-      <div class="spec"><span class="k">Rights</span><b>Consent per participant</b><p>Company contract plus individual consent; commercial license for training and evaluation.</p></div>
-      <div class="spec"><span class="k">Privacy</span><b>Anonymized before delivery</b><p>Faces, license plates, screens and documents blurred.</p></div>
-      <div class="spec"><span class="k">Licensing</span><b>Batch or ongoing</b><p>Non-exclusive or exclusive, by batch or continuous volume.</p></div>
+<div class="hero-wrap" id="top">
+  <section class="hero" aria-label="Intro">
+    <div class="hero-fb"></div>
+    <video class="on" muted playsinline preload="auto"></video>
+    <video muted playsinline preload="auto"></video>
+    <div class="hud" aria-hidden="true"><div class="box" id="hb1"><span id="hl1">hand.right 0.94</span></div><div class="box" id="hb2"><span id="hl2">tool 0.88</span></div></div>
+    <div class="hero-c">
+      <span class="tag">For AI &amp; robotics labs</span>
+      <h1>Real-world video from Brazil, ready for training.</h1>
+      <a class="b b-big b-white" href="#request">Request a sample <span class="chev">›</span></a>
+    </div>
+    <div class="hero-foot">
+      <span class="rec"><i></i><span id="heroLabel">Workshop · First-person</span></span>
+      <span class="tc" id="tc">00:00:00:00</span>
     </div>
   </section>
+</div>
 
-  <section class="wrap split" id="request">
-    <div>
-      <span class="tag">Request a sample</span>
-      <h2>Tell us what your models are missing.</h2>
-      <p class="lead">We reply within two business days with what we can source, a sample plan and timelines.</p>
-      <ol class="steps">
-        <li><span>01</span><div><b>Scope.</b> Tasks, environments, viewpoints and volume you need.</div></li>
-        <li><span>02</span><div><b>Sample.</b> A short batch against your spec, so you can check quality and fit.</div></li>
-        <li><span>03</span><div><b>Collection.</b> Capture through partner operations, review and anonymization.</div></li>
-        <li><span>04</span><div><b>Delivery.</b> Clips, manifests and labels in your format, under a clear license.</div></li>
-      </ol>
+<section class="statement">
+  <h2 class="fade">The internet doesn’t show how work gets done.</h2>
+  <p id="reveal">Workshops, kitchens, warehouses, construction sites and roads are barely on the web. We source that footage through contracts with operating companies in Brazil, with consent from every participant and anonymization before anything leaves.</p>
+</section>
+
+<section class="chapter">
+  <div class="stage fade"><div class="stack" data-src="8469674/8469674-sd_640_360_25fps.mp4"></div></div>
+  <div class="fade">
+    <span class="tag">What you get</span>
+    <h2>Footage, structure and labels.</h2>
+    <p>Every clip arrives with a manifest: environment, task, viewpoint, duration and capture settings. Add hand, tool and action labels in your schema when you need them.</p>
+    <div class="layers-key">
+      <div><b>Raw video</b>MP4, 1080p to 4K</div>
+      <div><b>Manifest</b>Per-clip metadata</div>
+      <div><b>Labels</b>Optional, your schema</div>
     </div>
-    <form id="form" novalidate>
-      <input name="name" placeholder="Name" required autocomplete="name" aria-label="Name">
-      <input name="company" placeholder="Company / lab" required autocomplete="organization" aria-label="Company or lab">
-      <input class="full" name="email" type="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
-      <label class="lbl">Focus</label>
-      <div class="chips" role="group" aria-label="Focus">
-        <label><input type="checkbox" name="focus" value="Robotics & manipulation"><span>Robotics &amp; manipulation</span></label>
-        <label><input type="checkbox" name="focus" value="World models"><span>World models</span></label>
-        <label><input type="checkbox" name="focus" value="Autonomous driving"><span>Autonomous driving</span></label>
-        <label><input type="checkbox" name="focus" value="Computer vision"><span>Computer vision</span></label>
-      </div>
-      <label class="lbl">Environments of interest</label>
-      <div class="chips" role="group" aria-label="Environments of interest">
-        <label><input type="checkbox" name="env" value="Workshops"><span>Workshops</span></label>
-        <label><input type="checkbox" name="env" value="Commercial kitchens"><span>Commercial kitchens</span></label>
-        <label><input type="checkbox" name="env" value="Warehouses"><span>Warehouses</span></label>
-        <label><input type="checkbox" name="env" value="Construction"><span>Construction</span></label>
-        <label><input type="checkbox" name="env" value="Field service"><span>Field service</span></label>
-        <label><input type="checkbox" name="env" value="Driving"><span>Driving</span></label>
-        <label><input type="checkbox" name="env" value="Manufacturing"><span>Manufacturing</span></label>
-      </div>
-      <select name="volume" aria-label="Volume needed">
-        <option value="">Volume needed</option><option>Sample only</option><option>Under 100 hours</option><option>100–1,000 hours</option><option>1,000+ hours</option>
-      </select>
-      <select name="timeline" aria-label="Timeline">
-        <option value="">Timeline</option><option>This month</option><option>Next quarter</option><option>Exploring</option>
-      </select>
-      <textarea class="full" name="msg" placeholder="Tasks, viewpoint (head/chest), resolution, labels or anything else that matters" aria-label="Details"></textarea>
-      <div class="f-foot">
-        <button class="b b-big b-white" type="submit">Send request ›</button>
-        <span class="err" id="err" role="alert"></span>
-        <span class="status" id="status"></span>
-      </div>
-    </form>
-  </section>
-</main>
+  </div>
+</section>
+
+<section class="envs">
+  <span class="tag fade">Environments</span>
+  <h2 class="fade">Where the work actually happens.</h2>
+  <p class="fade">Hover to preview. Illustrative footage; samples come from partner operations.</p>
+  <div class="rail fade" id="rail"></div>
+</section>
+
+<section class="specs-sec wrap">
+  <span class="tag fade">Specs</span>
+  <h2 class="fade">Built for training pipelines.</h2>
+  <div class="specs">
+    <div class="spec fade" style="--i:0"><span class="k">Viewpoints</span><b>First-person, fixed, vehicle</b><p>Head or chest-mounted, overhead workstation cameras and dashcams.</p></div>
+    <div class="spec fade" style="--i:1"><span class="k">Environments</span><b>Professional operations</b><p>Auto repair, commercial kitchens, warehousing, construction, field service, fleets.</p></div>
+    <div class="spec fade" style="--i:2"><span class="k">Delivery</span><b>MP4 + per-clip manifest</b><p>1080p or higher, task metadata, labels in your schema when needed.</p></div>
+    <div class="spec fade" style="--i:3"><span class="k">Rights</span><b>Consent per participant</b><p>Company contract plus individual consent; commercial license for training and evaluation.</p></div>
+    <div class="spec fade" style="--i:4"><span class="k">Privacy</span><b>Anonymized before delivery</b><p>Faces, license plates, screens and documents blurred.</p></div>
+    <div class="spec fade" style="--i:5"><span class="k">Licensing</span><b>Batch or ongoing</b><p>Non-exclusive or exclusive, by batch or continuous volume.</p></div>
+  </div>
+</section>
+
+<section class="wrap split" id="request">
+  <div class="fade">
+    <span class="tag">Request a sample</span>
+    <h2>Tell us what your models are missing.</h2>
+    <p class="lead">We reply within two business days with what we can source, a sample plan and timelines.</p>
+    <ol class="steps">
+      <li><span>01</span><div><b>Scope.</b> Tasks, environments, viewpoints and volume you need.</div></li>
+      <li><span>02</span><div><b>Sample.</b> A short batch against your spec, so you can check quality and fit.</div></li>
+      <li><span>03</span><div><b>Collection.</b> Capture through partner operations, review and anonymization.</div></li>
+      <li><span>04</span><div><b>Delivery.</b> Clips, manifests and labels in your format, under a clear license.</div></li>
+    </ol>
+  </div>
+  <form id="form" class="fade" novalidate>
+    <input name="name" placeholder="Name" required autocomplete="name" aria-label="Name">
+    <input name="company" placeholder="Company / lab" required autocomplete="organization" aria-label="Company or lab">
+    <input class="full" name="email" type="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
+    <label class="lbl">Focus</label>
+    <div class="chips" role="group" aria-label="Focus">
+      <label><input type="checkbox" name="focus" value="Robotics & manipulation"><span>Robotics &amp; manipulation</span></label>
+      <label><input type="checkbox" name="focus" value="World models"><span>World models</span></label>
+      <label><input type="checkbox" name="focus" value="Autonomous driving"><span>Autonomous driving</span></label>
+      <label><input type="checkbox" name="focus" value="Computer vision"><span>Computer vision</span></label>
+    </div>
+    <label class="lbl">Environments of interest</label>
+    <div class="chips" role="group" aria-label="Environments of interest">
+      <label><input type="checkbox" name="env" value="Workshops"><span>Workshops</span></label>
+      <label><input type="checkbox" name="env" value="Commercial kitchens"><span>Commercial kitchens</span></label>
+      <label><input type="checkbox" name="env" value="Warehouses"><span>Warehouses</span></label>
+      <label><input type="checkbox" name="env" value="Construction"><span>Construction</span></label>
+      <label><input type="checkbox" name="env" value="Field service"><span>Field service</span></label>
+      <label><input type="checkbox" name="env" value="Driving"><span>Driving</span></label>
+      <label><input type="checkbox" name="env" value="Manufacturing"><span>Manufacturing</span></label>
+    </div>
+    <select name="volume" aria-label="Volume needed">
+      <option value="">Volume needed</option><option>Sample only</option><option>Under 100 hours</option><option>100–1,000 hours</option><option>1,000+ hours</option>
+    </select>
+    <select name="timeline" aria-label="Timeline">
+      <option value="">Timeline</option><option>This month</option><option>Next quarter</option><option>Exploring</option>
+    </select>
+    <textarea class="full" name="msg" placeholder="Tasks, viewpoint (head/chest), resolution, labels or anything else that matters" aria-label="Details"></textarea>
+    <div class="f-foot">
+      <button class="b b-big b-white" type="submit">Send request <span class="chev">›</span></button>
+      <span class="err" id="err" role="alert"></span>
+      <span class="status" id="status"></span>
+    </div>
+  </form>
+</section>
 
 <footer>
-  <span>© 2026 tato.ai · Rio de Janeiro, Brazil</span>
+  <span>© 2026 tato.ai · Rio de Janeiro, Brazil · Illustrative footage: Pexels</span>
   <a href="mailto:miguelkleinwork@gmail.com">miguelkleinwork@gmail.com</a>
 </footer>
 
 <script>
 (function(){
   const EMAIL='miguelkleinwork@gmail.com';
-  const f=document.getElementById('form'),err=document.getElementById('err'),st=document.getElementById('status');
+  const V='https://videos.pexels.com/video-files/';
+  const S=[
+    {t:'Workshops',pt:'Oficinas',k:'First-person',src:'8469674/8469674-sd_640_360_25fps.mp4',l:['hand.right 0.94','wrench 0.88']},
+    {t:'Fleets',pt:'Frotas',k:'Vehicle camera',src:'35731170/15143848_640_360_60fps.mp4',l:['vehicle 0.97','lane 0.91']},
+    {t:'Warehouses',pt:'Armazéns',k:'Fixed or first-person',src:'6169088/6169088-sd_640_360_25fps.mp4',l:['person 0.95','box 0.90']},
+    {t:'Kitchens',pt:'Cozinhas',k:'First-person',src:'10039842/10039842-sd_640_360_24fps.mp4',l:['hand.left 0.93','knife 0.89']},
+    {t:'Laundries',pt:'Lavanderias',k:'First-person',src:'7308220/7308220-sd_640_360_24fps.mp4',l:['hand.right 0.92','garment 0.86']},
+    {t:'Construction',pt:'Construção',k:'First-person',src:'8488109/8488109-sd_640_360_30fps.mp4',l:['hand.right 0.91','drill 0.87']},
+    {t:'Electrical & field',pt:'Elétrica e campo',k:'First-person',src:'18780266/18780266-sd_640_360_30fps.mp4',l:['hand.left 0.90','cable 0.84']},
+    {t:'Manufacturing',pt:'Indústria',k:'Fixed or first-person',src:'30288953/12984263_640_360_25fps.mp4',l:['part 0.93','gripper 0.88']}
+  ];
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hideOnErr=v=>v.addEventListener('error',()=>v.style.display='none');
+
+  const KPT={'First-person':'1ª pessoa','Vehicle camera':'Câmera veicular','Fixed or first-person':'Fixa ou 1ª pessoa'};
+  const PT={'Home':'Início','Request a sample':'Pedir amostra','For AI & robotics labs':'Para laboratórios de IA e robótica',
+  'Real-world video from Brazil, ready for training.':'Vídeo do mundo real, do Brasil, pronto para treino.',
+  'The internet doesn’t show how work gets done.':'A internet não mostra como o trabalho é feito.',
+  'What you get':'O que você recebe','Footage, structure and labels.':'Vídeo, estrutura e rótulos.',
+  'Every clip arrives with a manifest: environment, task, viewpoint, duration and capture settings. Add hand, tool and action labels in your schema when you need them.':'Cada clipe vem com um manifesto: ambiente, tarefa, ponto de vista, duração e configuração de captura. Rótulos de mãos, ferramentas e ações no seu formato, quando precisar.',
+  'Raw video':'Vídeo bruto','MP4, 1080p to 4K':'MP4, de 1080p a 4K','Manifest':'Manifesto','Per-clip metadata':'Metadados por clipe','Labels':'Rótulos','Optional, your schema':'Opcional, no seu formato',
+  'Environments':'Ambientes','Where the work actually happens.':'Onde o trabalho acontece de verdade.',
+  'Hover to preview. Illustrative footage; samples come from partner operations.':'Passe o mouse para ver. Vídeos ilustrativos; as amostras vêm de operações parceiras.',
+  'Specs':'Especificações','Built for training pipelines.':'Feito para pipelines de treino.',
+  'Viewpoints':'Pontos de vista','First-person, fixed, vehicle':'Primeira pessoa, fixa, veicular','Head or chest-mounted, overhead workstation cameras and dashcams.':'Câmera na cabeça ou no peito, câmeras fixas sobre a bancada e câmeras veiculares.',
+  'Professional operations':'Operações profissionais','Auto repair, commercial kitchens, warehousing, construction, field service, fleets.':'Oficinas, cozinhas industriais, armazéns, obras, serviços de campo, frotas.',
+  'Delivery':'Entrega','MP4 + per-clip manifest':'MP4 + manifesto por clipe','1080p or higher, task metadata, labels in your schema when needed.':'1080p ou mais, metadados da tarefa, rótulos no seu formato quando precisar.',
+  'Rights':'Direitos','Consent per participant':'Consentimento por participante','Company contract plus individual consent; commercial license for training and evaluation.':'Contrato com a empresa e termo individual; licença comercial para treino e avaliação.',
+  'Privacy':'Privacidade','Anonymized before delivery':'Anonimizado antes da entrega','Faces, license plates, screens and documents blurred.':'Rostos, placas, telas e documentos borrados.',
+  'Licensing':'Licenciamento','Batch or ongoing':'Por lote ou contínuo','Non-exclusive or exclusive, by batch or continuous volume.':'Exclusivo ou não, por lote ou volume contínuo.',
+  'Tell us what your models are missing.':'Conte o que falta aos seus modelos.',
+  'We reply within two business days with what we can source, a sample plan and timelines.':'Respondemos em até dois dias úteis com o que conseguimos captar, um plano de amostra e prazos.',
+  'Scope.':'Escopo.','Tasks, environments, viewpoints and volume you need.':'Tarefas, ambientes, pontos de vista e volume que você precisa.',
+  'Sample.':'Amostra.','A short batch against your spec, so you can check quality and fit.':'Um lote curto na sua especificação, para avaliar qualidade e aderência.',
+  'Collection.':'Coleta.','Capture through partner operations, review and anonymization.':'Captura nas operações parceiras, revisão e anonimização.',
+  'Delivery.':'Entrega.','Clips, manifests and labels in your format, under a clear license.':'Clipes, manifestos e rótulos no seu formato, com licença clara.',
+  'Focus':'Foco','Robotics & manipulation':'Robótica e manipulação','World models':'Modelos de mundo','Autonomous driving':'Direção autônoma','Computer vision':'Visão computacional',
+  'Environments of interest':'Ambientes de interesse','Workshops':'Oficinas','Commercial kitchens':'Cozinhas industriais','Warehouses':'Armazéns','Construction':'Construção','Field service':'Serviços de campo','Driving':'Direção','Manufacturing':'Indústria',
+  'Volume needed':'Volume necessário','Sample only':'Só amostra','Under 100 hours':'Menos de 100 horas','100–1,000 hours':'100–1.000 horas','1,000+ hours':'1.000+ horas',
+  'Timeline':'Prazo','This month':'Este mês','Next quarter':'Próximo trimestre','Exploring':'Explorando','Send request':'Enviar pedido',
+  'Name':'Nome','Company / lab':'Empresa / laboratório','Work email':'E-mail de trabalho','Tasks, viewpoint (head/chest), resolution, labels or anything else that matters':'Tarefas, ponto de vista (cabeça/peito), resolução, rótulos ou o que mais importar',
+  '© 2026 tato.ai · Rio de Janeiro, Brazil · Illustrative footage: Pexels':'© 2026 tato.ai · Rio de Janeiro · Vídeos ilustrativos: Pexels'};
+  const REV={en:'Workshops, kitchens, warehouses, construction sites and roads are barely on the web. We source that footage through contracts with operating companies in Brazil, with consent from every participant and anonymization before anything leaves.',
+    pt:'Oficinas, cozinhas, armazéns, obras e estradas quase não aparecem na internet. A gente capta esse vídeo por contrato com empresas que operam no Brasil, com o consentimento de cada participante e anonimização antes de qualquer envio.'};
+  const MSG={en:{need:'Please add your name, company and work email.',bad:'Please enter a valid email.',open:'Opening your email app…'},pt:{need:'Preencha nome, empresa e e-mail de trabalho.',bad:'Digite um e-mail válido.',open:'Abrindo seu e-mail…'}};
+  let lang='en';
+  const tnodes=[];
+  (function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&PT[t]&&!n.parentElement.closest('script'))tnodes.push([n,t]);}})();
+  const phs=$$('[placeholder]').map(el=>[el,el.getAttribute('placeholder')]);
+  const opts=$$('option').map(o=>[o,o.textContent]);
+  const sname=s=>lang==='pt'?s.pt:s.t, skind=s=>lang==='pt'?KPT[s.k]:s.k;
+
+  // hero: crossfade + moving detection boxes + timecode
+  const hv=$$('.hero video'),order=[0,1,2,3,5,7],lbl=$('#heroLabel');
+  const B=[[[22,30,18,22],[52,46,16,20]],[[30,40,26,18],[58,52,12,10]],[[18,26,14,40],[48,44,20,18]],[[26,44,16,18],[50,40,22,10]],[[34,36,16,22],[56,30,14,30]],[[40,38,18,20],[24,50,14,16]]];
+  let idx=0,cur=0;hv.forEach(hideOnErr);
+  function load(v,i){v.src=V+S[order[i]].src;v.load();}
+  function boxes(i){const b=B[i%B.length],s=S[order[i]];[['#hb1','#hl1',0],['#hb2','#hl2',1]].forEach(([bx,lb,j])=>{const e=$(bx);e.style.left=b[j][0]+'%';e.style.top=b[j][1]+'%';e.style.width=b[j][2]+'%';e.style.height=b[j][3]+'%';$(lb).textContent=s.l[j];});}
+  load(hv[0],0);hv[0].play().catch(()=>{});boxes(0);
+  if(!reduce){
+    load(hv[1],1);
+    setInterval(()=>{
+      idx=(idx+1)%order.length;const nxt=1-cur;
+      hv[nxt].currentTime=0;hv[nxt].play().catch(()=>{});
+      hv[nxt].classList.add('on');hv[cur].classList.remove('on');
+      const s=S[order[idx]];lbl.textContent=sname(s)+' · '+skind(s);boxes(idx);
+      const old=cur;cur=nxt;setTimeout(()=>{hv[old].pause();load(hv[old],(idx+1)%order.length);},1300);
+    },5200);
+    // small drift on boxes between swaps
+    setInterval(()=>{$$('.hud .box').forEach(e=>{e.style.transform=`translate(${(Math.random()-.5)*14}px,${(Math.random()-.5)*10}px)`;});},1300);
+    const t0=performance.now();
+    (function tick(){const ms=performance.now()-t0,f=Math.floor(ms/1000*30)%30,s=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');$('#tc').textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}:${p(f)}`;requestAnimationFrame(tick);})();
+  }
+
+  // 3D stack
+  const wire=`<svg viewBox="0 0 160 100" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width=".35">
+    <rect x="18" y="30" width="34" height="38" stroke-dasharray="1.5 1.2"/><rect x="88" y="22" width="44" height="50"/>
+    <polyline points="30,62 38,52 44,46 50,40 56,37"/><polyline points="38,52 40,44 41,37"/><polyline points="44,46 48,40 49,33"/>
+    <g fill="#fff" stroke="none"><circle cx="30" cy="62" r=".9"/><circle cx="38" cy="52" r=".9"/><circle cx="44" cy="46" r=".9"/><circle cx="50" cy="40" r=".9"/><circle cx="56" cy="37" r=".9"/><circle cx="41" cy="37" r=".9"/><circle cx="49" cy="33" r=".9"/></g>
+    <path d="M132 30 H150" stroke-dasharray="1 1"/><path d="M52 66 H70 V84 H92" stroke-dasharray="1 1"/><path d="M8 12 C40 20 60 8 92 16 S140 10 154 18" opacity=".6"/>
+    <path d="M6 88 C30 80 52 92 80 86 S128 94 156 84" opacity=".6"/></svg>`;
+  const labels=`<svg viewBox="0 0 160 100" preserveAspectRatio="none" fill="#fff" font-family="Geist Mono,monospace" font-size="3.6">
+    <text x="114" y="12">hand.right</text><text x="6" y="96">task: brake_pad_swap</text><text x="110" y="92">t=00:14.2</text>
+    <g stroke="#fff" stroke-width=".35" fill="none"><path d="M112 10 H100 L94 20"/><path d="M40 93 L52 80"/></g></svg>`;
+  const stacks=$$('.stack');
+  stacks.forEach(st=>{st.innerHTML=`<div class="layer back">${wire}</div><div class="layer mid"><div class="fb"></div><video muted loop playsinline preload="none" src="${V+st.dataset.src}"></video></div><div class="layer front">${labels}</div>`;hideOnErr(st.querySelector('video'));});
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause();}),{threshold:.2});
+  stacks.forEach(s=>vio.observe(s));
+  function tilt(){const h=innerHeight;stacks.forEach(s=>{const r=s.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/(h/2)));s.style.transform=`rotateY(${-24+p*14}deg) rotateX(${8+p*6}deg)`;});}
+
+  // word reveal
+  const rp=$('#reveal');let words=[];
+  function splitRev(){rp.innerHTML=REV[lang].split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');words=$$('#reveal .w');}
+  splitRev();
+  function reveal(){const r=rp.getBoundingClientRect(),h=innerHeight,p=Math.max(0,Math.min(1,(h*.85-r.top)/(h*.5)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
+
+  // nav color
+  const nav=$('#nav'),heroEl=$('.hero');
+  function navc(){nav.classList.toggle('dark',heroEl.getBoundingClientRect().bottom<64);}
+  function onScroll(){navc();reveal();if(!reduce)tilt();}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  // environment rail
+  $('#rail').innerHTML=S.map(s=>`<div class="tile"><div class="fb"></div><video muted loop playsinline preload="metadata" src="${V+s.src}#t=1"></video><div class="tile-t"><strong>${s.t}</strong><span>${s.k}</span></div></div>`).join('');
+  const hover=matchMedia('(hover:hover)').matches;
+  $$('.tile').forEach(t=>{const v=t.querySelector('video');hideOnErr(v);if(hover){t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>v.pause());}});
+  if(!hover&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.6});$$('.tile').forEach(t=>io.observe(t));}
+
+  // fades
+  const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}}),{threshold:.15});
+  $$('.fade').forEach(el=>fo.observe(el));
+
+  // form
+  const f=$('#form'),err=$('#err'),st=$('#status');
   f.addEventListener('input',()=>{err.textContent='';});
   f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const d=new FormData(f);
-    if(!d.get('name')||!d.get('company')||!d.get('email')){err.textContent='Please add your name, company and work email.';return;}
-    if(!f.email.checkValidity()){err.textContent='Please enter a valid email.';return;}
+    e.preventDefault();const d=new FormData(f);
+    if(!d.get('name')||!d.get('company')||!d.get('email')){err.textContent=MSG[lang].need;return;}
+    if(!f.email.checkValidity()){err.textContent=MSG[lang].bad;return;}
     const body=`Name: ${d.get('name')}\nCompany: ${d.get('company')}\nEmail: ${d.get('email')}\nFocus: ${d.getAll('focus').join(', ')||'-'}\nEnvironments: ${d.getAll('env').join(', ')||'-'}\nVolume: ${d.get('volume')||'-'}\nTimeline: ${d.get('timeline')||'-'}\n\n${d.get('msg')||''}`;
     location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Sample request: '+d.get('company'))+'&body='+encodeURIComponent(body);
-    st.textContent='Opening your email app…';
+    st.textContent=MSG[lang].open;
   });
+  function setLang(l){
+    lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';
+    tnodes.forEach(([n,t])=>{n.nodeValue=n.nodeValue.replace(l==='pt'?t:PT[t],l==='pt'?PT[t]:t);});
+    phs.forEach(([el,t])=>el.setAttribute('placeholder',l==='pt'&&PT[t]?PT[t]:t));
+    opts.forEach(([o,t])=>{o.textContent=l==='pt'&&PT[t]?PT[t]:t;});
+    splitRev();reveal();
+    $$('#rail .tile').forEach((el,i)=>{el.querySelector('strong').textContent=sname(S[i]);el.querySelector('.tile-t span').textContent=skind(S[i]);});
+    lbl.textContent=sname(S[order[idx]])+' · '+skind(S[order[idx]]);
+    err.textContent='';
+    document.title=l==='pt'?'tato.ai · Vídeo do mundo real para laboratórios de IA':'tato.ai · Real-world video data for AI labs';
+    $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+    try{localStorage.setItem('tato-lang',l)}catch(e){}
+  }
+  $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  let saved=null;try{saved=localStorage.getItem('tato-lang')}catch(e){}
+  setLang(saved||((navigator.language||'en').toLowerCase().startsWith('pt')?'pt':'en'));
 })();
 </script>
 </body>
