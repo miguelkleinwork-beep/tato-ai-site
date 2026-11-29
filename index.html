@@ -52,6 +52,9 @@ video{display:block}
 .hero-fb{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 40%,#2c2c2a,#0c0c0b)}
 .hero-c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
 .hero h1{font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1.08;letter-spacing:-.035em;max-width:1100px;color:#fff}
+.hero-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.b-glass{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.b-glass:hover{background:rgba(255,255,255,.2);opacity:1}
 .hero-foot{position:absolute;z-index:2;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:end;color:#fff;font-size:13px}
 .rec{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .rec i{width:7px;height:7px;border-radius:50%;background:var(--rec);animation:bl 1.4s infinite}
@@ -178,6 +181,10 @@ footer nav a:hover{color:var(--w)}
     <video muted playsinline preload="auto"></video>
     <div class="hero-c">
       <h1>A próxima geração de IA aprende vendo o mundo real.</h1>
+      <div class="hero-b">
+        <a class="b b-big b-white" href="#contato" data-perfil="empresa">Sou uma empresa <span class="chev">›</span></a>
+        <a class="b b-big b-glass" href="/labs">Sou um laboratório <span class="chev">›</span></a>
+      </div>
     </div>
     <div class="hero-foot">
       <span class="rec"><i></i><span id="heroLabel">Oficina · 1ª pessoa</span></span>
@@ -290,7 +297,7 @@ footer nav a:hover{color:var(--w)}
   'Role para ver':'Scroll to explore','Robôs não aprendem com texto.':'Robots don’t learn from text.',
   'Seu vídeo parado vale dinheiro.':'Your idle footage is worth money.',
   'Câmeras de frota, de segurança ou em primeira pessoa. A gente anonimiza, organiza e licencia. Você recebe a cada entrega.':'Fleet, security or first-person cameras. We anonymize, organize and license it. You get paid with every delivery.',
-  'Para empresas':'For companies','R$ 0':'$0','Custo de entrada':'Upfront cost','1–2 semanas':'1–2 weeks','Para avaliar uma amostra':'To evaluate a sample','Sem exclusividade':'Non-exclusive','Você decide o que entra':'You choose what’s included',
+  'Para empresas':'For companies','Sou uma empresa':'I’m a company','Sou um laboratório':'I’m a lab','R$ 0':'$0','Custo de entrada':'Upfront cost','1–2 semanas':'1–2 weeks','Para avaliar uma amostra':'To evaluate a sample','Sem exclusividade':'Non-exclusive','Você decide o que entra':'You choose what’s included',
   'Dados que não estão na internet.':'Data that isn’t on the internet.',
   'Oficinas, cozinhas, armazéns, obras e estradas do Brasil. Primeira pessoa, câmeras fixas e veiculares, com rótulos no formato que você precisa.':'Workshops, kitchens, warehouses, construction sites and roads across Brazil. First-person, fixed and vehicle cameras, labeled in the format you need.',
   'Para laboratórios':'For labs','Até 4K':'Up to 4K','MP4 com manifesto por clipe':'MP4 with per-clip manifest','Por participante':'Per participant','Termo de consentimento':'Signed consent','Comercial':'Commercial','Licença para treino e avaliação':'Licensed for training and evaluation',
