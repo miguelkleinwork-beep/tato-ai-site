@@ -1,0 +1,16 @@
+# tato.ai
+
+> tato.ai licenses real-world video from operating companies in Brazil as training data for AI and robotics labs. Companies with fleet cameras (video telematics/dashcams), security cameras or first-person cameras earn revenue from footage they already record; every participant consents, faces/plates/screens are anonymized before delivery, and use is limited to model training, in line with Brazil's LGPD.
+
+## For companies (Brasil, PT)
+- [Página inicial](https://www.tatodata.com/): como transformar vídeo de frota, oficina, cozinha, armazém ou obra em receita, sem custo de entrada.
+
+## For AI & robotics labs (EN)
+- [Labs](https://www.tatodata.com/labs): egocentric (first-person), fixed-camera and dashcam video from professional operations in Brazil; MP4 1080p–4K with per-clip manifests; optional hand/tool/action labels; non-exclusive or exclusive licensing.
+
+## Key facts
+- Viewpoints: head/chest-mounted first-person, overhead workstation, vehicle dashcam.
+- Environments: auto repair, commercial kitchens, warehousing, construction, field service, fleets.
+- Rights: company contract + individual consent per participant; commercial license for training and evaluation.
+- Privacy: anonymized before delivery; LGPD-aligned.
+- Location: Rio de Janeiro, Brazil.
