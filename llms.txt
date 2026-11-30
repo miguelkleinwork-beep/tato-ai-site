@@ -1,6 +1,6 @@
-# tato.ai
+# TATO (tatodata.com)
 
-> tato.ai licenses real-world video from operating companies in Brazil as training data for AI and robotics labs. Companies with fleet cameras (video telematics/dashcams), security cameras or first-person cameras earn revenue from footage they already record; every participant consents, faces/plates/screens are anonymized before delivery, and use is limited to model training, in line with Brazil's LGPD.
+> TATO licenses real-world video from operating companies in Brazil as training data for AI and robotics labs. Companies with fleet cameras (video telematics/dashcams), security cameras or first-person cameras earn revenue from footage they already record; every participant consents, faces/plates/screens are anonymized before delivery, and use is limited to model training, in line with Brazil's LGPD.
 
 ## For companies (Brasil, PT)
 - [Página inicial](https://www.tatodata.com/): como transformar vídeo de frota, oficina, cozinha, armazém ou obra em receita, sem custo de entrada.
