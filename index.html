@@ -169,7 +169,7 @@ footer nav a:hover{color:var(--w)}
     </a>
     <nav class="links">
       <a href="#empresas">Empresas</a>
-      <a href="#laboratorios">Laboratórios</a>
+      <a href="#laboratorios">Laboratórios de IA</a>
       <a href="#setores">Setores</a>
       <a href="#privacidade">Privacidade</a>
     </nav>
@@ -189,7 +189,7 @@ footer nav a:hover{color:var(--w)}
       <h1>A próxima geração de IA aprende vendo o mundo real.</h1>
       <div class="hero-b">
         <a class="b b-big b-white" href="#contato" data-perfil="empresa">Sou uma empresa <span class="chev">›</span></a>
-        <a class="b b-big b-glass" href="/labs">Sou um laboratório <span class="chev">›</span></a>
+        <a class="b b-big b-glass" href="/labs">Sou um laboratório de IA <span class="chev">›</span></a>
       </div>
     </div>
     <div class="hero-foot">
@@ -222,10 +222,10 @@ footer nav a:hover{color:var(--w)}
 <section class="chapter" id="laboratorios">
   <div class="stage fade"><div class="stack" data-src="8469674/8469674-sd_640_360_25fps.mp4" data-dir="1"></div></div>
   <div class="fade">
-    <span class="tag">Laboratórios</span>
+    <span class="tag">Laboratórios de IA</span>
     <h2>Dados que não estão na internet.</h2>
     <p>Oficinas, cozinhas, armazéns, obras e estradas do Brasil. Primeira pessoa, câmeras fixas e veiculares, com rótulos no formato que você precisa.</p>
-    <a class="b b-big b-white" href="/labs">Para laboratórios <span class="chev">›</span></a>
+    <a class="b b-big b-white" href="/labs">Para laboratórios de IA <span class="chev">›</span></a>
     <div class="facts">
       <div><b>Até 4K</b>MP4 com manifesto por clipe</div>
       <div><b>Por participante</b>Termo de consentimento</div>
@@ -266,7 +266,7 @@ footer nav a:hover{color:var(--w)}
     <input name="nome" placeholder="Nome" required autocomplete="name">
     <input name="empresa" placeholder="Empresa" required autocomplete="organization">
     <input class="full" name="email" type="email" placeholder="E-mail de trabalho" required autocomplete="email">
-    <select name="perfil" id="perfilSel"><option value="empresa">Sou uma empresa</option><option value="lab">Sou um laboratório</option><option value="outro">Outro</option></select>
+    <select name="perfil" id="perfilSel"><option value="empresa">Sou uma empresa</option><option value="lab">Sou um laboratório de IA</option><option value="outro">Outro</option></select>
     <select name="setor" id="setorSel"></select>
     <textarea class="full" name="msg" id="msgTa"></textarea>
     <div class="f-foot"><button class="b b-big b-white" type="submit">Enviar <span class="chev">›</span></button><span class="status" id="status"></span></div>
@@ -275,7 +275,7 @@ footer nav a:hover{color:var(--w)}
 
 <footer>
   <a class="logo" href="#top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
-  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios</a><a href="#privacidade">Privacidade</a><a href="mailto:contato@tatodata.com">Contato</a></nav>
+  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios de IA</a><a href="#privacidade">Privacidade</a><a href="mailto:contato@tatodata.com">Contato</a></nav>
   <span>© 2026 TATO · Rio de Janeiro · Vídeos ilustrativos: Pexels</span>
 </footer>
 
@@ -298,15 +298,15 @@ footer nav a:hover{color:var(--w)}
   const hideOnErr=v=>v.addEventListener('error',()=>v.style.display='none');
 
   // ---------- i18n ----------
-  const EN={'Empresas':'Companies','Laboratórios':'Labs','Setores':'Sectors','Privacidade':'Privacy','Começar':'Get started','Contato':'Contact','Mercado':'Market',
+  const EN={'Empresas':'Companies','Laboratórios de IA':'AI labs','Setores':'Sectors','Privacidade':'Privacy','Começar':'Get started','Contato':'Contact','Mercado':'Market',
   'A próxima geração de IA aprende vendo o mundo real.':'The next generation of AI learns by watching the real world.',
   'Role para ver':'Scroll to explore','Robôs não aprendem com texto.':'Robots don’t learn from text.',
   'Seu vídeo parado vale dinheiro.':'Your idle footage is worth money.',
   'Câmeras de frota, de segurança ou em primeira pessoa. A gente anonimiza, organiza e licencia. Você recebe a cada entrega.':'Fleet, security or first-person cameras. We anonymize, organize and license it. You get paid with every delivery.',
-  'Para empresas':'For companies','Sou uma empresa':'I’m a company','Sou um laboratório':'I’m a lab','R$ 0':'$0','Custo de entrada':'Upfront cost','1–2 semanas':'1–2 weeks','Para avaliar uma amostra':'To evaluate a sample','Sem exclusividade':'Non-exclusive','Você decide o que entra':'You choose what’s included',
+  'Para empresas':'For companies','Sou uma empresa':'I’m a company','Sou um laboratório de IA':'I’m an AI lab','R$ 0':'$0','Custo de entrada':'Upfront cost','1–2 semanas':'1–2 weeks','Para avaliar uma amostra':'To evaluate a sample','Sem exclusividade':'Non-exclusive','Você decide o que entra':'You choose what’s included',
   'Dados que não estão na internet.':'Data that isn’t on the internet.',
   'Oficinas, cozinhas, armazéns, obras e estradas do Brasil. Primeira pessoa, câmeras fixas e veiculares, com rótulos no formato que você precisa.':'Workshops, kitchens, warehouses, construction sites and roads across Brazil. First-person, fixed and vehicle cameras, labeled in the format you need.',
-  'Para laboratórios':'For labs','Até 4K':'Up to 4K','MP4 com manifesto por clipe':'MP4 with per-clip manifest','Por participante':'Per participant','Termo de consentimento':'Signed consent','Comercial':'Commercial','Licença para treino e avaliação':'Licensed for training and evaluation',
+  'Para laboratórios de IA':'For AI labs','Até 4K':'Up to 4K','MP4 com manifesto por clipe':'MP4 with per-clip manifest','Por participante':'Per participant','Termo de consentimento':'Signed consent','Comercial':'Commercial','Licença para treino e avaliação':'Licensed for training and evaluation',
   'Onde tem trabalho, tem dado.':'Wherever there’s work, there’s data.','Qualquer operação com pessoas, mãos ou veículos.':'Any operation with people, hands or vehicles.',
   'Ninguém aparece sem saber.':'No one appears without knowing.',
   'Rostos, placas e telas são borrados antes de qualquer envio. Cada pessoa assina um termo e pode sair quando quiser. O uso é restrito a treinar modelos, nunca a identificar ou avaliar quem aparece.':'Faces, plates and screens are blurred before anything leaves. Every person signs a consent form and can opt out at any time. Use is limited to training models, never to identify or evaluate anyone on camera.',
@@ -315,7 +315,7 @@ footer nav a:hover{color:var(--w)}
   'por hora de vídeo bruto de trabalho em primeira pessoa, em 2026.':'per hour of raw first-person work video in 2026.',
   'de vídeo em primeira pessoa: a escala que a indústria busca para treinar robôs.':'of first-person video: the scale the industry is aiming for to train robots.',
   'Vamos conversar.':'Let’s talk.','Conte o que sua operação grava, ou poderia gravar. Respondemos em até dois dias úteis.':'Tell us what your operation records, or could record. We reply within two business days.',
-  'Nome':'Name','Empresa':'Company','E-mail de trabalho':'Work email','Sou uma empresa':'I’m a company','Sou um laboratório':'I’m a lab','Outro':'Other','Setor':'Sector',
+  'Nome':'Name','Empresa':'Company','E-mail de trabalho':'Work email','Sou uma empresa':'I’m a company','Sou um laboratório de IA':'I’m an AI lab','Outro':'Other','Setor':'Sector',
   'O que vocês gravam hoje? Quantas câmeras, que tipo de trabalho':'What do you record today? How many cameras, what kind of work','Enviar':'Send',
   '© 2026 TATO · Rio de Janeiro · Vídeos ilustrativos: Pexels':'© 2026 TATO · Rio de Janeiro, Brazil · Illustrative footage: Pexels'};
   const SEN={'Frotas':['Fleets','Vehicle camera'],'Oficinas':['Workshops','First-person'],'Armazéns':['Warehouses','Fixed or first-person'],'Cozinhas':['Kitchens','First-person'],'Lavanderias':['Laundries','First-person'],'Construção':['Construction','First-person'],'Elétrica e campo':['Electrical & field','First-person'],'Indústria':['Manufacturing','Fixed or first-person']};
