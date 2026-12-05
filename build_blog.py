@@ -1,0 +1,199 @@
+# Gera /gravar, /blog e os artigos do blog (estático). Rodar: python3 build_blog.py
+import os, json, html
+
+SITE = "https://www.tatodata.com"
+WM = '<svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg>'
+MAIL = "mailto:contato@tatodata.com?subject=Quero%20participar%20do%20piloto&body=Nome%3A%0ACidade%3A%0AO%20que%20voc%C3%AA%20faz%20no%20dia%20a%20dia%20(cozinha%2C%20oficina%2C%20obra%2C%20estoque...)%3A%0ACelular%20(Android%20ou%20iPhone)%3A"
+
+CSS = """
+:root{--ink:#111;--mut:#5f5e5a;--line:#e6e3db;--paper:#faf9f6;--cash:#c8f560;--rec:#ff3b30}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geist',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 22px;background:rgba(250,249,246,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wm{height:18px;width:auto;display:block}
+.nav nav{display:flex;gap:22px;font-size:14.5px;font-weight:500}
+.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.cash{background:var(--cash);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:48px 22px 80px}
+.kicker{font:500 13px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:12px 0 18px}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:40px 0 12px}
+h3{font-size:20px;font-weight:600;margin:28px 0 8px}
+p,ul,ol{margin:0 0 16px}ul,ol{padding-left:22px}li{margin-bottom:6px}
+.lead{font-size:20px;color:#333}
+.meta{font-size:14px;color:var(--mut);margin-bottom:28px}
+.cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:8px 0 28px;background:#ddd}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:24px 0}
+.cta{background:var(--ink);color:#fff;border-radius:20px;padding:28px;margin:40px 0 0;display:grid;gap:14px}
+.cta h3{margin:0;font-size:24px}.cta p{margin:0;color:#cfcfcf}
+.src{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+.src a{word-break:break-word}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:28px}
+.card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card div{padding:16px 18px 20px}.card h3{margin:6px 0 6px;font-size:19px;line-height:1.25}.card p{font-size:15px;color:var(--mut);margin:0}
+footer{border-top:1px solid var(--line);padding:30px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut)}
+footer a{text-decoration:none}
+.hero{position:relative;min-height:78vh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.8))}
+.hero .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;width:100%;padding:40px 22px 56px}
+.hero h1{color:#fff;font-size:clamp(38px,7vw,68px)}
+.hero p{font-size:20px;color:#e6e6e6;max-width:620px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.steps3 .box{margin:0}.steps3 b{display:block;font-size:30px;line-height:1;margin-bottom:8px}
+.grid-img{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.grid-img figure{margin:0}.grid-img img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}.grid-img figcaption{font-size:14px;font-weight:600;margin-top:6px}
+@media(max-width:640px){.nav nav a.hide-m{display:none}body{font-size:17px}}
+"""
+
+def page(title, desc, path, body, ld=None, img="/blog/img/capa.jpg"):
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{SITE}{path}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{SITE}{img}"><meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+{lds}<style>{CSS}</style></head><body>
+<header class="nav"><a href="/" aria-label="TATO">{WM}</a><nav><a href="/gravar">Ganhe gravando</a><a href="/blog">Blog</a><a href="/" class="hide-m">Para empresas</a></nav></header>
+{body}
+<footer><span>© 2026 TATO · tatodata.com</span><span><a href="/gravar">Ganhe gravando</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>
+</body></html>"""
+
+CTA = f"""<div class="cta"><h3>Quer gravar e receber?</h3><p>Estamos abrindo vagas para o piloto da TATO. Você escolhe uma tarefa, grava cerca de 1 minuto com o celular na testa e recebe por minuto aprovado.</p><div><a class="btn cash" href="/gravar">Quero participar</a></div></div>"""
+
+POSTS = [
+ dict(slug="ganhar-dinheiro-gravando-tarefas", img="/blog/img/cozinha.jpg",
+  title="Como ganhar dinheiro gravando tarefas do dia a dia",
+  desc="Empresas de IA e robótica estão pagando por vídeos curtos de tarefas reais. Veja como funciona, quem pode participar e como começar.",
+  kicker="Guia", date="2026-12-05",
+  body="""
+<p class="lead">Cozinhar, organizar um estoque, trocar o óleo de um carro: tarefas que você faz todo dia viraram matéria-prima para uma nova área da inteligência artificial. E tem empresa pagando por elas.</p>
+<h2>Por que alguém pagaria por um vídeo de você cozinhando?</h2>
+<p>Robôs e sistemas de IA que trabalham no mundo físico precisam ver como pessoas reais usam as mãos. Texto e foto da internet não bastam: o que falta são vídeos gravados do ponto de vista de quem faz a tarefa, com as mãos aparecendo, no ritmo normal do dia a dia.</p>
+<p>Esse tipo de vídeo é difícil de conseguir em escala. Por isso, plataformas começaram a pagar pessoas comuns para gravar. No Brasil, o assunto já chegou à TV: o Jornal da Band mostrou brasileiros ganhando dinheiro gravando tarefas domésticas, e o mercado já se expande para comércio, serviços e agricultura.</p>
+<h2>Como funciona, na prática</h2>
+<ol>
+<li><b>Escolha uma tarefa.</b> Cada tarefa tem um exemplo em vídeo e o valor pago aparece antes de você gravar.</li>
+<li><b>Prenda o celular na testa.</b> Uma faixa de cabeça simples resolve. A câmera de trás fica virada para as suas mãos.</li>
+<li><b>Grave cerca de 1 minuto.</b> No seu ritmo, sem encenar.</li>
+<li><b>Envie pelo app.</b> A equipe revisa e, aprovado, o valor entra no seu saldo.</li>
+</ol>
+<h2>Quem pode participar</h2>
+<p>Qualquer pessoa maior de 18 anos que faça tarefas com as mãos: em casa, na cozinha de um restaurante, numa oficina, numa obra, num estoque. Quem trabalha com as mãos tem vantagem, porque as tarefas de trabalho são mais raras e mais procuradas.</p>
+<div class="box"><b>O que costuma ser recusado</b><ul style="margin:8px 0 0"><li>Mãos fora do quadro na maior parte do vídeo.</li><li>Rosto de outras pessoas, crianças ou documentos à vista.</li><li>Imagem tremida, escura ou com a câmera longe demais.</li></ul></div>
+<h2>Cuidados antes de se cadastrar em qualquer plataforma</h2>
+<ul>
+<li>Leia o termo de uso: ele deve dizer para que os vídeos serão usados.</li>
+<li>Confira se a plataforma borra rostos de terceiros e segue a LGPD.</li>
+<li>Desconfie de ganhos mensais muito altos. Reportagens mostram que o valor real depende de horas de vídeo aprovadas, e que repetir a mesma tarefa em casa tem limite.</li>
+<li>Você não deveria precisar pagar nada para começar.</li>
+</ul>
+""" + CTA,
+  sources=[("Jornal da Band: brasileiros ganham dinheiro gravando tarefas domésticas para treinar robôs","https://www.band.com.br/ciencia-e-tecnologia/brasileiros-ganham-dinheiro-gravando-tarefas-domesticas-para-treinar-robos"),
+           ("TNH1: brasileiros ganham para gravar tarefas domésticas usadas no treino de robôs","https://www.tnh1.com.br/tnh1-variedades/?p=37409")]),
+ dict(slug="quanto-paga-gravar-videos-para-ia", img="/blog/img/cafe.jpg",
+  title="Quanto paga gravar vídeos para treinar IA no Brasil?",
+  desc="Valores que as plataformas divulgam, o que realmente conta para o pagamento e como calcular quanto você pode ganhar gravando tarefas.",
+  kicker="Dinheiro", date="2026-12-05",
+  body="""
+<p class="lead">A pergunta que todo mundo faz antes de começar. A resposta curta: depende de quantos minutos de vídeo forem aprovados, não de quanto tempo você passou gravando.</p>
+<h2>A unidade é o tempo aprovado</h2>
+<p>As plataformas pagam pelo tempo de vídeo que passa na revisão. Se você gravar 10 minutos e 7 forem aprovados, recebe por 7. Por isso, gravar certo da primeira vez vale mais do que gravar muito.</p>
+<h2>O que o mercado mostra hoje</h2>
+<ul>
+<li>Uma referência pública da Hub, uma das plataformas do setor, indicava US$ 3,00 por hora de gravação aprovada em tarefas residenciais, em novembro de 2026.</li>
+<li>Uma reportagem do TNH1 apurou que o pagamento real costuma ficar entre R$ 20 e R$ 25 por hora de vídeo validada, bem abaixo da renda média de R$ 4.500 por mês anunciada por uma empresa.</li>
+</ul>
+<h2>Como funciona na TATO</h2>
+<p>Na TATO, o valor por minuto aprovado aparece em cada tarefa <b>antes</b> de você gravar. Tarefas de trabalho (oficina, obra, cozinha profissional, estoque) tendem a valer mais, porque são mais difíceis de encontrar.</p>
+<div class="box"><b>Como calcular</b><p style="margin:8px 0 0">Minutos aprovados × valor por minuto da tarefa = quanto você recebe. Exemplo: 20 vídeos de 1 minuto aprovados numa tarefa de R$ X por minuto rendem 20 × X.</p></div>
+<h2>Como aumentar a aprovação</h2>
+<ul><li>Mãos sempre visíveis e perto da câmera.</li><li>Boa luz e celular firme na testa.</li><li>Uma tarefa por vídeo, do começo ao fim.</li><li>Variar o lugar e os objetos: vídeos repetidos valem menos.</li></ul>
+""" + CTA,
+  sources=[("Skdesu: Hub Data, como ganhar dinheiro gravando tarefas","https://skdesu.com/hub-data-ganhar-dinheiro-gravando-tarefas/"),
+           ("TNH1: brasileiros ganham para gravar tarefas domésticas","https://www.tnh1.com.br/tnh1-variedades/?p=37409")]),
+ dict(slug="como-gravar-video-celular-na-testa", img="/blog/img/parafusos.jpg",
+  title="Como gravar com o celular na testa e ter o vídeo aprovado",
+  desc="Guia prático: faixa de cabeça, enquadramento, luz e os erros que fazem um vídeo ser recusado.",
+  kicker="Como gravar", date="2026-12-05",
+  body="""
+<p class="lead">O segredo de um vídeo aprovado é simples: a câmera precisa ver o que os seus olhos veem enquanto as suas mãos trabalham.</p>
+<h2>1. O equipamento</h2>
+<p>Você só precisa do celular e de uma faixa de cabeça para celular, dessas vendidas para gravar vídeos em primeira pessoa. Pesquisadores já mostraram que um celular comum preso na cabeça grava vídeo bom o suficiente para treinar robôs.</p>
+<h2>2. O enquadramento</h2>
+<ul><li>Câmera de trás, celular na horizontal ou como a tarefa pedir.</li><li>Incline levemente para baixo: suas mãos devem ficar no centro da imagem.</li><li>Distância de braço: nem colado no objeto, nem longe demais.</li></ul>
+<h2>3. Luz e estabilidade</h2>
+<ul><li>Prefira luz natural ou o ambiente bem iluminado.</li><li>Movimente a cabeça com calma. Gire o corpo em vez de virar a cabeça rápido.</li></ul>
+<h2>4. Privacidade</h2>
+<ul><li>Não grave o rosto de outras pessoas nem crianças.</li><li>Evite telas, documentos e etiquetas com nomes.</li><li>Grave só onde você tem permissão.</li></ul>
+<h2>5. Os erros mais comuns</h2>
+<ol><li>Mãos saindo do quadro.</li><li>Câmera apontada para o horizonte em vez das mãos.</li><li>Vídeo curto demais ou com a tarefa pela metade.</li><li>Encenar: faça no ritmo normal.</li></ol>
+""" + CTA,
+  sources=[("EgoKit (2026): gravação egocêntrica com celular e headsets","https://arxiv.org/abs/2605.16797")]),
+ dict(slug="por-que-empresas-de-ia-pagam-por-videos", img="/blog/img/obra.jpg",
+  title="Por que empresas de IA pagam por vídeos em primeira pessoa",
+  desc="O que é IA física, por que robôs aprendem com vídeos de mãos humanas e o papel do Brasil nesse mercado.",
+  kicker="Entenda", date="2026-12-05",
+  body="""
+<p class="lead">Os modelos de linguagem aprenderam lendo a internet. Os robôs precisam aprender vendo gente trabalhar, e esse tipo de vídeo quase não existe.</p>
+<h2>O que é "IA física"</h2>
+<p>É a inteligência artificial que age no mundo real: braços robóticos em fábricas, robôs em armazéns e, cada vez mais, humanoides pensados para casas e serviços. Para aprender a pegar, cortar, apertar ou dobrar, esses sistemas estudam demonstrações humanas.</p>
+<h2>Por que primeira pessoa</h2>
+<p>Gravado da cabeça de quem faz, o vídeo mostra exatamente o que importa: onde estão as mãos, o que elas seguram e em que ordem a tarefa acontece. Grandes bases de pesquisa, como Ego4D, EPIC-KITCHENS e EgoDex, da Apple, foram construídas assim.</p>
+<h2>O papel do Brasil</h2>
+<p>Diversidade conta. Cozinhas, oficinas, obras e comércios brasileiros têm ferramentas, objetos e jeitos de trabalhar diferentes dos que aparecem nas bases americanas e europeias. É isso que a TATO organiza: vídeo do mundo real, do Brasil, com consentimento e privacidade.</p>
+<h2>E a privacidade?</h2>
+<p>Na TATO, quem grava assina um termo que explica o uso. Rostos de terceiros, placas, telas e documentos são borrados antes de qualquer entrega, seguindo a LGPD.</p>
+<p>Tem uma empresa com câmeras de frota, segurança ou operação? <a href="/">Veja como a TATO trabalha com empresas</a>.</p>
+""" + CTA,
+  sources=[("Ego4D","https://ego4d-data.org/"),("EPIC-KITCHENS (arXiv)","https://arxiv.org/abs/2005.00343"),("EgoDex, Apple (arXiv)","https://arxiv.org/abs/2505.11709")]),
+]
+
+os.makedirs("blog/img", exist_ok=True)
+for p in POSTS:
+    srcs = '<div class="src"><b>Fontes</b><ul>' + "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{html.escape(t)}</a></li>' for t,u in p["sources"]) + '</ul></div>'
+    body = f'<main class="wrap"><article><div class="kicker">{p["kicker"]}</div><h1>{p["title"]}</h1><div class="meta">Equipe TATO · 5 de dezembro de 2026</div><img class="cover" src="{p["img"]}" alt="">{p["body"]}{srcs}</article></main>'
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"author":{"@type":"Organization","name":"TATO"},"publisher":{"@type":"Organization","name":"TATO","logo":{"@type":"ImageObject","url":SITE+"/tato-logo.png"}},"image":SITE+p["img"],"mainEntityOfPage":SITE+"/blog/"+p["slug"]}]
+    open(f'blog/{p["slug"]}.html','w').write(page(p["title"]+" · TATO", p["desc"], "/blog/"+p["slug"], body, ld, p["img"]))
+
+cards = "".join(f'<a class="card" href="/blog/{p["slug"]}"><img src="{p["img"]}" alt="" loading="lazy"><div><span class="kicker">{p["kicker"]}</span><h3>{p["title"]}</h3><p>{p["desc"]}</p></div></a>' for p in POSTS)
+open("blog/index.html","w").write(page("Blog da TATO · Renda extra gravando tarefas e IA física", "Guias sobre como ganhar dinheiro gravando tarefas, quanto paga, como gravar e por que empresas de IA compram vídeo em primeira pessoa.", "/blog",
+  f'<main class="wrap" style="max-width:1080px"><div class="kicker">Blog</div><h1>Ganhe gravando o que você já faz</h1><p class="lead">Guias práticos sobre gravar tarefas, receber por isso e entender a IA que aprende com as suas mãos.</p><div class="cards">{cards}</div></main>'))
+
+faq = [("Precisa de algum equipamento?","Só o celular que você já tem e uma faixa de cabeça para prender o celular."),
+       ("Quanto tempo leva cada vídeo?","Cerca de 1 minuto por tarefa. A revisão leva até 2 dias."),
+       ("Como recebo?","Por minuto aprovado. O valor de cada tarefa aparece antes de você gravar, e o pagamento do piloto é combinado direto com a TATO."),
+       ("Quem pode participar?","Maiores de 18 anos que façam tarefas com as mãos em casa ou no trabalho."),
+       ("E a minha privacidade?","Você assina um termo que explica o uso. Rostos de terceiros, placas, telas e documentos são borrados antes de qualquer entrega, conforme a LGPD.")]
+faq_html = "".join(f'<div class="box"><b>{q}</b><p style="margin:6px 0 0">{a}</p></div>' for q,a in faq)
+ld_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}
+grav = f"""<section class="hero"><img src="/blog/img/hero.jpg" alt=""><div class="in"><div class="kicker" style="color:#ddd">Piloto TATO · vagas abertas</div><h1>Ganhe dinheiro gravando o que você já faz.</h1><p>Cozinha, oficina, obra, estoque. Grave cerca de 1 minuto com o celular na testa e receba por minuto aprovado.</p><p style="margin-top:22px"><a class="btn cash" href="{MAIL}">Quero participar</a></p></div></section>
+<main class="wrap" style="max-width:960px">
+<h2 style="margin-top:0">Como funciona</h2>
+<div class="steps3"><div class="box"><b>1</b>Escolha uma tarefa e assista ao vídeo de exemplo.</div><div class="box"><b>2</b>Prenda o celular na testa e grave cerca de 1 minuto.</div><div class="box"><b>3</b>Envie. Aprovado, o valor entra no seu saldo.</div></div>
+<h2>Tarefas abertas no piloto</h2>
+<div class="grid-img">
+<figure><img src="/blog/img/t-massa.jpg" alt="" loading="lazy"><figcaption>Cortar massa</figcaption></figure>
+<figure><img src="/blog/img/t-cafe.jpg" alt="" loading="lazy"><figcaption>Café com leite</figcaption></figure>
+<figure><img src="/blog/img/t-parafusos.jpg" alt="" loading="lazy"><figcaption>Separar parafusos</figcaption></figure>
+<figure><img src="/blog/img/t-oleo.jpg" alt="" loading="lazy"><figcaption>Óleo no motor</figcaption></figure>
+<figure><img src="/blog/img/t-furadeira.jpg" alt="" loading="lazy"><figcaption>Furadeira</figcaption></figure>
+<figure><img src="/blog/img/t-estoque.jpg" alt="" loading="lazy"><figcaption>Conferir estoque</figcaption></figure>
+</div>
+<h2>Perguntas frequentes</h2>{faq_html}
+<div class="cta"><h3>Entre no piloto</h3><p>Mande seu nome, cidade e o que você faz no dia a dia. A gente responde com o convite do app.</p><div><a class="btn cash" href="{MAIL}">Quero participar</a></div></div>
+<h2>Leia também</h2><div class="cards">{cards}</div>
+</main>"""
+open("gravar.html","w").write(page("Ganhe dinheiro gravando tarefas · TATO", "Grave cerca de 1 minuto de tarefas do seu dia a dia com o celular na testa e receba por minuto aprovado. Vagas abertas no piloto da TATO.", "/gravar", grav, [ld_faq], "/blog/img/hero.jpg"))
+
+sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in ["/","/labs","/gravar","/blog"]+["/blog/"+p["slug"] for p in POSTS]:
+    sm.append(f"<url><loc>{SITE}{u}</loc></url>")
+sm.append("</urlset>")
+open("sitemap.xml","w").write("\n".join(sm)+"\n")
+print("ok")
