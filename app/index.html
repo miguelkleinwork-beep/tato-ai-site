@@ -43,7 +43,8 @@ video{display:block}
 .err{color:var(--bad);font-size:14px;font-weight:600}
 .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 @media (max-width:350px){.pad,.sec{padding-left:14px;padding-right:14px}.bal{margin:0 14px;padding:18px}.rail,.cats,.pgrid,.list{padding-left:14px;padding-right:14px}.pgrid{grid-template-columns:1fr 1fr;gap:8px}.poster .cap h3{font-size:15px}}
-@media (min-width:481px){body{background:#e8e5dc}#app{background:var(--paper);box-shadow:0 0 0 1px var(--line)}}
+@media (max-width:700px){#app,#onb{max-width:none}}
+@media (min-width:701px){body{background:#e8e5dc}#app{background:var(--paper);box-shadow:0 0 0 1px var(--line)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
