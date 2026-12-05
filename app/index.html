@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TATO · App de captura (prévia)</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direta, sobre dinheiro. "Ganhe", "receba", nunca jargão.
+   IDEA: um app de renda feito de fotos: cada tarefa é uma foto grande com o valor em cima, como um cartaz.
+   PICTURE: fotos reais em tela cheia (apresentação, tarefas, exemplo em vídeo).
+   COLOUR/TYPE: preto e papel; verde-limão só para dinheiro; vermelho só para gravar. Títulos em Bricolage Grotesque, texto em Figtree.
+   LAYOUT: celular. Início = saldo + carrossel de tarefas + categorias + em breve. Tarefa = vídeo em tela cheia com folha embaixo. */
+:root{color-scheme:light;--paper:#f3f1ea;--card:#ffffff;--line:#e3dfd4;--ink:#0f0f0f;--mut:#6b675f;--soft:#e9e6dc;--rec:#ff3b2f;--cash:#c8f560;--ok:#1d6b3b;--okbg:#e3f1e7;--bad:#a42a1f;--badbg:#fbe7e3;--wait:#7a5a12;--waitbg:#f7eed6;--d:'Bricolage Grotesque',Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;-webkit-text-size-adjust:100%;background:var(--paper);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-family:var(--d);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(26px,8vw,34px)}h2{font-size:clamp(20px,6vw,24px)}h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:12.5px;color:var(--mut)}
+button,input,select,textarea{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.b.rec{background:var(--rec)}.b.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b.lite{background:#fff;color:var(--ink)}.b.full{width:100%}.b.sm{min-height:40px;font-size:14px;padding:0 16px}
+.b:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.wait{background:var(--waitbg);color:var(--wait)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hidden{display:none!important}
+.empty{padding:30px 20px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:22px;display:grid;gap:14px;justify-items:center}
+.reason{background:var(--badbg);color:var(--bad);border-radius:14px;padding:10px 12px;font-size:14px}
+.seg{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15px;align-items:start}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+video{display:block}
+.err{color:var(--bad);font-size:14px;font-weight:600}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:350px){.pad,.sec{padding-left:14px;padding-right:14px}.bal{margin:0 14px;padding:18px}.rail,.cats,.pgrid,.list{padding-left:14px;padding-right:14px}.pgrid{grid-template-columns:1fr 1fr;gap:8px}.poster .cap h3{font-size:15px}}
+@media (min-width:481px){body{background:#e8e5dc}#app{background:var(--paper);box-shadow:0 0 0 1px var(--line)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* ---------- app ---------- */
+#app{max-width:480px;margin:0 auto;min-height:100dvh}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 6px}
+.wm{height:16px;width:auto}
+.av{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--cash);display:grid;place-items:center;font-weight:800;font-size:14px}
+main.p{padding:8px 0 calc(110px + env(safe-area-inset-bottom))}
+.pad{padding:0 20px}
+.view{display:none}.view.on{display:grid;gap:26px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--ink);border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav.tabs a{white-space:nowrap;display:flex;align-items:center;gap:8px;height:48px;padding:0 clamp(12px,4vw,18px);border-radius:999px;font-size:14px;font-weight:800;color:rgba(255,255,255,.65);text-decoration:none}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a span{display:none}
+nav.tabs a[aria-current=page]{background:#fff;color:var(--ink)}nav.tabs a[aria-current=page] span{display:inline}
+/* saldo */
+.bal{margin:0 20px;background:var(--ink);color:#fff;border-radius:28px;padding:22px;display:grid;gap:18px}
+.bal .k{font-size:13px;font-weight:700;color:rgba(255,255,255,.6)}
+.bal .amt{font-family:var(--d);font-size:clamp(38px,13vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cash)}
+.bal .st{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:rgba(255,255,255,.65)}.bal .st b{display:block;color:#fff;font-size:20px;font-family:var(--d)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px}.sec a{font-size:14px;font-weight:800;color:var(--ink)}
+/* carrossel / cartazes */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,70%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.poster{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:#222;color:#fff;text-align:left;border:0;padding:0;cursor:pointer;scroll-snap-align:start;width:100%}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
+.poster .price{position:absolute;left:12px;top:12px;z-index:2;background:var(--cash);color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+.poster .cap{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:grid;gap:4px}
+.poster .cap h3{color:#fff;font-size:20px}.poster .cap span{font-size:13px;color:rgba(255,255,255,.8);font-weight:600}
+.poster.soon{cursor:default}.poster.soon img{filter:grayscale(1) brightness(.7)}.poster.soon .price{background:rgba(255,255,255,.9)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 20px}
+.pgrid .poster .cap h3{font-size:16px}
+/* categorias */
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:84px;gap:14px;overflow-x:auto;padding:0 20px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{display:grid;gap:8px;justify-items:center;background:none;border:0;cursor:pointer;font-size:13px;font-weight:700;padding:0}
+.cat img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--line)}
+.cat[aria-pressed=true] img{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+/* onboarding em tela cheia */
+#onb{position:fixed;inset:0;z-index:20;background:#000;color:#fff;max-width:480px;margin:0 auto;overflow:hidden}
+#onb .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+#onb .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.92) 78%)}
+#onb .bars{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:5px;z-index:2}
+#onb .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35)}#onb .bars i.on{background:#fff}
+#onb .skip{position:absolute;top:calc(28px + env(safe-area-inset-top));right:12px;z-index:2;background:none;border:0;color:#fff;font-weight:700;padding:8px;cursor:pointer}
+#onb .wmo{position:absolute;top:calc(36px + env(safe-area-inset-top));left:20px;z-index:2;height:15px;color:#fff}
+#onb .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;max-height:calc(100% - 70px);overflow-y:auto;padding:24px 22px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px}
+#onb h1{font-size:clamp(28px,9.5vw,42px);color:#fff}#onb .txt p{font-size:17px;color:rgba(255,255,255,.82)}
+#onb .chip{justify-self:start;background:var(--cash);color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.consent{display:grid;gap:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;padding:12px 14px;background:rgba(255,255,255,.1);border-radius:16px;cursor:pointer;backdrop-filter:blur(6px)}
+.chk input{width:22px;height:22px;min-height:22px;flex:none;margin:0;accent-color:var(--cash)}
+details.terms{font-size:13.5px;color:rgba(255,255,255,.8)}details.terms summary{cursor:pointer;font-weight:700}
+details.terms div{display:grid;gap:8px;margin-top:10px;max-height:28vh;overflow:auto}
+#onb .err{color:#ffb4ab}
+/* tarefa em tela cheia */
+#v-gravar.on{gap:0}
+.hero-v{position:relative;height:clamp(300px,58svh,620px);background:#000;overflow:hidden}
+.hero-v video,.hero-v img{width:100%;height:100%;object-fit:cover}
+.hero-v .back{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.hero-v .ex{position:absolute;right:14px;top:20px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.sheet{position:relative;margin-top:-28px;background:var(--paper);border-radius:28px 28px 0 0;padding:24px 20px 10px;display:grid;gap:18px}
+.sheet .price{justify-self:start;background:var(--cash);font-weight:800;font-size:15px;padding:7px 14px;border-radius:999px}
+.sticky{padding:4px 0}
+.b.big{min-height:62px;font-size:18px}.dot{width:16px;height:16px;border-radius:50%;border:3px solid #fff}
+.prev video{width:100%;border-radius:22px;background:#000;max-height:60vh}
+.okmsg{display:grid;justify-items:center;text-align:center;gap:14px;padding:26px 8px}
+.okc{width:84px;height:84px;border-radius:50%;background:var(--cash);display:grid;place-items:center}.okc svg{width:40px;height:40px}
+/* meus vídeos */
+.vrow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.vrow img{width:64px;height:84px;border-radius:14px;object-fit:cover}
+.vrow .t{display:grid;gap:4px}
+.list{display:grid;gap:12px;padding:0 20px}
+/* painel reaproveita estes estilos */
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:30}
+.rs{display:flex;gap:6px;flex-wrap:wrap}.rs button{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;cursor:pointer}.rs button:hover{border-color:var(--bad);color:var(--bad)}
+/* ---------- painel da equipe ---------- */
+#painel{display:none;min-height:100dvh}
+body.adm #app{display:none}body.adm #painel{display:block}body.adm #onb{display:none!important}
+.ph{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:18px max(3vw,20px);border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.ph .l{display:flex;align-items:center;gap:14px}.ph .l span{font-weight:700;color:var(--mut)}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptabs button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:transparent;font-weight:700;color:var(--mut);cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pm{max-width:1240px;margin:0 auto;padding:24px max(3vw,20px) 60px;display:grid;gap:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.kpi span{font-size:13px;color:var(--mut);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rev video{max-height:340px}
+.rs{display:flex;gap:6px;flex-wrap:wrap}.rs button{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;cursor:pointer}.rs button:hover{border-color:var(--bad);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12.5px;color:var(--mut);font-weight:700}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:10px;border-radius:6px;background:var(--ink)}.bar s{display:block;background:var(--soft);border-radius:6px;text-decoration:none}
+.formg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.formg{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:30}
+
+</style>
+
+<div id="onb" class="hidden" role="dialog" aria-modal="true" aria-label="Boas-vindas"></div>
+
+<div id="app">
+<header class="top">
+  <svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg>
+  <span class="av" id="av" aria-hidden="true">T</span>
+</header>
+<main class="p">
+<section class="view" id="v-inicio">
+  <div class="pad"><h1 id="hi">Ganhe gravando o que você já faz.</h1></div>
+  <div class="bal">
+    <div><div class="k">Você tem a receber</div><div class="amt" id="h-rs">R$ 0,00</div></div>
+    <div class="st"><div><b id="h-min">0</b>minutos aprovados</div><div><b id="h-env">0</b>vídeos enviados</div><div><b id="h-an">0</b>em análise</div></div>
+  </div>
+  <div class="sec"><h2>Pagando agora</h2><a href="#tarefas">Ver todas</a></div>
+  <div class="rail" id="h-rail"></div>
+  <div class="sec"><h2>Categorias</h2></div>
+  <div class="cats" id="h-cats"></div>
+  <div class="pad"><button class="b ghost full" type="button" id="re-onb">Como funciona</button></div>
+</section>
+
+<section class="view" id="v-tarefas">
+  <div class="pad" style="display:grid;gap:8px"><h1>Tarefas pagas</h1><p class="mut">Toque para ver o exemplo e gravar.</p></div>
+  <div class="cats" id="cats"></div>
+  <div class="pgrid" id="tasks"></div>
+</section>
+
+<section class="view" id="v-gravar"><div id="g-body"></div></section>
+
+<section class="view" id="v-minhas">
+  <div class="pad"><h1>Meus vídeos</h1></div>
+  <div class="list" id="mine"></div>
+</section>
+</main>
+<nav class="tabs" aria-label="Navegação">
+  <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+  <a href="#tarefas" data-v="tarefas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Tarefas</span></a>
+  <a href="#minhas" data-v="minhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Meus vídeos</span></a>
+</nav>
+</div>
+
+<!-- ================= PAINEL DA EQUIPE ================= -->
+<div id="painel">
+  <header class="ph">
+    <div class="l"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><span>Painel da equipe</span></div>
+    <div class="ptabs" id="ptabs"><button data-p="geral" aria-pressed="true">Visão geral</button><button data-p="revisao" aria-pressed="false">Revisão <span id="q-n"></span></button><button data-p="pessoas" aria-pressed="false">Participantes</button><button data-p="parceiros" aria-pressed="false">Parceiros</button><button data-p="tarefas" aria-pressed="false">Tarefas</button></div>
+  </header>
+  <div class="pm">
+    <section id="p-geral" class="pv">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2" style="margin-top:18px">
+        <div class="card"><div class="row"><h3>Chegando agora</h3><button class="b ghost sm" data-go="revisao" type="button">Abrir revisão</button></div><div class="tw"><table id="recent"></table></div></div>
+        <div class="card"><h3>Minutos aprovados por tarefa</h3><div class="bars" id="bytask"></div></div>
+      </div>
+    </section>
+    <section id="p-revisao" class="pv hidden">
+      <div class="row"><h2>Fila de revisão</h2><div class="seg" id="rf" style="flex:none"><button aria-pressed="true" data-f="analise">Em análise</button><button aria-pressed="false" data-f="aprovado">Aprovados</button><button aria-pressed="false" data-f="recusado">Recusados</button></div></div>
+      <div class="revs" id="rev" style="margin-top:14px"></div>
+    </section>
+    <section id="p-pessoas" class="pv hidden">
+      <h2>Participantes</h2>
+      <p class="mut sm" style="margin:6px 0 14px">Para convidar alguém, use o botão Compartilhar deste app e mande o link. A pessoa só vê a parte de gravar.</p>
+      <div class="card tw"><table id="people"></table></div>
+    </section>
+    <section id="p-parceiros" class="pv hidden">
+      <h2>Parceiros e indicações</h2>
+      <p class="mut sm" style="margin:6px 0 14px">Cada criador tem um código. Quem entra pelo link dele (tatodata.com/gravar?ref=CÓDIGO) ou digita o código no cadastro conta como indicado. Ativo = pelo menos 5 minutos aprovados.</p>
+      <div class="grid2">
+        <div class="card tw"><table id="ptable"></table></div>
+        <form class="card" id="f-partner"><h3>Novo parceiro</h3>
+          <label class="f">Código (curto, sem espaço)<input id="pa-code" required maxlength="24" pattern="[a-z0-9_-]+" placeholder="naty"></label>
+          <label class="f">Nome<input id="pa-name" maxlength="60" placeholder="Naty Carolina"></label>
+          <label class="f">Instagram<input id="pa-ig" maxlength="60" placeholder="@natycarolina_"></label>
+          <button class="b pri" type="submit">Salvar parceiro</button>
+        </form>
+      </div>
+    </section>
+    <section id="p-tarefas" class="pv hidden">
+      <div class="grid2">
+        <div class="card tw"><h3>Tarefas</h3><table id="ttable"></table></div>
+        <form class="card" id="f-task"><h3>Nova tarefa</h3>
+          <label class="f">Título<input id="t-title" required maxlength="80" placeholder="Ex.: Trocar pneu de bicicleta"></label>
+          <div class="formg"><label class="f">Categoria<select id="t-cat"></select></label><label class="f">Ambiente<input id="t-env" maxlength="80" placeholder="Onde se grava"></label></div>
+          <div class="formg"><label class="f">Minutos por vídeo<input id="t-min" type="number" min="0.5" step="0.5" value="1"></label><label class="f">R$ por minuto aprovado<input id="t-rate" type="number" min="0" step="0.05" value="0.50"></label></div>
+          <label class="f">Passos (um por linha)<textarea id="t-steps" rows="4"></textarea></label>
+          <button class="b pri" type="submit">Publicar tarefa</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+(Math.round((+v||0)*100)/100).toFixed(2).replace('.',',');
+const num=v=>String(Math.round((+v||0)*10)/10).replace('.',',');
+const dt=s=>new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+const ST={analise:['Em análise','wait'],aprovado:['Aprovado','ok'],recusado:['Recusado','bad'],pago:['Pago','ok']};
+const stOf=i=>i.paid?'pago':i.status;
+const REASONS=['Mãos fora do quadro','Imagem tremida ou escura','Rosto de outra pessoa','Tarefa diferente da pedida','Vídeo muito curto'];
+const EXC={'Cozinha':'cortar','Oficina':'ferramenta','Obra':'furadeira','Armazém':'caixas'};
+const exOf=t=>t.ex||EXC[t.cat]||'cortar';
+const CATIMG={'Cozinha':'ph/c-cozinha.jpg','Oficina':'ph/c-oficina.jpg','Obra':'ph/s-obra.jpg','Armazém':'ph/c-armazem.jpg'};
+const SOON=[['Entregas de moto','ph/s-entrega.jpg'],['Direção','ph/s-direcao.jpg'],['Empilhadeira','ph/s-empilhadeira.jpg'],['Linha de produção','ph/s-esteira.jpg']];
+
+let db=null,assets=null,user=null,uid=null,admin=false,tasks=[],mine={items:[]},cat='Todas',cur=null,file=null,dur=0,allSubs=[],subsDocs={},rf='analise',ready=false,me=null;
+const isPanel=()=>location.hash.startsWith('#painel');
+
+/* ---------- apresentação ---------- */
+const OB=[
+ {img:'ph/on1.jpg',t:'Ganhe dinheiro gravando o que você já faz.',p:'Cozinhar, organizar, consertar. A TATO paga por vídeos curtos dessas tarefas.'},
+ {img:'ph/on2.jpg',t:'Veja o exemplo. Grave 1 minuto.',p:'Cada tarefa mostra um vídeo de exemplo. Celular preso na testa, mãos aparecendo.'},
+ {img:'ph/on3.jpg',t:'Receba por minuto aprovado.',p:'O valor aparece antes de você gravar. A gente revisa em até 2 dias.'},
+ {img:'ph/on4.jpg',t:'Antes de começar',consent:true}
+];
+let ob=0;
+function refGuess(){try{const m=(location.hash+location.search).match(/ref=([a-z0-9_-]+)/i);if(m){try{localStorage.setItem('tato_ref',m[1])}catch(e){}return m[1].toLowerCase()}return localStorage.getItem('tato_ref')||''}catch(e){return ''}}
+function openOnb(i=0){ob=i;$('#onb').classList.remove('hidden');renderOnb()}
+function renderOnb(){const s=OB[ob],last=ob===OB.length-1;
+ $('#onb').innerHTML=`<img class="bg" src="${s.img}" alt=""><div class="shade"></div>
+ <div class="bars">${OB.map((_,i)=>`<i class="${i<=ob?'on':''}"></i>`).join('')}</div>
+ <svg class="wmo" viewBox="0 0 150 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg>
+ ${last?'':'<button class="skip" type="button" id="ob-skip">Pular</button>'}
+ <div class="txt">${s.chip?`<span class="chip">${s.chip}</span>`:''}<h1>${s.t}</h1>${s.p?`<p>${s.p}</p>`:''}
+ ${s.consent?`<form class="consent" id="f-termo">
+  <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Tenho 18 anos ou mais.</label>
+  <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Vou gravar só onde tenho permissão, sem rosto de outras pessoas, menores ou documentos à vista.</label>
+  <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Autorizo a TATO a usar e licenciar os vídeos que eu enviar, como diz o termo.</label>
+  <label class="chk" style="display:grid;gap:6px;cursor:default"><span>Código de indicação (opcional)</span><input id="ref" maxlength="24" value="${esc(mine.ref||refGuess())}" placeholder="Ex.: naty" style="min-height:44px;background:rgba(255,255,255,.9);color:#111;border:0"></label>
+  <details class="terms"><summary>Ler o termo completo</summary><div>
+   <p><b>O que é.</b> A TATO coleta vídeos em primeira pessoa de tarefas reais para treinar sistemas de IA e robôs, e pode licenciá-los a empresas de tecnologia.</p>
+   <p><b>O que você envia.</b> Os vídeos que grava, a tarefa escolhida e o local que informar. Não pedimos documentos nem dados bancários aqui.</p>
+   <p><b>Privacidade.</b> Rostos de terceiros, placas, telas e documentos são borrados antes de qualquer entrega. Seus dados seguem a LGPD.</p>
+   <p><b>Seus direitos.</b> Participar é voluntário. Você pode pedir a exclusão dos vídeos ainda não entregues em contato@tatodata.com.</p>
+   <p><b>Pagamento.</b> No piloto, o valor por minuto aprovado aparece em cada tarefa e o pagamento é combinado direto com a TATO.</p>
+  </div></details><p class="err" id="termo-err"></p></form>`:''}
+ <div class="row" style="flex-wrap:nowrap">${ob>0?'<button class="b lite" type="button" id="ob-back" style="flex:none;width:60px;padding:0" aria-label="Voltar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>':''}<button class="b ${last?'rec':'lite'}" type="button" id="ob-next" style="flex:1">${last?'Aceitar e ver tarefas':'Continuar'}</button></div></div>`;
+ $('#ob-next').onclick=next;$('#ob-back')&&($('#ob-back').onclick=()=>{ob--;renderOnb()});$('#ob-skip')&&($('#ob-skip').onclick=()=>{ob=OB.length-1;renderOnb()})}
+async function next(){if(ob<OB.length-1){ob++;renderOnb();return}
+ const f=$('#f-termo');if(!f.reportValidity())return;
+ if(!mine.consent){if(!db||!uid){mine.consent={at:new Date().toISOString()};$('#onb').classList.add('hidden');location.hash='tarefas';route();return}
+  mine.consent={at:new Date().toISOString(),version:'piloto-2026-12'};const rf0=(($('#ref')||{}).value||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(rf0)mine.ref=rf0;
+  try{await db.doc('subs/'+uid).set(mine)}catch(e){mine.consent=null;$('#termo-err').textContent='Não foi possível salvar. Tente de novo.';return}}
+ $('#onb').classList.add('hidden');location.hash=cur?'gravar':'tarefas';route()}
+$('#re-onb').onclick=()=>openOnb(0);
+
+/* ---------- rotas ---------- */
+const views=['inicio','tarefas','gravar','minhas'];
+function route(){
+ if(isPanel()){if(admin){document.body.classList.add('adm');renderPanel();return}if(ready){location.hash='inicio';return}}
+ document.body.classList.remove('adm');
+ let v=(location.hash||'#inicio').slice(1).split(/[?&]/)[0];if(v.startsWith('ref='))v='inicio';if(!views.includes(v))v='inicio';
+ if(v==='gravar'&&!cur)v='tarefas';if(v==='gravar'&&!$('#g-body').innerHTML)renderRec();
+ for(const x of views)$('#v-'+x).classList.toggle('on',x===v);
+ for(const a of $$('nav.tabs a'))(a.dataset.v===v||(v==='gravar'&&a.dataset.v==='tarefas'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ $('.top').classList.toggle('hidden',v==='gravar');$('nav.tabs').classList.toggle('hidden',v==='gravar');
+ if(ready&&!mine.consent&&$('#onb').classList.contains('hidden'))openOnb(0);
+ scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- início e tarefas ---------- */
+const active=()=>tasks.filter(t=>t.active!==false);
+const poster=t=>`<button class="poster task" type="button" data-id="${esc(t.id)}"><img src="ex/${esc(exOf(t))}.jpg" alt="" loading="lazy"><span class="price">${brl(t.rate)}/min</span><span class="cap"><h3>${esc(t.title)}</h3><span>${esc(t.cat||'')} · ~${esc(t.minutes||1)} min</span></span></button>`;
+const catsOf=()=>[...new Set(active().map(t=>t.cat).filter(Boolean))];
+const catBtn=(c,img)=>`<button class="cat" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}"><img src="${img}" alt="">${esc(c)}</button>`;
+function renderHome(){const it=mine.items||[];
+ $('#h-env').textContent=it.length;$('#h-an').textContent=it.filter(i=>i.status==='analise').length;
+ $('#h-min').textContent=num(it.filter(i=>i.status==='aprovado').reduce((a,i)=>a+(+i.approvedMin||0),0));
+ $('#h-rs').textContent=brl(it.filter(i=>i.status==='aprovado'&&!i.paid).reduce((a,i)=>a+(+i.approvedMin||0)*(+i.rate||0),0));
+ const a=active();$('#h-rail').innerHTML=a.length?a.map(poster).join(''):`<div class="empty" style="grid-column:1/-1">${db?'Nenhuma tarefa aberta agora.':'Abra pelo link que a TATO te mandou para ver as tarefas.'}</div>`;
+ $('#h-cats').innerHTML=catsOf().map(c=>catBtn(c,CATIMG[c]||'ex/'+(EXC[c]||'cortar')+'.jpg')).join('');
+ 
+ if(me&&me.name){const f=me.name.split(' ')[0];$('#hi').textContent=`Oi, ${f}. Bora gravar?`;$('#av').textContent=f[0].toUpperCase()}}
+function renderTasks(){const cs=['Todas',...catsOf()];
+ $('#cats').innerHTML=cs.map(c=>catBtn(c,c==='Todas'?'ph/on1.jpg':(CATIMG[c]||'ex/'+(EXC[c]||'cortar')+'.jpg'))).join('');
+ const show=active().filter(t=>cat==='Todas'||t.cat===cat);
+ $('#tasks').innerHTML=show.length?show.map(poster).join(''):`<div class="empty" style="grid-column:1/-1">${db?'Nenhuma tarefa aberta agora.':'Abra pelo link que a TATO te mandou para ver as tarefas.'}</div>`;renderHome()}
+document.addEventListener('click',e=>{const c=e.target.closest('.cat');if(c){cat=c.dataset.c;renderTasks();if(!$('#v-tarefas').classList.contains('on'))location.hash='tarefas';return}
+ const t=e.target.closest('.task');if(t){cur=tasks.find(x=>x.id===t.dataset.id);if(cur){file=null;renderRec();location.hash='gravar'}}});
+
+/* ---------- gravar ---------- */
+function renderRec(state){const t=cur;if(!t)return;const g=$('#g-body');const ex=esc(exOf(t));
+ const head=`<div class="hero-v">${file?`<video id="pv" controls playsinline></video>`:`<video src="ex/${ex}.mp4" poster="ex/${ex}.jpg" autoplay muted loop playsinline></video><span class="ex">Exemplo</span>`}<a class="back" href="#tarefas" aria-label="Voltar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a></div>`;
+ if(state==='done'){g.innerHTML=`<div class="pad"><div class="okmsg"><span class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>Vídeo enviado!</h1><p class="mut">A gente revisa em até 2 dias. Aprovado, o valor entra no seu saldo.</p><a class="b full" href="#tarefas">Gravar outra tarefa</a><a class="b ghost full" href="#minhas">Ver meus vídeos</a></div></div>`;return}
+ g.innerHTML=head+`<div class="sheet"><span class="price">${brl(t.rate)} por minuto aprovado</span><h1>${esc(t.title)}</h1>
+ ${file?`<p class="xs" id="pinfo"></p>
+   <label class="f">Onde você gravou<input id="place" placeholder="Ex.: cozinha de casa, Tijuca (RJ)" maxlength="120"></label>
+   <label class="f">Observação (opcional)<input id="note" maxlength="300" placeholder="Algo que a revisão deva saber"></label>
+   <div class="sticky"><button class="b rec full big" id="send" type="button">Enviar vídeo</button></div>
+   <button class="b ghost full" id="redo" type="button">Gravar de novo</button><p class="err" id="up-err"></p>`
+ :`${(t.steps||[]).length?`<ol class="steps">${t.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
+   <p class="xs">Celular preso na testa, câmera de trás. Sem rosto de outras pessoas. Até 20 MB por vídeo.</p>
+   <div class="sticky"><label class="b rec full big" for="file"><span class="dot"></span>Gravar agora</label></div>
+   <input id="file" type="file" accept="video/*" capture="environment" class="hidden"><p class="err" id="up-err"></p>`}</div>`;
+ if(!file){$('#file').onchange=pickFile}else{const v=$('#pv');v.src=URL.createObjectURL(file);v.onloadedmetadata=()=>{dur=v.duration||0;$('#pinfo').textContent=`Seu vídeo: ${Math.round(dur)} s · ${(file.size/1048576).toFixed(1)} MB`};$('#redo').onclick=()=>{file=null;renderRec()};$('#send').onclick=send}}
+function pickFile(){const f=this.files[0];if(!f)return;
+ if(f.size>20*1024*1024){$('#up-err').textContent=`Esse vídeo tem ${(f.size/1048576).toFixed(0)} MB e o limite é 20 MB. Grave um pouco mais curto ou em 720p.`;return}
+ file=f;renderRec();scrollTo(0,0)}
+async function send(){const btn=$('#send');
+ if(!assets||!db||!uid){location.href='https://www.tatodata.com/gravar';return}
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span>Enviando…';
+ try{const a=await assets.upload(file);
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),taskId:cur.id,taskTitle:cur.title,ex:exOf(cur),rate:+cur.rate||0,assetId:a.id,sizeBytes:a.sizeBytes,durSec:Math.round(dur),place:($('#place').value||'').trim().slice(0,120),note:($('#note').value||'').trim().slice(0,300),at:new Date().toISOString(),status:'analise'};
+  mine.items=[item,...(mine.items||[])];await db.doc('subs/'+uid).set(mine);file=null;renderRec('done');scrollTo(0,0)}
+ catch(e){btn.disabled=false;btn.textContent='Enviar vídeo';$('#up-err').textContent='Não deu para enviar. Confira a internet e tente de novo.'}}
+
+/* ---------- meus vídeos ---------- */
+function renderMine(){const it=mine.items||[];
+ $('#mine').innerHTML=it.length?it.map(i=>{const[l,c]=ST[stOf(i)];const t=tasks.find(x=>x.id===i.taskId);return `<div class="vrow"><img src="ex/${esc(i.ex||(t?exOf(t):'cortar'))}.jpg" alt=""><div class="t"><div class="row" style="flex-wrap:nowrap"><h3>${esc(i.taskTitle)}</h3><span class="tag ${c}">${l}</span></div>
+  <span class="xs">${dt(i.at)} · ${esc(i.durSec)} s</span>
+  ${i.status==='aprovado'?`<span class="sm"><b>${brl(i.approvedMin*i.rate)}</b> · ${num(i.approvedMin)} min aprovados</span>`:''}
+  ${i.status==='recusado'?`<span class="reason">${esc(i.reason||'Não aprovado')}. Pode gravar de novo.</span>`:''}</div></div>`}).join('')
+ :`<div class="empty"><p>Você ainda não enviou vídeos.</p><a class="b" href="#tarefas">Ver tarefas pagas</a></div>`;renderHome()}
+
+/* ---------- PAINEL ---------- */
+let ptab='geral';
+$('#ptabs').onclick=e=>{const b=e.target.closest('button');if(b){ptab=b.dataset.p;renderPanel()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){ptab=b.dataset.go;renderPanel()}});
+let names={};
+async function loadNames(){const ids=Object.keys(subsDocs).filter(u=>!names[u]);if(!ids.length||!user)return;try{const ps=await user.profiles(ids);for(const u of ids)names[u]=(ps&&ps[u]&&ps[u].name)||'Participante'}catch(e){for(const u of ids)names[u]='Participante'}renderPanel()}
+const nm=u=>esc(names[u]||'Participante');
+function renderPanel(){if(!admin)return;
+ for(const b of $$('#ptabs button'))b.setAttribute('aria-pressed',b.dataset.p===ptab);
+ for(const s of $$('.pv'))s.classList.toggle('hidden',s.id!=='p-'+ptab);
+ const q=allSubs.filter(i=>i.status==='analise');$('#q-n').textContent=q.length?`(${q.length})`:'';
+ const ap=allSubs.filter(i=>i.status==='aprovado');const minAp=ap.reduce((a,i)=>a+(+i.approvedMin||0),0);
+ const due=ap.filter(i=>!i.paid).reduce((a,i)=>a+(+i.approvedMin||0)*(+i.rate||0),0);
+ const parts=Object.values(subsDocs).filter(d=>d.consent).length;
+ const rate=allSubs.filter(i=>i.status!=='analise').length?Math.round(ap.length/allSubs.filter(i=>i.status!=='analise').length*100):0;
+ $('#kpis').innerHTML=[[parts,'participantes'],[allSubs.length,'vídeos enviados'],[q.length,'esperando revisão'],[num(minAp),'minutos aprovados'],[rate+'%','taxa de aprovação'],[brl(due),'a pagar']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#recent').innerHTML=`<tr><th>Quando</th><th>Participante</th><th>Tarefa</th><th>Status</th></tr>`+(allSubs.slice(0,8).map(i=>{const[l,c]=ST[stOf(i)];return `<tr><td>${dt(i.at)}</td><td>${nm(i.uid)}</td><td>${esc(i.taskTitle)}</td><td><span class="tag ${c}">${l}</span></td></tr>`}).join('')||'<tr><td colspan="4" class="mut">Nenhum vídeo ainda.</td></tr>');
+ const bt={};for(const i of ap)bt[i.taskTitle]=(bt[i.taskTitle]||0)+(+i.approvedMin||0);const mx=Math.max(1,...Object.values(bt));
+ $('#bytask').innerHTML=Object.keys(bt).length?Object.entries(bt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><s><i style="width:${v/mx*100}%"></i></s><span class="n">${num(v)}</span></div>`).join(''):'<p class="sm mut">Nada aprovado ainda.</p>';
+ // revisão
+ const list=allSubs.filter(i=>i.status===rf);
+ $('#rev').innerHTML=list.length?list.map(i=>{const[l,c]=ST[stOf(i)];return `<div class="card rev" data-id="${esc(i.id)}" data-u="${esc(i.uid)}">
+  <div class="row" style="flex-wrap:nowrap"><h3>${esc(i.taskTitle)}</h3><span class="tag ${c}">${l}</span></div>
+  <p class="xs">${nm(i.uid)} · ${dt(i.at)} · ${esc(i.durSec)} s · ${esc(i.place||'local não informado')}</p>
+  <video controls playsinline preload="metadata" src="/_blob/${encodeURIComponent(i.assetId)}"></video>
+  ${i.note?`<p class="sm" style="background:var(--soft);padding:8px 10px;border-radius:10px">${esc(i.note)}</p>`:''}
+  ${i.status==='analise'?`<div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">Minutos aprovados<input type="number" step="0.1" min="0" value="${Math.round((i.durSec||0)/6)/10}" data-k="min"></label><button class="b pri" data-a="ok" type="button" style="align-self:end">Aprovar</button></div>
+   <div class="rs">${REASONS.map(r=>`<button type="button" data-a="no" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`
+  :i.status==='aprovado'?`<p class="sm"><b>${num(i.approvedMin)} min</b> · ${brl(i.approvedMin*i.rate)}</p>`:`<p class="reason">${esc(i.reason||'')}</p>`}</div>`}).join(''):'<div class="empty">Nada aqui.</div>';
+ // pessoas
+ const rows=Object.entries(subsDocs).map(([u,d])=>{const it=d.items||[];const a=it.filter(i=>i.status==='aprovado');const m=a.reduce((s,i)=>s+(+i.approvedMin||0),0);const owe=a.filter(i=>!i.paid).reduce((s,i)=>s+(+i.approvedMin||0)*(+i.rate||0),0);const last=it[0]&&it[0].at;return {u,d,it,m,owe,last}}).sort((a,b)=>(b.last||'').localeCompare(a.last||''));
+ $('#people').innerHTML=`<tr><th>Participante</th><th>Entrou</th><th class="n">Vídeos</th><th class="n">Min aprovados</th><th class="n">A pagar</th><th>Indicado por</th><th></th></tr>`+(rows.map(r=>`<tr><td><b>${nm(r.u)}</b></td><td>${r.d.consent?new Date(r.d.consent.at).toLocaleDateString('pt-BR'):'<span class="mut">sem termo</span>'}</td><td class="n">${r.it.length}</td><td class="n">${num(r.m)}</td><td class="n"><b>${brl(r.owe)}</b></td><td>${esc(r.d.ref||'')}</td><td>${r.owe>0?`<button class="b ghost sm" data-pay="${esc(r.u)}" type="button">Marcar como pago</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="mut">Ninguém entrou ainda.</td></tr>');
+ // tarefas
+ $('#ttable').innerHTML=`<tr><th>Tarefa</th><th>Categoria</th><th class="n">R$/min</th><th class="n">Vídeos</th><th></th></tr>`+tasks.map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${esc(t.cat)}</td><td class="n">${brl(t.rate)}</td><td class="n">${allSubs.filter(i=>i.taskId===t.id).length}</td><td><button class="b ghost sm" data-tog="${esc(t.id)}" type="button">${t.active===false?'Reabrir':'Pausar'}</button></td></tr>`).join('');
+ const cats=[...new Set(['Cozinha','Oficina','Obra','Armazém',...tasks.map(t=>t.cat).filter(Boolean)])];if($('#t-cat').options.length!==cats.length)$('#t-cat').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');
+}
+$('#rf').onclick=e=>{const b=e.target.closest('button');if(!b)return;rf=b.dataset.f;for(const x of $('#rf').children)x.setAttribute('aria-pressed',x===b);renderPanel()};
+async function patchSub(u,fn){const ref=db.doc('subs/'+u);const s=await ref.get();const d=s&&(s.data?s.data():s);if(!d)throw new Error('não encontrado');await ref.set(fn(d))}
+$('#rev').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=b.closest('.rev');const id=c.dataset.id,now=new Date().toISOString();b.disabled=true;
+ try{await patchSub(c.dataset.u,d=>({...d,items:(d.items||[]).map(i=>i.id!==id?i:b.dataset.a==='ok'?{...i,status:'aprovado',approvedMin:Math.max(0,+c.querySelector('[data-k=min]').value||0),reviewedAt:now}:{...i,status:'recusado',reason:b.dataset.r,reviewedAt:now})}));toast(b.dataset.a==='ok'?'Aprovado':'Recusado')}
+ catch(err){b.disabled=false;toast('Não foi possível salvar')}};
+$('#people').onclick=async e=>{const b=e.target.closest('[data-pay]');if(!b)return;b.disabled=true;const now=new Date().toISOString();
+ try{await patchSub(b.dataset.pay,d=>({...d,items:(d.items||[]).map(i=>i.status==='aprovado'&&!i.paid?{...i,paid:true,paidAt:now}:i)}));toast('Marcado como pago')}catch(err){b.disabled=false;toast('Não foi possível salvar')}};
+$('#ttable').onclick=async e=>{const b=e.target.closest('[data-tog]');if(!b)return;const t=tasks.find(x=>x.id===b.dataset.tog);if(!t)return;const {id,...rest}=t;
+ try{await db.doc('tasks/'+id).set({...rest,active:t.active===false})}catch(err){toast('Não foi possível salvar')}};
+$('#f-task').onsubmit=async e=>{e.preventDefault();if(!db)return;const id='t'+Date.now().toString(36);
+ const t={title:$('#t-title').value.trim(),cat:$('#t-cat').value,env:$('#t-env').value.trim(),minutes:+$('#t-min').value||1,rate:+$('#t-rate').value||0,steps:$('#t-steps').value.split('\n').map(s=>s.trim()).filter(Boolean),active:true};
+ try{await db.doc('tasks/'+id).set(t);e.target.reset();toast('Tarefa publicada')}catch(err){toast('Não foi possível criar a tarefa')}};
+
+
+/* parceiros */
+let partners={};
+function renderPartners(){if(!admin||!$('#ptable'))return;
+ const agg={};for(const [u,d] of Object.entries(subsDocs)){const r=(d.ref||'').toLowerCase();if(!r)continue;agg[r]=agg[r]||{n:0,a:0,m:0};agg[r].n++;const m=(d.items||[]).filter(i=>i.status==='aprovado').reduce((s,i)=>s+(+i.approvedMin||0),0);agg[r].m+=m;if(m>=5)agg[r].a++}
+ const codes=[...new Set([...Object.keys(partners),...Object.keys(agg)])];
+ $('#ptable').innerHTML=`<tr><th>Parceiro</th><th>Link</th><th class="n">Indicados</th><th class="n">Ativos</th><th class="n">Min aprovados</th></tr>`+(codes.map(c=>{const p=partners[c]||{},a=agg[c]||{n:0,a:0,m:0};return `<tr><td><b>${esc(p.name||c)}</b><br><span class="xs">${esc(p.ig||'')}</span></td><td class="xs">tatodata.com/gravar?ref=${esc(c)}</td><td class="n">${a.n}</td><td class="n"><b>${a.a}</b></td><td class="n">${num(a.m)}</td></tr>`}).join('')||'<tr><td colspan="5" class="mut">Nenhum parceiro ainda.</td></tr>')}
+$('#f-partner').onsubmit=async e=>{e.preventDefault();if(!db)return;const c=$('#pa-code').value.trim().toLowerCase();
+ try{await db.doc('partners/'+c).set({name:$('#pa-name').value.trim(),ig:$('#pa-ig').value.trim(),at:new Date().toISOString()});e.target.reset();toast('Parceiro salvo')}catch(err){toast('Não foi possível salvar')}};
+
+/* ---------- carregar ---------- */
+tasks=[{id:"a",title:"Cortar massa com cortador",cat:"Cozinha",ex:"cortar",rate:0.5,minutes:1,steps:["Abra a massa na bancada.","Corte formatos com cortador ou faca.","Tire as peças e repita. Mãos sempre visíveis."]},{id:"b",title:"Fazer café com leite",cat:"Cozinha",ex:"cafe",rate:0.5,minutes:1,steps:["Segure a xícara com uma mão.","Despeje o leite com a outra.","Termine e coloque a xícara no balcão."]},{id:"c",title:"Separar parafusos",cat:"Oficina",ex:"ferramenta",rate:0.8,minutes:1,steps:["Pegue parafusos e porcas de uma caixa.","Separe por tipo ou tamanho.","As duas mãos perto da câmera."]},{id:"d",title:"Colocar óleo no motor",cat:"Oficina",ex:"oleo",rate:0.8,minutes:1,steps:["Abra a tampa do óleo.","Despeje com calma.","Feche a tampa."]},{id:"e",title:"Furar parede com furadeira",cat:"Obra",ex:"furadeira",rate:0.8,minutes:1,steps:["Marque o ponto.","Fure com as duas mãos firmes.","Use óculos de proteção."]},{id:"f",title:"Peneirar farinha",cat:"Cozinha",ex:"louca",rate:0.5,minutes:1,steps:["Pegue a farinha.","Peneire sobre a tigela.","Repita algumas vezes."]},{id:"g",title:"Conferir estoque na prateleira",cat:"Armazém",ex:"caixas",rate:0.6,minutes:1,steps:["Ande entre as prateleiras.","Confira caixas e produtos.","Não filme etiquetas de clientes."]}];
+renderTasks();renderMine();route();
+(async()=>{
+ try{[db,assets,user]=await Promise.all([claude.use('db'),claude.use('assets'),claude.use('user')])}catch(e){}
+ if(user){try{uid=await user.id();admin=!!(await user.canEdit())}catch(e){}try{me=await user.me()}catch(e){}}
+ if(!db){ready=true;route();if(!isPanel())openOnb(0);return}
+ db.collection('tasks').onSnapshot(s=>{tasks=(s.docs||s).map(d=>({id:d.id,...(d.data?d.data():d)}));renderTasks();renderMine();renderPanel()},()=>{});
+ if(uid)db.doc('subs/'+uid).onSnapshot(s=>{const d=s&&(s.data?s.data():s);mine=d&&d.items?d:{items:[],...(d||{})};ready=true;renderMine();route()},()=>{ready=true;route()});else{ready=true;route()}
+ if(admin)db.collection('subs').onSnapshot(s=>{allSubs=[];subsDocs={};for(const d of (s.docs||s)){const x=d.data?d.data():d;subsDocs[d.id]=x;for(const i of (x.items||[]))allSubs.push({...i,uid:d.id})}
+  allSubs.sort((a,b)=>b.at.localeCompare(a.at));renderPanel();renderPartners();loadNames()},()=>{});
+ if(admin)db.collection('partners').onSnapshot(s=>{partners={};for(const d of (s.docs||s))partners[d.id]=d.data?d.data():d;renderPartners()},()=>{});
+ route()})();
+}
+</script>
+</body>
+</html>
