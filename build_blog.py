@@ -61,7 +61,7 @@ def page(title, desc, path, body, ld=None, img="/blog/img/capa.jpg"):
 {lds}<style>{CSS}</style></head><body>
 <header class="nav"><a href="/" aria-label="TATO">{WM}</a><nav><a href="/gravar">Ganhe gravando</a><a href="/blog">Blog</a><a href="/" class="hide-m">Para empresas</a></nav></header>
 {body}
-<footer><span>© 2026 TATO · tatodata.com</span><span><a href="/gravar">Ganhe gravando</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>
+<footer><span>© 2026 TATO · tatodata.com</span><span><a href="/gravar">Ganhe gravando</a> · <a href="/parceiros">Parceiros</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>
 </body></html>"""
 
 CTA = f"""<div class="cta"><h3>Quer gravar e receber?</h3><p>Estamos abrindo vagas para o piloto da TATO. Você escolhe uma tarefa, grava cerca de 1 minuto com o celular na testa e recebe por minuto aprovado.</p><div><a class="btn cash" href="/gravar">Quero participar</a></div></div>"""
@@ -154,6 +154,42 @@ POSTS = [
   sources=[("Ego4D","https://ego4d-data.org/"),("EPIC-KITCHENS (arXiv)","https://arxiv.org/abs/2005.00343"),("EgoDex, Apple (arXiv)","https://arxiv.org/abs/2505.11709")]),
 ]
 
+
+POSTS += [
+ dict(slug="renda-extra-trabalhando-com-as-maos", img="/blog/img/oleo.jpg",
+  title="Renda extra para quem trabalha com as mãos: mecânicos, cozinheiros e pedreiros",
+  desc="Quem trabalha em oficina, cozinha ou obra tem as tarefas mais procuradas para treinar robôs. Veja como transformar sua rotina em renda extra.",
+  kicker="Renda extra", date="2026-12-05",
+  body="""
+<p class="lead">Se você passa o dia com uma ferramenta na mão, sua rotina vale mais do que parece. As tarefas de trabalho são justamente as mais difíceis de encontrar em vídeo.</p>
+<h2>Por que tarefas de trabalho valem mais</h2>
+<p>Vídeos de alguém lavando louça em casa são relativamente fáceis de conseguir. Já um mecânico trocando óleo, um confeiteiro modelando massa ou um eletricista passando fio são raros. É esse tipo de demonstração que sistemas de IA física mais precisam para aprender tarefas de verdade.</p>
+<h2>Profissões que se encaixam</h2>
+<ul><li><b>Oficina:</b> mecânico, eletricista automotivo, borracheiro, marceneiro, técnico de eletrônica.</li><li><b>Cozinha:</b> cozinheiro, confeiteiro, padeiro, barista, ajudante de cozinha.</li><li><b>Obra:</b> pedreiro, pintor, azulejista, montador de móveis.</li><li><b>Estoque e comércio:</b> estoquista, separador, repositor, conferente.</li></ul>
+<h2>Posso gravar no meu trabalho?</h2>
+<p>Só com permissão de quem é responsável pelo lugar. E sem filmar colegas, clientes, telas ou documentos. Se você for autônomo, a decisão é sua. Se for funcionário, converse com o seu chefe antes: muitas empresas topam, e algumas até se tornam parceiras.</p>
+<div class="box"><b>Dica</b><p style="margin:8px 0 0">Grave tarefas curtas e completas: começar, fazer e terminar em cerca de 1 minuto. Vídeos variados (lugares, peças, ferramentas diferentes) costumam valer mais do que repetir a mesma coisa.</p></div>
+<p>Dono de empresa? A TATO também trabalha com empresas que querem transformar vídeo da operação em receita. <a href="/">Saiba mais</a>.</p>
+""" + CTA,
+  sources=[("Jornal da Band: brasileiros ganham dinheiro gravando tarefas para treinar robôs","https://www.band.com.br/ciencia-e-tecnologia/brasileiros-ganham-dinheiro-gravando-tarefas-domesticas-para-treinar-robos")]),
+ dict(slug="privacidade-lgpd-gravar-videos-ia", img="/blog/img/estoque.jpg",
+  title="Gravar vídeos para IA é seguro? Privacidade, LGPD e o que conferir",
+  desc="O que acontece com o seu vídeo, o que deve ser borrado e quais cuidados tomar antes de gravar tarefas para plataformas de IA.",
+  kicker="Privacidade", date="2026-12-05",
+  body="""
+<p class="lead">Antes de mandar qualquer vídeo, vale entender para onde ele vai e o que a plataforma faz com ele.</p>
+<h2>O que a plataforma deve deixar claro</h2>
+<ul><li>Para que o vídeo será usado (treinar sistemas de IA e robótica, por exemplo).</li><li>Se o vídeo pode ser licenciado para outras empresas.</li><li>Como pedir a exclusão dos seus vídeos.</li><li>Como e quando você recebe.</li></ul>
+<h2>O que deve ser removido ou borrado</h2>
+<p>Rostos de outras pessoas, crianças, placas de carro, telas, documentos e qualquer texto pessoal. Em vídeo de primeira pessoa, o seu rosto quase nunca aparece, o que já ajuda.</p>
+<h2>O que você pode fazer</h2>
+<ul><li>Grave em um canto organizado, sem fotos de família ou correspondência à vista.</li><li>Desligue a TV ou o computador ao fundo.</li><li>Não grave no trabalho sem permissão.</li><li>Leia o termo antes de aceitar.</li></ul>
+<h2>Como a TATO faz</h2>
+<p>Quem participa aceita um termo que explica o uso dos vídeos. Antes de qualquer entrega, rostos de terceiros, placas, telas e documentos são borrados, e os dados seguem a LGPD. Dá para pedir a exclusão de vídeos ainda não entregues pelo contato@tatodata.com.</p>
+""" + CTA,
+  sources=[("LGPD (Lei 13.709/2018)","https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm")]),
+]
+
 os.makedirs("blog/img", exist_ok=True)
 for p in POSTS:
     srcs = '<div class="src"><b>Fontes</b><ul>' + "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{html.escape(t)}</a></li>' for t,u in p["sources"]) + '</ul></div>'
@@ -188,11 +224,26 @@ grav = f"""<section class="hero"><img src="/blog/img/hero.jpg" alt=""><div class
 <h2>Perguntas frequentes</h2>{faq_html}
 <div class="cta"><h3>Entre no piloto</h3><p>Mande seu nome, cidade e o que você faz no dia a dia. A gente responde com o convite do app.</p><div><a class="btn cash" href="{MAIL}">Quero participar</a></div></div>
 <h2>Leia também</h2><div class="cards">{cards}</div>
-</main>"""
+</main>
+<script>(function(){{try{{var m=location.search.match(/ref=([a-z0-9_-]+)/i);var r=m?m[1].toLowerCase():localStorage.getItem('tato_ref');if(m)localStorage.setItem('tato_ref',r);if(!r)return;document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.href=a.href+'%0AC%C3%B3digo%20de%20indica%C3%A7%C3%A3o%3A%20'+encodeURIComponent(r)}});}}catch(e){{}}}})();</script>"""
 open("gravar.html","w").write(page("Ganhe dinheiro gravando tarefas · TATO", "Grave cerca de 1 minuto de tarefas do seu dia a dia com o celular na testa e receba por minuto aprovado. Vagas abertas no piloto da TATO.", "/gravar", grav, [ld_faq], "/blog/img/hero.jpg"))
 
+
+parc = f"""<section class="hero"><img src="/blog/img/parceiros.jpg" alt=""><div class="in"><div class="kicker" style="color:#ddd">Programa de parceiros</div><h1>Indique quem grava. Ganhe junto.</h1><p>Para criadores de conteúdo que falam de renda extra, rotina e trabalho. Você indica, a pessoa grava, você recebe por cada indicado ativo.</p><p style="margin-top:22px"><a class="btn cash" href="mailto:contato@tatodata.com?subject=Quero%20ser%20parceiro%20TATO&body=Nome%3A%0A%40%20do%20Instagram%2FTikTok%3A%0ASeguidores%3A">Quero ser parceiro</a></p></div></section>
+<main class="wrap" style="max-width:960px">
+<h2 style="margin-top:0">Como funciona</h2>
+<div class="steps3"><div class="box"><b>1</b>Você recebe um link e um código só seus.</div><div class="box"><b>2</b>Seu público se cadastra pelo link e grava tarefas no app da TATO.</div><div class="box"><b>3</b>Você ganha uma comissão por cada indicado ativo, com bônus por metas.</div></div>
+<div class="box"><b>O que é um indicado ativo?</b><p style="margin:6px 0 0">Alguém que entrou pelo seu link ou código e já tem vídeos aprovados. Assim você ganha por gente de verdade, e a gente paga por resultado, sem cadastro vazio.</p></div>
+<h2>Por que divulgar a TATO</h2>
+<ul><li><b>Valor antes de gravar:</b> seu público vê quanto cada tarefa paga antes de começar.</li><li><b>Tarefas de trabalho, não só de casa:</b> cozinha, oficina, obra, estoque.</li><li><b>Privacidade levada a sério:</b> termo claro, rostos de terceiros borrados, LGPD.</li><li><b>Acompanhamento:</b> a gente te mostra quantos indicados você tem e quantos estão ativos.</li></ul>
+<h2>Quem pode ser parceiro</h2>
+<p>Criadores de renda extra, trabalho online, rotina de casa, maternidade, oficina, gastronomia e construção. Não exigimos um número mínimo de seguidores: o que importa é a confiança do seu público.</p>
+<div class="cta"><h3>Vamos conversar?</h3><p>Mande seu @ e a gente te responde com o seu link e os valores do programa.</p><div><a class="btn cash" href="mailto:contato@tatodata.com?subject=Quero%20ser%20parceiro%20TATO&body=Nome%3A%0A%40%20do%20Instagram%2FTikTok%3A%0ASeguidores%3A">Quero ser parceiro</a></div></div>
+</main>"""
+open("parceiros.html","w").write(page("Programa de parceiros · TATO", "Indique pessoas para gravar tarefas no app da TATO e ganhe comissão por cada indicado ativo, com bônus por metas.", "/parceiros", parc, None, "/blog/img/parceiros.jpg"))
+
 sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for u in ["/","/labs","/gravar","/blog"]+["/blog/"+p["slug"] for p in POSTS]:
+for u in ["/","/labs","/gravar","/parceiros","/blog"]+["/blog/"+p["slug"] for p in POSTS]:
     sm.append(f"<url><loc>{SITE}{u}</loc></url>")
 sm.append("</urlset>")
 open("sitemap.xml","w").write("\n".join(sm)+"\n")
