@@ -145,13 +145,33 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
 @media(max-width:900px){.rail{grid-template-columns:repeat(2,1fr)}.specs{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:40px}.stage{height:270px}}
 @media(max-width:560px){.lang button{padding:0 8px}.nav-r{gap:10px}.nav-r .b-dark{padding:0 12px}.hero-wrap{padding:64px 8px 8px}.hero{height:calc(100svh - 72px)}.statement{padding:130px 22px 80px}form{grid-template-columns:1fr}.hud{display:none}.nav-r a.home{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}.statement p .w{opacity:1}}
+
+/* pipeline */
+.pipe{padding:100px 0 110px;border-top:1px solid var(--line);text-align:center}
+.pipe h2{font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.pipe .sub{max-width:640px;margin:16px auto 0;color:#d6d6d4}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:52px 0 0;text-align:left}
+.flow .st{background:#000;padding:30px 28px 32px;display:flex;flex-direction:column;gap:12px}
+.flow .n{font:400 12px var(--mono);color:var(--rec);letter-spacing:.08em}
+.flow h3{font-weight:500;font-size:24px;letter-spacing:-.02em}
+.flow p{color:#bdbdbb;font-size:15.5px}
+.flow ul{list-style:none;margin-top:6px;display:grid;gap:8px;font-size:14.5px;color:#d6d6d4}
+.flow li{padding-left:16px;position:relative}.flow li:before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--g2)}
+.deliv{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;margin-top:64px;text-align:left}
+.deliv h3{font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15}
+.deliv p{color:#d6d6d4;margin-top:12px}
+.code{background:#0d0d0c;border:1px solid var(--line);border-radius:12px;padding:22px 24px;font:400 13px/1.7 var(--mono);color:#cfcfcd;overflow-x:auto;white-space:pre}
+.code .ck{color:#8a8a88}.code .s{color:#f5f5f3}.code .r{color:var(--rec)}
+.custom{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid var(--line);border-radius:12px;padding:26px 28px;text-align:left}
+.custom b{font-weight:500;font-size:19px;display:block}.custom span{color:#bdbdbb;font-size:15.5px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.deliv{grid-template-columns:1fr}.custom{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <a class="logo" href="/" aria-label="TATO home"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
-  <div class="nav-r"><a class="home" href="/">Home</a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a class="b b-dark" href="#request">Request a sample</a></div>
+  <div class="nav-r"><a class="home" href="/">Home</a><a class="home" href="#how">How it works</a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a class="b b-dark" href="#request">Request a sample</a></div>
 </header>
 
 <div class="hero-wrap" id="top">
@@ -177,6 +197,37 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
   <p id="reveal">Workshops, kitchens, warehouses, construction sites and roads are barely on the web. We source that footage through contracts with operating companies in Brazil, with consent from every participant and anonymization before anything leaves.</p>
 </section>
 
+
+<section class="pipe wrap" id="how">
+  <span class="tag fade">How it works</span>
+  <h2 class="fade">Collect. Curate. Deliver.</h2>
+  <p class="sub fade">One team in Brazil runs the chain end to end, so what reaches your training run is usable on day one.</p>
+  <div class="flow">
+    <div class="st fade" style="--i:0"><span class="n">01 · COLLECT</span><h3>Real jobs, real hands.</h3><p>We recruit operating companies and their workers, then capture on the job with head, chest, wrist and vehicle cameras.</p>
+      <ul><li>Protocol written to your task list</li><li>Calibrated rigs, 1080p to 4K</li><li>Existing fleet camera archives</li></ul></div>
+    <div class="st fade" style="--i:1"><span class="n">02 · CURATE</span><h3>Cleared and checked.</h3><p>Every clip is reviewed against your spec, anonymized and backed by consent from each participant under LGPD.</p>
+      <ul><li>QA to spec, rejects re-captured</li><li>Faces, plates and screens blurred</li><li>Indexed by task, environment and viewpoint</li></ul></div>
+    <div class="st fade" style="--i:2"><span class="n">03 · DELIVER</span><h3>Ready to train on.</h3><p>Clips arrive with manifests and, when you need them, labels in your schema: hands, tools, actions and step boundaries.</p>
+      <ul><li>MP4 + per-clip JSON</li><li>Hand and object boxes, action segments</li><li>Batch or continuous, clear license</li></ul></div>
+  </div>
+  <div class="deliv">
+    <div class="fade"><span class="tag">Delivery format</span><h3>Every segment, structured.</h3><p>A manifest per clip, plus action segments per hand when you ask for labels. We adapt to your taxonomy.</p></div>
+    <pre class="code fade" aria-label="Sample manifest">{
+  <span class="ck">"clip_id"</span>: <span class="s">"MFG-000412"</span>,
+  <span class="ck">"environment"</span>: <span class="s">"assembly line · manufacturing"</span>,
+  <span class="ck">"viewpoint"</span>: <span class="s">"head-mounted, 4K 30fps"</span>,
+  <span class="ck">"consent"</span>: <span class="s">"per participant (LGPD)"</span>,
+  <span class="ck">"segments"</span>: [
+    { <span class="ck">"hand"</span>: <span class="s">"left"</span>, <span class="ck">"action"</span>: <span class="s">"hold housing"</span>,
+      <span class="ck">"start"</span>: <span class="r">3.20</span>, <span class="ck">"end"</span>: <span class="r">7.85</span> },
+    { <span class="ck">"hand"</span>: <span class="s">"right"</span>, <span class="ck">"action"</span>: <span class="s">"fasten screw"</span>,
+      <span class="ck">"tool"</span>: <span class="s">"screwdriver"</span>, <span class="ck">"start"</span>: <span class="r">4.10</span>, <span class="ck">"end"</span>: <span class="r">7.40</span> }
+  ]
+}</pre>
+  </div>
+  <div class="custom fade"><div><b>Need something specific?</b><span>Custom tasks, environments or a full library: we source and capture it on demand.</span></div><a class="b b-big b-white" href="#request">Talk to us <span class="chev">›</span></a></div>
+</section>
+
 <section class="chapter">
   <div class="stage fade"><div class="stack" data-src="8469674/8469674-sd_640_360_25fps.mp4"></div></div>
   <div class="fade">
@@ -194,7 +245,7 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
 <section class="envs">
   <span class="tag fade">Environments</span>
   <h2 class="fade">Where the work actually happens.</h2>
-  <p class="fade">Hover to preview. Illustrative footage; samples come from partner operations.</p>
+  <p class="fade">Hover to preview. Illustrative footage; samples are captured to your spec.</p>
   <div class="rail fade" id="rail"></div>
 </section>
 
@@ -202,12 +253,12 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
   <span class="tag fade">Specs</span>
   <h2 class="fade">Built for training pipelines.</h2>
   <div class="specs">
-    <div class="spec fade" style="--i:0"><span class="k">Viewpoints</span><b>First-person, fixed, vehicle</b><p>Head or chest-mounted, overhead workstation cameras and dashcams.</p></div>
-    <div class="spec fade" style="--i:1"><span class="k">Environments</span><b>Professional operations</b><p>Auto repair, commercial kitchens, warehousing, construction, field service, fleets.</p></div>
-    <div class="spec fade" style="--i:2"><span class="k">Delivery</span><b>MP4 + per-clip manifest</b><p>1080p or higher, task metadata, labels in your schema when needed.</p></div>
-    <div class="spec fade" style="--i:3"><span class="k">Rights</span><b>Consent per participant</b><p>Company contract plus individual consent; commercial license for training and evaluation.</p></div>
-    <div class="spec fade" style="--i:4"><span class="k">Privacy</span><b>Anonymized before delivery</b><p>Faces, license plates, screens and documents blurred.</p></div>
-    <div class="spec fade" style="--i:5"><span class="k">Licensing</span><b>Batch or ongoing</b><p>Non-exclusive or exclusive, by batch or continuous volume.</p></div>
+    <div class="spec fade" style="--i:0"><span class="ck">Viewpoints</span><b>First-person, fixed, vehicle</b><p>Head or chest-mounted, overhead workstation cameras and dashcams.</p></div>
+    <div class="spec fade" style="--i:1"><span class="ck">Environments</span><b>Professional operations</b><p>Auto repair, commercial kitchens, warehousing, construction, field service, fleets.</p></div>
+    <div class="spec fade" style="--i:2"><span class="ck">Delivery</span><b>MP4 + per-clip manifest</b><p>1080p or higher, task metadata, labels in your schema when needed.</p></div>
+    <div class="spec fade" style="--i:3"><span class="ck">Rights</span><b>Consent per participant</b><p>Company contract plus individual consent; commercial license for training and evaluation.</p></div>
+    <div class="spec fade" style="--i:4"><span class="ck">Privacy</span><b>Anonymized before delivery</b><p>Faces, license plates, screens and documents blurred.</p></div>
+    <div class="spec fade" style="--i:5"><span class="ck">Licensing</span><b>Batch or ongoing</b><p>Non-exclusive or exclusive, by batch or continuous volume.</p></div>
   </div>
 </section>
 
@@ -219,7 +270,7 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
     <ol class="steps">
       <li><span>01</span><div><b>Scope.</b> Tasks, environments, viewpoints and volume you need.</div></li>
       <li><span>02</span><div><b>Sample.</b> A short batch against your spec, so you can check quality and fit.</div></li>
-      <li><span>03</span><div><b>Collection.</b> Capture through partner operations, review and anonymization.</div></li>
+      <li><span>03</span><div><b>Collection.</b> Capture with operating companies in Brazil, review and anonymization.</div></li>
       <li><span>04</span><div><b>Delivery.</b> Clips, manifests and labels in your format, under a clear license.</div></li>
     </ol>
   </div>
@@ -283,14 +334,14 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
   const hideOnErr=v=>v.addEventListener('error',()=>v.style.display='none');
 
   const KPT={'First-person':'1ª pessoa','Vehicle camera':'Câmera veicular','Fixed or first-person':'Fixa ou 1ª pessoa'};
-  const PT={'Home':'Início','Request a sample':'Pedir amostra','For AI & robotics labs':'Para laboratórios de IA e robótica',
+  const PT={'How it works':'Como funciona','Collect. Curate. Deliver.':'Coletar. Curar. Entregar.','One team in Brazil runs the chain end to end, so what reaches your training run is usable on day one.':'Um time no Brasil cuida da cadeia inteira, para que o que chega ao seu treino seja utilizável desde o primeiro dia.','01 · COLLECT':'01 · COLETAR','02 · CURATE':'02 · CURAR','03 · DELIVER':'03 · ENTREGAR','Real jobs, real hands.':'Trabalho real, mãos reais.','We recruit operating companies and their workers, then capture on the job with head, chest, wrist and vehicle cameras.':'Recrutamos empresas e seus profissionais e captamos no trabalho com câmeras na cabeça, no peito, no pulso e em veículos.','Protocol written to your task list':'Protocolo escrito a partir da sua lista de tarefas','Calibrated rigs, 1080p to 4K':'Equipamentos calibrados, de 1080p a 4K','Existing fleet camera archives':'Acervos de câmeras de frotas','Cleared and checked.':'Liberado e revisado.','Every clip is reviewed against your spec, anonymized and backed by consent from each participant under LGPD.':'Cada clipe é revisado na sua especificação, anonimizado e respaldado pelo consentimento de cada participante, conforme a LGPD.','QA to spec, rejects re-captured':'Controle de qualidade na especificação; o que falha é recaptado','Faces, plates and screens blurred':'Rostos, placas e telas borrados','Indexed by task, environment and viewpoint':'Indexado por tarefa, ambiente e ponto de vista','Ready to train on.':'Pronto para treino.','Clips arrive with manifests and, when you need them, labels in your schema: hands, tools, actions and step boundaries.':'Os clipes chegam com manifestos e, quando você precisa, rótulos no seu formato: mãos, ferramentas, ações e etapas.','MP4 + per-clip JSON':'MP4 + JSON por clipe','Hand and object boxes, action segments':'Caixas de mãos e objetos, segmentos de ação','Batch or continuous, clear license':'Por lote ou contínuo, licença clara','Delivery format':'Formato de entrega','Every segment, structured.':'Cada trecho, estruturado.','A manifest per clip, plus action segments per hand when you ask for labels. We adapt to your taxonomy.':'Um manifesto por clipe e, se você pedir rótulos, segmentos de ação por mão. A gente se adapta à sua taxonomia.','Need something specific?':'Precisa de algo específico?','Custom tasks, environments or a full library: we source and capture it on demand.':'Tarefas, ambientes ou uma biblioteca inteira: captamos sob demanda.','Talk to us':'Fale com a gente','Home':'Início','Request a sample':'Pedir amostra','For AI & robotics labs':'Para laboratórios de IA e robótica',
   'Real-world video from Brazil, ready for training.':'Vídeo do mundo real, do Brasil, pronto para treino.',
   'The internet doesn’t show how work gets done.':'A internet não mostra como o trabalho é feito.',
   'What you get':'O que você recebe','Footage, structure and labels.':'Vídeo, estrutura e rótulos.',
   'Every clip arrives with a manifest: environment, task, viewpoint, duration and capture settings. Add hand, tool and action labels in your schema when you need them.':'Cada clipe vem com um manifesto: ambiente, tarefa, ponto de vista, duração e configuração de captura. Rótulos de mãos, ferramentas e ações no seu formato, quando precisar.',
   'Raw video':'Vídeo bruto','MP4, 1080p to 4K':'MP4, de 1080p a 4K','Manifest':'Manifesto','Per-clip metadata':'Metadados por clipe','Labels':'Rótulos','Optional, your schema':'Opcional, no seu formato',
   'Environments':'Ambientes','Where the work actually happens.':'Onde o trabalho acontece de verdade.',
-  'Hover to preview. Illustrative footage; samples come from partner operations.':'Passe o mouse para ver. Vídeos ilustrativos; as amostras vêm de operações parceiras.',
+  'Hover to preview. Illustrative footage; samples are captured to your spec.':'Passe o mouse para ver. Vídeos ilustrativos; as amostras vêm de operações parceiras.',
   'Specs':'Especificações','Built for training pipelines.':'Feito para pipelines de treino.',
   'Viewpoints':'Pontos de vista','First-person, fixed, vehicle':'Primeira pessoa, fixa, veicular','Head or chest-mounted, overhead workstation cameras and dashcams.':'Câmera na cabeça ou no peito, câmeras fixas sobre a bancada e câmeras veiculares.',
   'Professional operations':'Operações profissionais','Auto repair, commercial kitchens, warehousing, construction, field service, fleets.':'Oficinas, cozinhas industriais, armazéns, obras, serviços de campo, frotas.',
@@ -302,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:36px 24px;display:flex;justify-c
   'We reply within two business days with what we can source, a sample plan and timelines.':'Respondemos em até dois dias úteis com o que conseguimos captar, um plano de amostra e prazos.',
   'Scope.':'Escopo.','Tasks, environments, viewpoints and volume you need.':'Tarefas, ambientes, pontos de vista e volume que você precisa.',
   'Sample.':'Amostra.','A short batch against your spec, so you can check quality and fit.':'Um lote curto na sua especificação, para avaliar qualidade e aderência.',
-  'Collection.':'Coleta.','Capture through partner operations, review and anonymization.':'Captura nas operações parceiras, revisão e anonimização.',
+  'Collection.':'Coleta.','Capture with operating companies in Brazil, review and anonymization.':'Captura nas operações parceiras, revisão e anonimização.',
   'Delivery.':'Entrega.','Clips, manifests and labels in your format, under a clear license.':'Clipes, manifestos e rótulos no seu formato, com licença clara.',
   'Focus':'Foco','Robotics & manipulation':'Robótica e manipulação','World models':'Modelos de mundo','Autonomous driving':'Direção autônoma','Computer vision':'Visão computacional',
   'Environments of interest':'Ambientes de interesse','Workshops':'Oficinas','Commercial kitchens':'Cozinhas industriais','Warehouses':'Armazéns','Construction':'Construção','Field service':'Serviços de campo','Driving':'Direção','Manufacturing':'Indústria',
