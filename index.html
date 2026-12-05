@@ -14,10 +14,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0a0a0a;--w:#f5f5f3;--g1:#a1a1a0;--g2:#6b6b6a;--g3:#2a2a29;--rec:#ff3b30;
-  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+  --sans:Barlow,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Barlow Condensed',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:#000;color:var(--w);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5}
@@ -158,7 +158,7 @@ footer nav a:hover{color:var(--w)}
   .facts{gap:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}.statement p .w{opacity:1}}
-</style>
+h1,h2{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.005em!important;line-height:1!important}</style>
 </head>
 <body>
 
@@ -353,7 +353,7 @@ footer nav a:hover{color:var(--w)}
     <g fill="#fff" stroke="none"><circle cx="30" cy="62" r=".9"/><circle cx="38" cy="52" r=".9"/><circle cx="44" cy="46" r=".9"/><circle cx="50" cy="40" r=".9"/><circle cx="56" cy="37" r=".9"/><circle cx="41" cy="37" r=".9"/><circle cx="49" cy="33" r=".9"/></g>
     <path d="M132 30 H150" stroke-dasharray="1 1"/><path d="M52 66 H70 V84 H92" stroke-dasharray="1 1"/><path d="M8 12 C40 20 60 8 92 16 S140 10 154 18" opacity=".6"/>
     <path d="M6 88 C30 80 52 92 80 86 S128 94 156 84" opacity=".6"/></svg>`;
-  const labels=`<svg viewBox="0 0 160 100" preserveAspectRatio="none" fill="#fff" font-family="Geist Mono,monospace" font-size="3.6">
+  const labels=`<svg viewBox="0 0 160 100" preserveAspectRatio="none" fill="#fff" font-family="Barlow Condensed,monospace" font-size="3.6">
     <text x="120" y="12">mão.direita</text><text x="6" y="96">ferramenta 0.92</text><text x="110" y="92">t=00:14.2</text>
     <g stroke="#fff" stroke-width=".35" fill="none"><path d="M118 10 H100 L94 20"/><path d="M40 93 L52 80"/></g></svg>`;
   $$('.stack').forEach(st=>{
