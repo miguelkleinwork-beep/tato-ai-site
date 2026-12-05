@@ -44,7 +44,7 @@ video{display:block}
 .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 @media (max-width:350px){.pad,.sec{padding-left:14px;padding-right:14px}.bal{margin:0 14px;padding:18px}.rail,.cats,.pgrid,.list{padding-left:14px;padding-right:14px}.pgrid{grid-template-columns:1fr 1fr;gap:8px}.poster .cap h3{font-size:15px}}
 @media (max-width:700px){#app,#onb{max-width:none}}
-@media (min-width:701px){body{background:#e8e5dc}#app{background:var(--paper);box-shadow:0 0 0 1px var(--line)}}
+@media (min-width:701px){body{background:#e4e4df}#app{background:var(--paper);box-shadow:0 0 0 1px var(--line)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -133,19 +133,20 @@ body.adm #app{display:none}body.adm #painel{display:block}body.adm #onb{display:
 .ptabs button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;font-weight:700;color:var(--mut);cursor:pointer}
 .ptabs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .pm{max-width:1240px;margin:0 auto;padding:24px max(3vw,20px) 60px;display:grid;gap:22px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.kpi span{font-size:13px;color:var(--mut);font-weight:600}
+.kpis{display:grid;gap:12px}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.act{display:grid;gap:6px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.act span{font-size:14px;font-weight:700;color:var(--mut)}.act b{font-family:var(--d);font-size:40px;font-weight:800;line-height:1}.act .b{justify-self:start;margin-top:6px}.act.hot{background:var(--ink);border-color:var(--ink);color:#fff}.act.hot span{color:rgba(255,255,255,.75)}.act.hot b{color:var(--cash)}.act.hot .b{background:var(--cash);color:var(--ink)}.kpis-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--d);font-size:28px;font-weight:800;line-height:1.1}.kpi span{font-size:13px;color:var(--mut);font-weight:600}
 .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
 .revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.rev video{max-height:340px}
+.rev video{width:100%;max-height:340px;border-radius:8px;background:#000}
 .rs{display:flex;gap:6px;flex-wrap:wrap}.rs button{min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;cursor:pointer}.rs button:hover{border-color:var(--bad);color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12.5px;color:var(--mut);font-weight:700}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tw{overflow-x:auto}
-.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:10px;border-radius:6px;background:var(--ink)}.bar s{display:block;background:var(--soft);border-radius:6px;text-decoration:none}
+.bars{display:grid;gap:10px;align-content:start;margin-top:12px}.bar{display:grid;grid-template-columns:160px 1fr 40px;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:10px;border-radius:3px;background:var(--ink)}.bar s{display:block;background:var(--soft);border-radius:3px;text-decoration:none}
 .formg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.formg{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:30}
+.grid2>.card{align-content:start;align-self:stretch}#bytask{align-self:start}
 
 </style>
 
@@ -381,7 +382,8 @@ function renderPanel(){if(!admin)return;
  const due=ap.filter(i=>!i.paid).reduce((a,i)=>a+(+i.approvedMin||0)*(+i.rate||0),0);
  const parts=Object.values(subsDocs).filter(d=>d.consent).length;
  const rate=allSubs.filter(i=>i.status!=='analise').length?Math.round(ap.length/allSubs.filter(i=>i.status!=='analise').length*100):0;
- $('#kpis').innerHTML=[[parts,'participantes'],[allSubs.length,'vídeos enviados'],[q.length,'esperando revisão'],[num(minAp),'minutos aprovados'],[rate+'%','taxa de aprovação'],[brl(due),'a pagar']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+ const act=`<div class="acts"><div class="act ${q.length?'hot':''}"><span>Para revisar agora</span><b>${q.length} ${q.length===1?'vídeo':'vídeos'}</b><button class="b sm ${q.length?'':'ghost'}" type="button" data-go="revisao">${q.length?'Revisar agora':'Abrir revisão'}</button></div><div class="act"><span>A pagar aos participantes</span><b>${brl(due)}</b><button class="b sm ghost" type="button" data-go="pessoas">Ver participantes</button></div></div>`;
+ $('#kpis').innerHTML=act+'<div class="kpis-s">'+[[parts,'participantes'],[allSubs.length,'vídeos enviados'],[num(minAp),'minutos aprovados'],[rate+'%','taxa de aprovação']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')+'</div>';
  $('#recent').innerHTML=`<tr><th>Quando</th><th>Participante</th><th>Tarefa</th><th>Status</th></tr>`+(allSubs.slice(0,8).map(i=>{const[l,c]=ST[stOf(i)];return `<tr><td>${dt(i.at)}</td><td>${nm(i.uid)}</td><td>${esc(i.taskTitle)}</td><td><span class="tag ${c}">${l}</span></td></tr>`}).join('')||'<tr><td colspan="4" class="mut">Nenhum vídeo ainda.</td></tr>');
  const bt={};for(const i of ap)bt[i.taskTitle]=(bt[i.taskTitle]||0)+(+i.approvedMin||0);const mx=Math.max(1,...Object.values(bt));
  $('#bytask').innerHTML=Object.keys(bt).length?Object.entries(bt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><s><i style="width:${v/mx*100}%"></i></s><span class="n">${num(v)}</span></div>`).join(''):'<p class="sm mut">Nada aprovado ainda.</p>';
