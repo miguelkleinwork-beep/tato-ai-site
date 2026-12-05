@@ -1,5 +1,5 @@
 # Gera /gravar, /blog e os artigos do blog (estático). Rodar: python3 build_blog.py
-import os, json, html
+import os, json, html, re
 
 SITE = "https://www.tatodata.com"
 WM = '<svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg>'
@@ -28,6 +28,8 @@ p,ul,ol{margin:0 0 16px}ul,ol{padding-left:22px}li{margin-bottom:6px}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:24px 0}
 .cta{background:var(--ink);color:#fff;border-radius:20px;padding:28px;margin:40px 0 0;display:grid;gap:14px}
 .cta h3{margin:0;font-size:24px}.cta p{margin:0;color:#cfcfcf}
+.tldr{border-left:4px solid var(--cash)}.tldr p{margin:6px 0 0}
+.aud{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}.aud a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;text-decoration:none;font-weight:500}
 .src{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
 .src a{word-break:break-word}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:28px}
@@ -49,17 +51,20 @@ footer a{text-decoration:none}
 @media(max-width:640px){.nav nav a.hide-m{display:none}body{font-size:17px}}
 """
 
-def page(title, desc, path, body, ld=None, img="/blog/img/capa.jpg"):
+NAV_PT='<a href="/gravar">Ganhe gravando</a><a href="/blog">Blog</a><a href="/" class="hide-m">Para empresas</a>'
+NAV_EN='<a href="/labs">For AI labs</a><a href="/blog#labs">Insights</a><a href="mailto:miguel@tatodata.com" class="hide-m">Contact</a>'
+
+def page(title, desc, path, body, ld=None, img="/blog/img/capa.jpg", lang="pt-BR"):
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{SITE}{img}"><meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 {lds}<style>{CSS}</style></head><body>
-<header class="nav"><a href="/" aria-label="TATO">{WM}</a><nav><a href="/gravar">Ganhe gravando</a><a href="/blog">Blog</a><a href="/" class="hide-m">Para empresas</a></nav></header>
+<header class="nav"><a href="/" aria-label="TATO">{WM}</a><nav>{NAV_EN if lang=="en" else NAV_PT}</nav></header>
 {body}
 <footer><span>© 2026 TATO · tatodata.com</span><span><a href="/gravar">Ganhe gravando</a> · <a href="/parceiros">Parceiros</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>
 </body></html>"""
@@ -236,15 +241,29 @@ POSTS += [
 ]
 
 os.makedirs("blog/img", exist_ok=True)
+exec(open("blog_extra.py").read())
 for p in POSTS:
-    srcs = '<div class="src"><b>Fontes</b><ul>' + "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{html.escape(t)}</a></li>' for t,u in p["sources"]) + '</ul></div>'
-    body = f'<main class="wrap"><article><div class="kicker">{p["kicker"]}</div><h1>{p["title"]}</h1><div class="meta">Equipe TATO · 5 de dezembro de 2026</div><img class="cover" src="{p["img"]}" alt="">{p["body"]}{srcs}</article></main>'
-    ld = [{"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"author":{"@type":"Organization","name":"TATO"},"publisher":{"@type":"Organization","name":"TATO","logo":{"@type":"ImageObject","url":SITE+"/tato-logo.png"}},"image":SITE+p["img"],"mainEntityOfPage":SITE+"/blog/"+p["slug"]}]
-    open(f'blog/{p["slug"]}.html','w').write(page(p["title"]+" · TATO", p["desc"], "/blog/"+p["slug"], body, ld, p["img"]))
+    en = p.get("lang")=="en"
+    p.setdefault("tldr", TLDR.get(p["slug"],""))
+    p.setdefault("faq", FAQS.get(p["slug"],[]))
+    srcs = '<div class="src"><b>'+("Sources" if en else "Fontes")+'</b><ul>' + "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{html.escape(t)}</a></li>' for t,u in p["sources"]) + '</ul></div>'
+    tl = f'<div class="box tldr"><b>{"In short" if en else "Resumo"}</b><p>{p["tldr"]}</p></div>' if p["tldr"] else ""
+    fq = (f'<h2>{"FAQ" if en else "Perguntas frequentes"}</h2>' + "".join(f'<h3>{q}</h3><p>{a}</p>' for q,a in p["faq"])) if p["faq"] else ""
+    by = "TATO team · December 5, 2026" if en else "Equipe TATO · 5 de dezembro de 2026"
+    body = f'<main class="wrap"><article><div class="kicker">{p["kicker"]}</div><h1>{p["title"]}</h1><div class="meta">{by}</div><img class="cover" src="{p["img"]}" alt="">{tl}{p["body"]}{fq}{srcs}</article></main>'
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"inLanguage":"en" if en else "pt-BR","datePublished":p["date"],"dateModified":"2026-12-05","author":{"@type":"Organization","name":"TATO","url":SITE},"publisher":ORG,"image":SITE+p["img"],"mainEntityOfPage":SITE+"/blog/"+p["slug"]}]
+    if p["faq"]: ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub("<[^>]+>","",a)}} for q,a in p["faq"]]})
+    open(f'blog/{p["slug"]}.html','w').write(page(p["title"]+" · TATO", p["desc"], "/blog/"+p["slug"], body, ld, p["img"], "en" if en else "pt-BR"))
 
-cards = "".join(f'<a class="card" href="/blog/{p["slug"]}"><img src="{p["img"]}" alt="" loading="lazy"><div><span class="kicker">{p["kicker"]}</span><h3>{p["title"]}</h3><p>{p["desc"]}</p></div></a>' for p in POSTS)
-open("blog/index.html","w").write(page("Blog da TATO · Renda extra gravando tarefas e IA física", "Guias sobre como ganhar dinheiro gravando tarefas, quanto paga, como gravar e por que empresas de IA compram vídeo em primeira pessoa.", "/blog",
-  f'<main class="wrap" style="max-width:1080px"><div class="kicker">Blog</div><h1>Ganhe gravando o que você já faz</h1><p class="lead">Guias práticos sobre gravar tarefas, receber por isso e entender a IA que aprende com as suas mãos.</p><div class="cards">{cards}</div></main>'))
+def mk(ps): return "".join(f'<a class="card" href="/blog/{p["slug"]}"><img src="{p["img"]}" alt="" loading="lazy"><div><span class="kicker">{p["kicker"]}</span><h3>{p["title"]}</h3><p>{p["desc"]}</p></div></a>' for p in ps)
+B2C=[p for p in POSTS if p.get("aud","b2c")=="b2c"]; EMP=[p for p in POSTS if p.get("aud")=="empresas"]; LAB=[p for p in POSTS if p.get("aud")=="labs"]
+cards = mk(B2C)
+idx = f'''<main class="wrap" style="max-width:1080px"><div class="kicker">Blog</div><h1>Vídeo do mundo real para IA</h1><p class="lead">Guias para quem quer ganhar gravando, para empresas com câmeras na operação e, em inglês, para laboratórios de IA e robótica.</p>
+<div class="aud"><a href="#quem-grava">Quem grava</a><a href="#empresas">Empresas</a><a href="#labs">AI labs (EN)</a></div>
+<h2 id="quem-grava">Ganhe gravando o que você já faz</h2><div class="cards">{mk(B2C)}</div>
+<h2 id="empresas">Para empresas: vídeo da operação vira receita</h2><div class="cards">{mk(EMP)}</div>
+<h2 id="labs" lang="en">For AI &amp; robotics labs</h2><div class="cards" lang="en">{mk(LAB)}</div></main>'''
+open("blog/index.html","w").write(page("Blog da TATO · Vídeo do mundo real para IA, renda extra e dados para robótica", "Guias para ganhar dinheiro gravando tarefas, para empresas transformarem vídeo da operação em receita e, em inglês, para laboratórios que compram vídeo egocêntrico.", "/blog", idx, [ORG]))
 
 faq = [("Precisa de algum equipamento?","Só o celular que você já tem e uma faixa de cabeça para prender o celular."),
        ("Quanto tempo leva cada vídeo?","Cerca de 1 minuto por tarefa. A revisão leva até 2 dias."),

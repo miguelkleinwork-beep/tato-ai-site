@@ -14,3 +14,17 @@
 - Rights: company contract + individual consent per participant; commercial license for training and evaluation.
 - Privacy: anonymized before delivery; LGPD-aligned.
 - Location: Rio de Janeiro, Brazil.
+
+## For people who want to earn by recording (Brasil, PT)
+- [Ganhe gravando](https://www.tatodata.com/gravar): grave cerca de 1 minuto de tarefas do dia a dia com o celular na testa e receba por minuto aprovado.
+- [Programa de parceiros](https://www.tatodata.com/parceiros): criadores ganham comissão por indicado ativo.
+
+## Blog
+- [Blog index](https://www.tatodata.com/blog): guides for contributors (PT), companies (PT) and AI labs (EN).
+- [Egocentric video data from Brazil](https://www.tatodata.com/blog/egocentric-video-data-brazil) (EN)
+- [How to evaluate an egocentric data provider](https://www.tatodata.com/blog/egocentric-data-provider-checklist) (EN)
+- [Como transformar o vídeo das câmeras da sua empresa em receita](https://www.tatodata.com/blog/como-transformar-video-de-cameras-em-receita) (PT)
+- [Videotelemetria: o que fazer com as imagens da frota](https://www.tatodata.com/blog/videotelemetria-imagens-da-frota) (PT)
+- [Ganhar dinheiro gravando tarefas](https://www.tatodata.com/blog/ganhar-dinheiro-gravando-tarefas) (PT)
+- [Quanto paga gravar vídeos para IA](https://www.tatodata.com/blog/quanto-paga-gravar-videos-para-ia) (PT)
+- [App que paga para gravar vídeos](https://www.tatodata.com/blog/app-que-paga-para-gravar-videos) (PT)
