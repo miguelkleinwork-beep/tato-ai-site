@@ -188,6 +188,51 @@ POSTS += [
 <p>Quem participa aceita um termo que explica o uso dos vídeos. Antes de qualquer entrega, rostos de terceiros, placas, telas e documentos são borrados, e os dados seguem a LGPD. Dá para pedir a exclusão de vídeos ainda não entregues pelo contato@tatodata.com.</p>
 """ + CTA,
   sources=[("LGPD (Lei 13.709/2018)","https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm")]),
+ dict(slug="app-que-paga-para-gravar-videos", img="/blog/img/t-massa.jpg",
+  title="App que paga para gravar vídeos: como funciona e como escolher",
+  desc="Existem apps que pagam para você gravar tarefas do dia a dia. Veja como eles funcionam, o que conferir antes de começar e como receber mais.",
+  kicker="Guia", date="2026-12-05",
+  body="""
+<p class="lead">Você grava uma tarefa que já sabe fazer, o vídeo é revisado e, se for aprovado, você recebe. É esse o modelo dos apps que pagam para gravar vídeos.</p>
+<h2>Como esses apps funcionam</h2>
+<ol><li><b>Você escolhe uma tarefa</b>: cortar, lavar, montar, organizar, consertar.</li><li><b>Grava em primeira pessoa</b>, com o celular preso na testa, mostrando as mãos.</li><li><b>Envia pelo app</b> e o vídeo passa por revisão.</li><li><b>Recebe pelo tempo aprovado</b>, não pelo tempo que passou gravando.</li></ol>
+<h2>O que conferir antes de começar</h2>
+<ul><li><b>Valor visível antes de gravar.</b> Você deve saber quanto a tarefa paga por minuto ou por hora aprovada.</li><li><b>Como e quando você recebe.</b> Pix, transferência ou outra forma, e em quanto tempo.</li><li><b>Critérios de aprovação claros.</b> Exemplos do que é aceito e do que é recusado.</li><li><b>Termo de uso dos vídeos.</b> Para que eles serão usados e como pedir exclusão.</li><li><b>Contato de verdade.</b> Um e-mail ou canal para tirar dúvidas.</li></ul>
+<h2>Como receber mais</h2>
+<ul><li>Siga o vídeo de exemplo de cada tarefa.</li><li>Prefira tarefas de trabalho, que costumam pagar mais.</li><li>Grave em lugares e com objetos diferentes: variedade vale mais do que repetição.</li></ul>
+<h2>Na TATO</h2>
+<p>Cada tarefa no app tem um vídeo de exemplo e o valor por minuto aprovado. Você escolhe, grava cerca de 1 minuto e envia. Veja também <a href="/blog/como-gravar-video-celular-na-testa">como ter o vídeo aprovado</a> e <a href="/blog/quanto-paga-gravar-videos-para-ia">quanto paga</a>.</p>
+""" + CTA,
+  sources=[("Jornal da Band: brasileiros ganham dinheiro gravando tarefas para treinar robôs","https://www.band.com.br/ciencia-e-tecnologia/brasileiros-ganham-dinheiro-gravando-tarefas-domesticas-para-treinar-robos")]),
+ dict(slug="trabalho-em-casa-pelo-celular", img="/blog/img/t-cafe.jpg",
+  title="Trabalho em casa pelo celular: gravar tarefas é uma opção?",
+  desc="Gravar tarefas do dia a dia virou uma forma de renda extra pelo celular. Veja quem pode fazer, quanto tempo leva e como encaixar na rotina.",
+  kicker="Renda extra", date="2026-12-05",
+  body="""
+<p class="lead">Fazer café, organizar a despensa, separar parafusos. Tarefas que você já faz podem virar renda extra quando gravadas do jeito certo.</p>
+<h2>Quem pode fazer</h2>
+<ul><li>Maiores de 18 anos com celular com câmera.</li><li>Quem tem uma rotina com as mãos: casa, cozinha, oficina, obra, comércio.</li><li>Não precisa de experiência com vídeo nem de equipamento caro.</li></ul>
+<h2>Quanto tempo leva</h2>
+<p>Cada vídeo tem cerca de 1 minuto. Somando preparar o lugar, gravar e enviar, dá para fazer algumas tarefas em uma pausa do dia. O ideal é gravar enquanto você já faria aquilo de qualquer jeito.</p>
+<h2>Como encaixar na rotina</h2>
+<ul><li><b>Manhã:</b> café, louça, arrumar a cozinha.</li><li><b>No trabalho, com permissão:</b> tarefas de oficina, estoque ou cozinha.</li><li><b>Fim de semana:</b> pequenos consertos, organização, montagem.</li></ul>
+<div class="box"><b>Expectativa certa</b><p style="margin:8px 0 0">É renda extra, não salário. Quanto você recebe depende dos minutos aprovados e das tarefas disponíveis no momento.</p></div>
+""" + CTA,
+  sources=[("TNH1: brasileiros ganham para gravar tarefas domésticas","https://www.tnh1.com.br/tnh1-variedades/?p=37409")]),
+ dict(slug="hub-capture-e-outros-apps-de-gravar-tarefas", img="/blog/img/t-oleo.jpg",
+  title="Hub Capture e outros apps de gravar tarefas: o que comparar",
+  desc="Apps como o Hub Capture pagam para gravar tarefas. Veja o que comparar entre eles: valor, aprovação, forma de pagamento e privacidade.",
+  kicker="Compare", date="2026-12-05",
+  body="""
+<p class="lead">Com a procura por vídeos em primeira pessoa para treinar sistemas de IA, surgiram vários apps que pagam para gravar tarefas. Eles funcionam de forma parecida, mas os detalhes mudam bastante.</p>
+<h2>O modelo em comum</h2>
+<p>O Hub Capture, app da Hub, é um dos mais conhecidos: as descrições nas lojas falam em gravar atividades e receber depois que as contribuições são aprovadas. A maioria dos apps do setor segue essa lógica de tarefa, gravação, revisão e pagamento.</p>
+<h2>O que comparar</h2>
+<ul><li><b>Valor e moeda.</b> Alguns pagam em dólar, outros em reais. Veja quanto sobra depois da conversão e das taxas de saque.</li><li><b>Tempo aprovado x tempo gasto.</b> Preparar, gravar e enviar leva mais tempo do que o vídeo que é aprovado.</li><li><b>Tarefas disponíveis.</b> Tarefas que combinam com a sua rotina rendem mais.</li><li><b>Clareza na recusa.</b> Saber por que um vídeo foi recusado ajuda a acertar no próximo.</li><li><b>Privacidade.</b> Leia o termo e veja se a plataforma borra rostos de terceiros, telas e documentos.</li></ul>
+<h2>Onde a TATO é diferente</h2>
+<ul><li>Pagamento em reais, com o valor por minuto aprovado visível em cada tarefa.</li><li>Vídeo de exemplo em todas as tarefas.</li><li>Foco em tarefas de trabalho brasileiras: cozinha, oficina, obra e estoque.</li></ul>
+""" + CTA,
+  sources=[("Skdesu: Hub Data, como ganhar dinheiro gravando tarefas","https://skdesu.com/hub-data-ganhar-dinheiro-gravando-tarefas/")]),
 ]
 
 os.makedirs("blog/img", exist_ok=True)
