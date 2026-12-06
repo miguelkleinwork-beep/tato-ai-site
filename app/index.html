@@ -2,7 +2,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<base href="/app/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TATO · App de captura (prévia)</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -270,19 +269,19 @@ const REASONS=['Mãos fora do quadro','Imagem tremida ou escura','Pausas ou cort
 const perH=r=>brl((+r||0)*60).replace(',00','');
 const EXC={'Casa':'louca','Cozinha':'cortar','Oficina':'ferramenta','Obra':'furadeira','Armazém':'caixas'};
 const exOf=t=>t.ex||EXC[t.cat]||'cortar';
-const CATIMG={'Casa':'ph/c-casa.jpg','Cozinha':'ph/c-cozinha.jpg','Oficina':'ph/c-oficina.jpg','Obra':'ph/s-obra.jpg','Armazém':'ph/c-armazem.jpg'};
-const SOON=[['Entregas de moto','ph/s-entrega.jpg'],['Direção','ph/s-direcao.jpg'],['Empilhadeira','ph/s-empilhadeira.jpg'],['Linha de produção','ph/s-esteira.jpg']];
+const CATIMG={'Casa':'/app/ph/c-casa.jpg','Cozinha':'/app/ph/c-cozinha.jpg','Oficina':'/app/ph/c-oficina.jpg','Obra':'/app/ph/s-obra.jpg','Armazém':'/app/ph/c-armazem.jpg'};
+const SOON=[['Entregas de moto','/app/ph/s-entrega.jpg'],['Direção','/app/ph/s-direcao.jpg'],['Empilhadeira','/app/ph/s-empilhadeira.jpg'],['Linha de produção','/app/ph/s-esteira.jpg']];
 
 let db=null,assets=null,user=null,uid=null,admin=false,tasks=[],mine={items:[]},cat='Todas',cur=null,file=null,dur=0,allSubs=[],subsDocs={},rf='analise',ready=false,me=null;
 const isPanel=()=>location.hash.startsWith('#painel');
 
 /* ---------- apresentação ---------- */
 const OB=[
- {img:'ph/on1.jpg',chip:'Até R$ 40 por hora aprovada',t:'Grave o trabalho que você já faz. Receba por Pix.',p:'Cozinhar, consertar, organizar, montar. Você escolhe quando e quanto grava. Sem vínculo e sem taxa.'},
- {img:'ph/on2.jpg',t:'Celular na testa, mãos no quadro.',list:['Prenda o celular com a faixa de cabeça, firme e confortável.','Na altura da testa, levemente inclinado para baixo.','Suas mãos e o que elas pegam sempre aparecem.','Lugar bem iluminado.']},
- {img:'ph/on3.jpg',t:'Minutos que contam.',list:['A tarefa inteira, do começo ao fim.','Sem pausar e sem cortar. De 1 a 30 minutos.','Em pé e em movimento, no seu ritmo normal.','Terminou? Pare a gravação na hora.']},
- {img:'ph/on4.jpg',t:'Minutos que não contam.',no:true,list:['Tarefa sem propósito, só para gravar.','Repetir a mesma ação sem fim.','Gravar sentado, parado.','Câmera lenta fingida ou bagunçar para refazer.','Gravar uma tela ou outro vídeo.']},
- {img:'ph/c-casa.jpg',t:'Regras da casa',consent:true}
+ {img:'/app/ph/on1.jpg',chip:'Até R$ 40 por hora aprovada',t:'Grave o trabalho que você já faz. Receba por Pix.',p:'Cozinhar, consertar, organizar, montar. Você escolhe quando e quanto grava. Sem vínculo e sem taxa.'},
+ {img:'/app/ph/on2.jpg',t:'Celular na testa, mãos no quadro.',list:['Prenda o celular com a faixa de cabeça, firme e confortável.','Na altura da testa, levemente inclinado para baixo.','Suas mãos e o que elas pegam sempre aparecem.','Lugar bem iluminado.']},
+ {img:'/app/ph/on3.jpg',t:'Minutos que contam.',list:['A tarefa inteira, do começo ao fim.','Sem pausar e sem cortar. De 1 a 30 minutos.','Em pé e em movimento, no seu ritmo normal.','Terminou? Pare a gravação na hora.']},
+ {img:'/app/ph/on4.jpg',t:'Minutos que não contam.',no:true,list:['Tarefa sem propósito, só para gravar.','Repetir a mesma ação sem fim.','Gravar sentado, parado.','Câmera lenta fingida ou bagunçar para refazer.','Gravar uma tela ou outro vídeo.']},
+ {img:'/app/ph/c-casa.jpg',t:'Regras da casa',consent:true}
 ];
 let ob=0;
 function refGuess(){try{const m=(location.hash+location.search).match(/ref=([a-z0-9_-]+)/i);if(m){try{localStorage.setItem('tato_ref',m[1])}catch(e){}return m[1].toLowerCase()}return localStorage.getItem('tato_ref')||''}catch(e){return ''}}
@@ -332,7 +331,7 @@ addEventListener('hashchange',route);
 
 /* ---------- início e tarefas ---------- */
 const active=()=>tasks.filter(t=>t.active!==false);
-const poster=t=>`<button class="poster task" type="button" data-id="${esc(t.id)}"><img src="ex/${esc(exOf(t))}.jpg" alt="" loading="lazy"><span class="price">${perH(t.rate)}/h</span><span class="cap"><h3>${esc(t.title)}</h3><span>${esc(t.cat||'')} · ${esc(t.minutes||1)} a 30 min</span></span></button>`;
+const poster=t=>`<button class="poster task" type="button" data-id="${esc(t.id)}"><img src="/app/ex/${esc(exOf(t))}.jpg" alt="" loading="lazy"><span class="price">${perH(t.rate)}/h</span><span class="cap"><h3>${esc(t.title)}</h3><span>${esc(t.cat||'')} · ${esc(t.minutes||1)} a 30 min</span></span></button>`;
 const catsOf=()=>[...new Set(active().map(t=>t.cat).filter(Boolean))];
 const catBtn=(c,img)=>`<button class="cat" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}"><img src="${img}" alt="">${esc(c)}</button>`;
 function renderHome(){const it=mine.items||[];
@@ -340,11 +339,11 @@ function renderHome(){const it=mine.items||[];
  $('#h-min').textContent=num(it.filter(i=>i.status==='aprovado').reduce((a,i)=>a+(+i.approvedMin||0),0));
  $('#h-rs').textContent=brl(it.filter(i=>i.status==='aprovado'&&!i.paid).reduce((a,i)=>a+(+i.approvedMin||0)*(+i.rate||0),0));
  const a=active();$('#h-rail').innerHTML=a.length?a.map(poster).join(''):`<div class="empty" style="grid-column:1/-1">${db?'Nenhuma tarefa aberta agora.':'Abra pelo link que a TATO te mandou para ver as tarefas.'}</div>`;
- $('#h-cats').innerHTML=catsOf().map(c=>catBtn(c,CATIMG[c]||'ex/'+(EXC[c]||'cortar')+'.jpg')).join('');
+ $('#h-cats').innerHTML=catsOf().map(c=>catBtn(c,CATIMG[c]||'/app/ex/'+(EXC[c]||'cortar')+'.jpg')).join('');
  
  if(me&&me.name){const f=me.name.split(' ')[0];$('#hi').textContent=`Oi, ${f}. Bora gravar?`;$('#av').textContent=f[0].toUpperCase()}}
 function renderTasks(){const cs=['Todas',...catsOf()];
- $('#cats').innerHTML=cs.map(c=>catBtn(c,c==='Todas'?'ph/on1.jpg':(CATIMG[c]||'ex/'+(EXC[c]||'cortar')+'.jpg'))).join('');
+ $('#cats').innerHTML=cs.map(c=>catBtn(c,c==='Todas'?'/app/ph/on1.jpg':(CATIMG[c]||'/app/ex/'+(EXC[c]||'cortar')+'.jpg'))).join('');
  const show=active().filter(t=>cat==='Todas'||t.cat===cat);
  $('#tasks').innerHTML=show.length?show.map(poster).join(''):`<div class="empty" style="grid-column:1/-1">${db?'Nenhuma tarefa aberta agora.':'Abra pelo link que a TATO te mandou para ver as tarefas.'}</div>`;renderHome()}
 document.addEventListener('click',e=>{const c=e.target.closest('.cat');if(c){cat=c.dataset.c;renderTasks();if(!$('#v-tarefas').classList.contains('on'))location.hash='tarefas';return}
@@ -352,7 +351,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.cat');if(c){cat
 
 /* ---------- gravar ---------- */
 function renderRec(state){const t=cur;if(!t)return;const g=$('#g-body');const ex=esc(exOf(t));
- const head=`<div class="hero-v">${file?`<video id="pv" controls playsinline></video>`:`<video src="ex/${ex}.mp4" poster="ex/${ex}.jpg" autoplay muted loop playsinline></video><span class="ex">Exemplo</span>`}<a class="back" href="#tarefas" aria-label="Voltar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a></div>`;
+ const head=`<div class="hero-v">${file?`<video id="pv" controls playsinline></video>`:`<video src="/app/ex/${ex}.mp4" poster="/app/ex/${ex}.jpg" autoplay muted loop playsinline></video><span class="ex">Exemplo</span>`}<a class="back" href="#tarefas" aria-label="Voltar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a></div>`;
  if(state==='done'){g.innerHTML=`<div class="pad"><div class="okmsg"><span class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>Vídeo enviado!</h1><p class="mut">A gente revisa em até 2 dias. Aprovado, o valor entra no seu saldo.</p><a class="b full" href="#tarefas">Gravar outra tarefa</a><a class="b ghost full" href="#minhas">Ver meus vídeos</a></div></div>`;return}
  g.innerHTML=head+`<div class="sheet"><span class="price">${perH(t.rate)} por hora aprovada</span><h1>${esc(t.title)}</h1>
  ${file?`<p class="xs" id="pinfo"></p>
@@ -408,7 +407,7 @@ function renderMine(){const it=mine.items||[];
  const val=i=>(+i.approvedMin||0)*(+i.rate||0);
  $('#sum3').innerHTML=[[it.filter(i=>i.status==='analise').length,'em análise'],[brl(it.filter(i=>i.status==='aprovado'&&!i.paid).reduce((a,i)=>a+val(i),0)),'a receber'],[brl(it.filter(i=>i.paid).reduce((a,i)=>a+val(i),0)),'já pago']].map(([b,l])=>`<div><b>${b}</b><span>${l}</span></div>`).join('');
  if(document.activeElement!==$('#pix'))$('#pix').value=mine.pix||'';
- $('#mine').innerHTML=it.length?it.map(i=>{const[l,c]=ST[stOf(i)];const t=tasks.find(x=>x.id===i.taskId);return `<div class="vrow"><img src="ex/${esc(i.ex||(t?exOf(t):'cortar'))}.jpg" alt=""><div class="t"><div class="row" style="flex-wrap:nowrap"><h3>${esc(i.taskTitle)}</h3><span class="tag ${c}">${l}</span></div>
+ $('#mine').innerHTML=it.length?it.map(i=>{const[l,c]=ST[stOf(i)];const t=tasks.find(x=>x.id===i.taskId);return `<div class="vrow"><img src="/app/ex/${esc(i.ex||(t?exOf(t):'cortar'))}.jpg" alt=""><div class="t"><div class="row" style="flex-wrap:nowrap"><h3>${esc(i.taskTitle)}</h3><span class="tag ${c}">${l}</span></div>
   <span class="xs">${dt(i.at)} · ${esc(i.durSec)} s</span>
   ${i.status==='aprovado'?`<span class="sm"><b>${brl(i.approvedMin*i.rate)}</b> · ${num(i.approvedMin)} min aprovados</span>`:''}
   ${i.status==='recusado'?`<span class="reason">${esc(i.reason||'Não aprovado')}. Pode gravar de novo.</span>`:''}</div></div>`}).join('')
