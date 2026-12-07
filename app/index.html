@@ -367,7 +367,7 @@ function renderRec(state){const t=cur;if(!t)return;const g=$('#g-body');const ex
  if(!file){$('#go').onclick=openCam}
  if(!file){$('#file').onchange=pickFile}else{const v=$('#pv');v.src=URL.createObjectURL(file);v.onloadedmetadata=()=>{dur=v.duration||0;$('#pinfo').textContent=`Seu vídeo: ${Math.round(dur)} s · ${(file.size/1048576).toFixed(1)} MB`};$('#redo').onclick=()=>{file=null;renderRec()};$('#send').onclick=send}}
 function pickFile(){const f=this.files[0];if(!f)return;
- if(f.size>MAXMB*1048576){$('#up-err').textContent=`Esse vídeo tem ${(f.size/1048576).toFixed(0)} MB e o limite no piloto é ${MAXMB} MB. Grave em 720p ou um pouco mais curto.`;return}
+ if(f.size>MAXMB*1048576){$('#up-err').textContent=`Esse vídeo tem ${(f.size/1048576).toFixed(0)} MB e o limite é ${MAXMB} MB. Grave em 720p ou um pouco mais curto.`;return}
  file=f;renderRec();scrollTo(0,0)}
 const MAXMB=300,MAXS=30*60,MINS=60;
 let cam=null;

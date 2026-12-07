@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro para gravar · TATO</title>
+<meta name="description" content="Cadastre-se para gravar o trabalho que você já faz e receber por hora aprovada, por Pix.">
+<link rel="canonical" href="https://www.tatodata.com/cadastro">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mut:#5e5e58;--line:#e2e2de;--paper:#f5f5f3;--cash:#c5f53b;--rec:#d92b1d}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 22px;background:rgba(250,249,246,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wm{height:18px;width:auto;display:block}.nav nav{display:flex;gap:22px;font-size:14.5px;font-weight:500}.nav nav a{text-decoration:none;opacity:.8}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 80px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+h1{font:800 clamp(38px,5.4vw,58px)/1 'Barlow Condensed',sans-serif;letter-spacing:-.01em;margin-bottom:12px}
+h1 em{font-style:normal;background:var(--cash);padding:0 .12em}
+.lead{color:var(--mut);margin-bottom:26px;max-width:56ch}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+fieldset{border:0;margin:0 0 26px}
+legend,.lb{display:block;font:700 22px/1.1 'Barlow Condensed',sans-serif;margin-bottom:12px}
+.lb small,legend small{font:400 14px Barlow,sans-serif;color:var(--mut);margin-left:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+label.f{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+input[type=text],input[type=email],input[type=tel],select{display:block;width:100%;margin-top:6px;font:400 16px Barlow,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,.chips button:focus-visible{outline:3px solid var(--cash);outline-offset:1px;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px Barlow,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.chips button small{color:var(--mut);margin-left:6px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.chips button[aria-pressed=true] small{color:var(--cash)}
+.range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:var(--ink)}.range output{font:700 22px 'Barlow Condensed',sans-serif;min-width:70px;text-align:right}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:10px}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:12px;background:var(--cash);color:var(--ink);font:700 17px Barlow,sans-serif;border:0;cursor:pointer;width:100%}
+.btn[disabled]{opacity:.5;cursor:wait}
+.err{color:var(--rec);font-size:14px;margin-top:10px;min-height:20px}
+.hint{font-size:13.5px;color:var(--mut);margin-top:6px}
+aside{position:sticky;top:84px;display:grid;gap:14px}
+.card{background:var(--ink);color:#fff;border-radius:18px;padding:24px}
+.card .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a9a9a3}
+.card b{display:block;font:800 46px/1 'Barlow Condensed',sans-serif;color:var(--cash);margin:8px 0 6px}
+.card p{color:#cfcfcf;font-size:14.5px}
+.steps{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.steps ol{margin-left:18px;font-size:15.5px;display:grid;gap:6px}
+.done{display:none;text-align:center;padding:30px 10px}.done h2{font:800 40px/1 'Barlow Condensed',sans-serif;margin-bottom:10px}
+.done p{color:var(--mut);max-width:46ch;margin:0 auto 18px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;order:-1}.steps{display:none}}
+@media(max-width:520px){.row,.row3{grid-template-columns:1fr}.nav nav a.hide-m{display:none}}
+</style></head><body>
+<header class="nav"><a href="/" aria-label="TATO"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a><nav><a href="/gravar">Ganhe gravando</a><a href="/blog" class="hide-m">Blog</a><a href="/" class="hide-m">Para empresas</a></nav></header>
+
+<main class="wrap">
+<section>
+<h1>Cadastro para <em>gravar</em></h1>
+<p class="lead">Leva 2 minutos. Com essas respostas a gente libera as tarefas certas para você e chama pelo WhatsApp com o próximo passo.</p>
+
+<form id="f" novalidate>
+<fieldset><legend>Seus dados</legend>
+<label class="f">Nome completo<input type="text" name="nome" autocomplete="name" required maxlength="120"></label>
+<div class="row"><label class="f">E-mail<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+<label class="f">WhatsApp com DDD<input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" required maxlength="30"></label></div>
+<div class="row3"><label class="f">Cidade<input type="text" name="cidade" autocomplete="address-level2" maxlength="80"></label>
+<label class="f">Estado<select name="uf" autocomplete="address-level1"><option value="">UF</option></select></label></div>
+</fieldset>
+
+<fieldset><legend>Com o que você trabalha? <small>pode marcar mais de um</small></legend>
+<div class="chips" id="areas"></div>
+<label class="f" style="margin-top:14px">Sua função <input type="text" name="funcao" maxlength="120" placeholder="Ex.: mecânico, cozinheira, eletricista, estoquista"></label>
+</fieldset>
+
+<fieldset><legend>Onde você vai gravar?</legend>
+<div class="chips" data-one="onde_grava"><button type="button" data-v="trabalho">No trabalho</button><button type="button" data-v="casa">Em casa</button><button type="button" data-v="os dois">Nos dois</button></div>
+</fieldset>
+
+<fieldset><legend>Quanto tempo você tem?</legend>
+<span class="lb" style="font:600 14px Barlow,sans-serif">Horas por semana</span>
+<div class="range"><input type="range" id="hrs" min="1" max="40" value="5"><output id="hrsO">5 h</output></div>
+<p class="hint" id="est"></p>
+<span class="lb" style="font:600 14px Barlow,sans-serif;margin-top:16px">Em que períodos?</span>
+<div class="chips" data-many="periodo"><button type="button" data-v="manhã">Manhã</button><button type="button" data-v="tarde">Tarde</button><button type="button" data-v="noite">Noite</button><button type="button" data-v="fim de semana">Fim de semana</button></div>
+</fieldset>
+
+<fieldset><legend>Seu celular</legend>
+<div class="chips" data-one="celular_sistema"><button type="button" data-v="Android">Android</button><button type="button" data-v="iPhone">iPhone</button></div>
+<label class="f" style="margin-top:12px">Modelo<input type="text" name="celular_modelo" maxlength="80" placeholder="Ex.: Galaxy A15, Moto G54, iPhone 12"></label>
+<p class="hint">Fica em Configurações › Sobre o telefone. A gente usa para liberar as tarefas certas para o seu aparelho.</p>
+<span class="lb" style="font:600 14px Barlow,sans-serif;margin-top:16px">Tem suporte de cabeça para o celular?</span>
+<div class="chips" data-one="tem_suporte"><button type="button" data-v="sim">Sim</button><button type="button" data-v="não">Não</button><button type="button" data-v="vou providenciar">Vou providenciar</button></div>
+</fieldset>
+
+<fieldset><legend>Como conheceu a TATO?</legend>
+<div class="chips" data-one="como_conheceu"><button type="button" data-v="Instagram">Instagram</button><button type="button" data-v="TikTok">TikTok</button><button type="button" data-v="YouTube">YouTube</button><button type="button" data-v="Indicação">Indicação</button><button type="button" data-v="Google">Google</button><button type="button" data-v="Outro">Outro</button></div>
+<label class="f" style="margin-top:12px">Código de indicação <small style="font-weight:400;color:var(--mut)">(se tiver)</small><input type="text" name="codigo_indicacao" maxlength="40"></label>
+</fieldset>
+
+<label class="chk"><input type="checkbox" name="maior_18" required> Tenho 18 anos ou mais.</label>
+<label class="chk"><input type="checkbox" name="aceite_contato" checked> Aceito receber o próximo passo pelo WhatsApp e por e-mail.</label>
+<p class="hint" style="margin-bottom:16px">Seus dados servem só para o seu cadastro na TATO, conforme a LGPD. Você pode pedir para apagá-los a qualquer momento em contato@tatodata.com.</p>
+<button class="btn" id="go" type="submit">Enviar cadastro</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<div class="done" id="done"><h2>Cadastro recebido!</h2><p>A gente vai te chamar no WhatsApp com o próximo passo e as tarefas liberadas para você.</p><a class="btn" style="width:auto" href="/gravar">Ver como gravar bem</a></div>
+</section>
+
+<aside>
+<div class="card"><span class="k">Você pode receber por mês</span><b id="cardM">R$ 380 – 540</b><p id="cardT">Com 5 h por semana. Por hora aprovada, de R$ 10 em casa a R$ 40 em elétrica e encanamento. Pix em até 10 dias úteis.</p></div>
+<div class="steps"><b style="font:700 20px 'Barlow Condensed',sans-serif">Depois do cadastro</b><ol><li>A gente te chama no WhatsApp</li><li>Você recebe as tarefas da sua área</li><li>Grava com o celular na testa</li><li>Hora aprovada vira Pix</li></ol></div>
+</aside>
+</main>
+
+<script>
+{
+const SB='https://yxkokflubesxvnyfnpwc.supabase.co',KEY='sb_publishable_xuzZfFjgtQMfopmEglap4w_3xnGAJz8';
+const A=[['Elétrica, encanamento, ar-condicionado',40],['Obra',30],['Oficina mecânica',30],['Restaurante e cozinha',25],['Marcenaria',25],['Agro e jardinagem',25],['Varejo e supermercado',25],['Indústria',25],['Armazém e logística',25],['Limpeza comercial',25],['Indústria de alimentos',25],['Eventos',25],['Hotelaria',20],['Salão de beleza',20],['Pet shop',20],['Tarefas de casa',10]];
+const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+const f=document.getElementById('f'),$=s=>f.querySelector(s);
+$('[name=uf]').insertAdjacentHTML('beforeend',UF.map(u=>`<option>${u}</option>`).join(''));
+const areas=new Set();const ab=document.getElementById('areas');
+ab.innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${a[0]}<small>R$ ${a[1]}/h</small></button>`).join('');
+ab.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;areas.has(i)?areas.delete(i):areas.add(i);b.setAttribute('aria-pressed',areas.has(i));calc()};
+const one={},many={};
+f.querySelectorAll('[data-one]').forEach(g=>{g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));g.onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));one[g.dataset.one]=b.dataset.v}});
+f.querySelectorAll('[data-many]').forEach(g=>{many[g.dataset.many]=new Set();g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=many[g.dataset.many],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v))}});
+const hrs=document.getElementById('hrs');
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+function calc(){const h=+hrs.value;document.getElementById('hrsO').textContent=h+' h';const rs=areas.size?[...areas].map(i=>A[i][1]):[25];const lo=Math.min(...rs),hi=Math.max(...rs),m=h*4.33;
+const txt=brl(m*lo*.7)+' – '+brl(m*hi).slice(3);document.getElementById('cardM').textContent=txt;
+document.getElementById('cardT').textContent=`Com ${h} h por semana, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada. Estimativa, não promessa: só a hora aprovada é paga. Pix em até 10 dias úteis.`;
+document.getElementById('est').textContent=`Estimativa com ${h} h por semana: ${txt} por mês.`}
+hrs.addEventListener('input',calc);calc();
+const ref=new URLSearchParams(location.search).get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
+f.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
+const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();
+if(g('nome').length<2)return err.textContent='Escreva seu nome.';
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email')))return err.textContent='Confira seu e-mail.';
+if(g('whatsapp').replace(/\D/g,'').length<10)return err.textContent='Coloque o WhatsApp com DDD.';
+if(!areas.size)return err.textContent='Marque pelo menos uma área de trabalho.';
+if(!$('[name=maior_18]').checked)return err.textContent='O cadastro é só para maiores de 18 anos.';
+const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200)};
+const go=document.getElementById('go');go.disabled=true;go.textContent='Enviando...';
+try{const r=await fetch(SB+'/rest/v1/cadastros',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)});
+if(!r.ok)throw new Error(r.status);f.style.display='none';document.getElementById('done').style.display='block';scrollTo({top:0,behavior:'smooth'});
+try{gtag&&gtag('event','cadastro')}catch(_){}}
+catch(x){go.disabled=false;go.textContent='Enviar cadastro';err.textContent='Não deu para enviar agora. Tente de novo em instantes ou escreva para contato@tatodata.com.'}});
+}
+</script>
+</body></html>
