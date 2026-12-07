@@ -44,7 +44,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 .steps ol{margin-left:18px;font-size:15.5px;display:grid;gap:6px}
 .done{display:none;text-align:center;padding:30px 10px}.done h2{font:500 38px/1.05 Barlow,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
 .done p{color:var(--mut);max-width:46ch;margin:0 auto 18px}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;order:-1}.steps{display:none}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;order:1}.steps{display:none}}
 @media(max-width:520px){.row,.row3{grid-template-columns:1fr}.nav nav a.hide-m{display:none}}
 </style></head><body>
 <header class="nav"><a href="/" aria-label="TATO"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a><nav><a href="/gravar">Ganhe gravando</a><a href="/blog" class="hide-m">Blog</a><a href="/" class="hide-m">Para empresas</a></nav></header>
@@ -104,7 +104,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 </section>
 
 <aside>
-<div class="card"><span class="k">Você pode receber por mês</span><b id="cardM">R$ 380 – 540</b><p id="cardT">Com 5 h por semana. Por hora aprovada, de R$ 10 em casa a R$ 40 em elétrica e encanamento. Pagamento em até 10 dias úteis.</p></div>
+
 <div class="steps"><b style="font:500 20px Barlow,sans-serif">Depois do cadastro</b><ol><li>A gente te chama no WhatsApp</li><li>Você recebe as tarefas da sua área</li><li>Grava com o celular na testa</li><li>Hora aprovada vira Pix</li></ol></div>
 </aside>
 </main>
@@ -125,8 +125,8 @@ f.querySelectorAll('[data-many]').forEach(g=>{many[g.dataset.many]=new Set();g.q
 const hrs=document.getElementById('hrs');
 const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 function calc(){const h=+hrs.value;document.getElementById('hrsO').textContent=h+' h';const rs=areas.size?[...areas].map(i=>A[i][1]):[25];const lo=Math.min(...rs),hi=Math.max(...rs),m=h*4.33;
-const txt=brl(m*lo*.7)+' – '+brl(m*hi).slice(3);document.getElementById('cardM').textContent=txt;
-document.getElementById('cardT').textContent=`Com ${h} h por semana, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada. Só a hora aprovada é paga. Pagamento em até 10 dias úteis.`;
+const txt=brl(m*lo*.7)+' – '+brl(m*hi).slice(3);if(document.getElementById('cardM'))document.getElementById('cardM').textContent=txt;
+if(document.getElementById('cardT'))document.getElementById('cardT').textContent=`Com ${h} h por semana, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada. Só a hora aprovada é paga. Pagamento em até 10 dias úteis.`;
 document.getElementById('est').textContent=`Estimativa com ${h} h por semana: ${txt} por mês.`}
 hrs.addEventListener('input',calc);calc();
 const ref=new URLSearchParams(location.search).get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
