@@ -132,6 +132,7 @@ video{display:block}
 .ec-l{display:block;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:12px}
 .ec-l small{text-transform:none;letter-spacing:0}
 .ec-f{display:block;margin-bottom:26px}.ec-f output{float:right;font:600 16px inherit;color:#fff;letter-spacing:0;text-transform:none}
+.ec-other{color:var(--g1);font-size:14px;margin-top:12px}.ec-other a{color:#c5f53b}
 .ec-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ec-chips button{font:inherit;font-size:14px;color:#f5f5f3;background:transparent;border:1px solid #3a3a38;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .ec-chips button[aria-pressed=true]{background:#c5f53b;color:#0a0a0a;border-color:#c5f53b}
@@ -250,7 +251,7 @@ h1,h2{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif!important;font-
 <p class="ec-sub">A equipe grava com o celular na testa durante o expediente. A TATO revisa, protege e paga a sua empresa por hora aprovada.</p>
 <div class="ec">
 <div>
-<div class="ec-f"><span class="ec-l">O que a sua equipe faz?</span><div class="ec-chips" id="ecA"></div></div>
+<div class="ec-f"><span class="ec-l">O que a sua equipe faz?</span><div class="ec-chips" id="ecA"></div><p class="ec-other">Sua empresa é de outro setor? <a href="#contato" data-perfil="empresa">Fale com a gente</a> que a gente faz a conta junto.</p></div>
 <label class="ec-f"><span class="ec-l">Pessoas interessadas em gravar <output id="ecWo">10</output></span><input id="ecW" type="range" min="1" max="200" value="10"></label>
 <label class="ec-f"><span class="ec-l">Horas por pessoa, por semana <output id="ecHo">5 h</output></span><input id="ecH" type="range" min="1" max="20" value="5"></label>
 </div>
