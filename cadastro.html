@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--mut:#5e5e58;--line:#e2e2de;--paper:#f5f5f3;--cash:#c5f53b;--rec:#d92b1d}
+:root{--ink:#111;--mut:#5e5e58;--line:#e2e2de;--paper:#f5f5f3;--cash:#b4bcff;--rec:#d92b1d}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{font-family:Barlow,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -15,7 +15,7 @@ a{color:inherit}
 .nav .wm{height:18px;width:auto;display:block}.nav nav{display:flex;gap:22px;font-size:14.5px;font-weight:500}.nav nav a{text-decoration:none;opacity:.8}
 .wrap{max-width:1080px;margin:0 auto;padding:40px 20px 80px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
 h1{font:800 clamp(38px,5.4vw,58px)/1 'Barlow Condensed',sans-serif;letter-spacing:-.01em;margin-bottom:12px}
-h1 em{font-style:normal;background:var(--cash);padding:0 .12em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);padding:0 .12em}
 .lead{color:var(--mut);margin-bottom:26px;max-width:56ch}
 form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
 fieldset{border:0;margin:0 0 26px}
@@ -31,7 +31,7 @@ input:focus,select:focus,.chips button:focus-visible{outline:3px solid var(--cas
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.chips button[aria-pressed=true] small{color:var(--cash)}
 .range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:var(--ink)}.range output{font:700 22px 'Barlow Condensed',sans-serif;min-width:70px;text-align:right}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:10px}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:12px;background:var(--cash);color:var(--ink);font:700 17px Barlow,sans-serif;border:0;cursor:pointer;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:12px;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);color:var(--ink);font:700 17px Barlow,sans-serif;border:0;cursor:pointer;width:100%}
 .btn[disabled]{opacity:.5;cursor:wait}
 .err{color:var(--rec);font-size:14px;margin-top:10px;min-height:20px}
 .hint{font-size:13.5px;color:var(--mut);margin-top:6px}
