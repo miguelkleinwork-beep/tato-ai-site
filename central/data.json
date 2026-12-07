@@ -1,0 +1,873 @@
+{
+ "updated": "2026-12-06",
+ "account": "@tatodata.ai",
+ "pieces": {
+  "C1": {
+   "id": "C1",
+   "title": "Como funciona, em 4 passos",
+   "hook": "Grave o trabalho que você já faz. Receba por Pix.",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C1-01.jpg",
+    "m/C1-02.jpg",
+    "m/C1-03.jpg"
+   ],
+   "caption": "Do cadastro ao Pix em 4 passos 📲\n\n1. Cadastre-se e conte o que você faz\n2. Prenda o celular na testa\n3. Grave a tarefa pelo app\n4. Receba por Pix\n\nSem entrevista e sem taxa. Pagamento em até 10 dias úteis depois de aprovado.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C2": {
+   "id": "C2",
+   "title": "Minutos que contam e que não contam",
+   "hook": "Por que seu vídeo foi recusado?",
+   "cta": "Salva para gravar certo",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C2-01.jpg",
+    "m/C2-02.jpg",
+    "m/C2-03.jpg"
+   ],
+   "caption": "O que conta no tempo gravado ✂️\n\nMãos trabalhando, preparar a tarefa e fazer do início ao fim: conta.\nParado, no celular ou com as mãos fora da imagem: vira corte.\n\nO trecho ruim sai e o resto é pago normalmente.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C3": {
+   "id": "C3",
+   "title": "Sua empresa pode ganhar com o trabalho que já faz",
+   "hook": "Sua equipe já faz o trabalho. Agora ele pode render.",
+   "cta": "Fale com a TATO: link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook",
+    "LinkedIn"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C3-01.jpg",
+    "m/C3-02.jpg",
+    "m/C3-03.jpg"
+   ],
+   "caption": "Sua equipe já faz o trabalho. Agora ele pode render. 🏢\n\nA equipe grava durante o expediente, a gente borra rostos, placas e telas, e a empresa recebe por hora aprovada. Sem custo de entrada e sem exclusividade.\n\nFale com a gente: tatodata.com"
+  },
+  "C4": {
+   "id": "C4",
+   "title": "5 sinais de plataforma séria",
+   "hook": "5 sinais de uma plataforma séria",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C4-01.jpg",
+    "m/C4-02.jpg",
+    "m/C4-03.jpg"
+   ],
+   "caption": "5 sinais de uma plataforma séria antes de você gravar ✅\n\n• Valor por hora na tela antes de gravar\n• Prazo de pagamento por escrito\n• Motivo explicado quando recusa\n• Termo e privacidade claros\n• Gente de verdade para responder\n\nSalva para conferir depois.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C5": {
+   "id": "C5",
+   "title": "Por que robôs precisam ver mãos trabalhando",
+   "hook": "O robô não aprende a apertar um parafuso lendo",
+   "cta": "Segue para entender o mercado",
+   "nets": [
+    "Instagram",
+    "Facebook",
+    "LinkedIn"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C5-01.jpg",
+    "m/C5-02.jpg",
+    "m/C5-03.jpg"
+   ],
+   "caption": "O robô não aprende a apertar um parafuso lendo 🤖\n\nEle aprende vendo. Vídeos em primeira pessoa mostram o que as mãos fazem: pegar, segurar, soltar. É assim que laboratórios de IA e robótica treinam modelos.\n\nSeu trabalho vira dado de treino, e você recebe por hora aprovada.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C6": {
+   "id": "C6",
+   "title": "Quanto dá no mês: 3 perfis (simulação)",
+   "hook": "1 hora por dia, 20 dias: quanto rende?",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C6-01.jpg",
+    "m/C6-02.jpg",
+    "m/C6-03.jpg"
+   ],
+   "caption": "1 hora por dia, 20 dias: quanto rende? 💸\n\n• Oficina: R$ 600\n• Obra: R$ 600\n• Cozinha: R$ 500\n• Casa: R$ 200\n\nSimulação com a tabela atual. Só a hora aprovada é paga. Faça a sua conta na calculadora do site.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C7": {
+   "id": "C7",
+   "title": "Nunca grave isto",
+   "hook": "6 coisas que fazem seu vídeo ser recusado na hora",
+   "cta": "Salva e manda para quem grava",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C7-01.jpg",
+    "m/C7-02.jpg",
+    "m/C7-03.jpg"
+   ],
+   "caption": "6 coisas que fazem o vídeo ser recusado 🚫\n\nCrianças, telas e senhas, pessoas sem permissão, banheiro e áreas privadas, placas de carro e tarefa encenada.\n\nNa dúvida, pare e comece uma nova gravação.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C8": {
+   "id": "C8",
+   "title": "Monte o celular na testa",
+   "hook": "Sem suporte? A gente ajuda",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C8-01.jpg",
+    "m/C8-02.jpg",
+    "m/C8-03.jpg"
+   ],
+   "caption": "Celular na testa em 20 segundos 📱\n\nPrenda o celular na faixa, incline até ver suas mãos e mexa a cabeça para conferir se a imagem não balança.\n\nSem faixa? Fale com a gente pelo cadastro.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C9": {
+   "id": "C9",
+   "title": "Videotelemetria parada vira receita",
+   "hook": "Sua frota grava 10 mil horas por mês. Quanto disso vira dinheiro?",
+   "cta": "Fale com a TATO: link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook",
+    "LinkedIn"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C9-01.jpg",
+    "m/C9-02.jpg",
+    "m/C9-03.jpg"
+   ],
+   "caption": "Sua frota grava o dia inteiro. Quanto disso vira receita? 🚚\n\nCâmeras veiculares e de segurança já geram vídeo todo dia. A gente borra placas e rostos e você recebe a cada entrega. Sem custo de entrada.\n\nFale com a gente: tatodata.com"
+  },
+  "C10": {
+   "id": "C10",
+   "title": "O que acontece com o seu vídeo",
+   "hook": "Quem vê o seu vídeo depois que você envia?",
+   "cta": "Comenta DÚVIDA",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C10-01.jpg",
+    "m/C10-02.jpg"
+   ],
+   "caption": "Quem vê o seu vídeo depois que você envia? 🔒\n\nUma pessoa revisa para conferir a tarefa. Antes de qualquer uso, rostos, placas, telas e documentos são borrados. O uso é só para treinar IA, nunca para avaliar você.\n\nVocê pode apagar seus vídeos quando quiser.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C11": {
+   "id": "C11",
+   "title": "As 6 perguntas que mais chegam",
+   "hook": "\"Aceita meu celular?\" e outras respostas",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C11-01.jpg",
+    "m/C11-02.jpg",
+    "m/C11-03.jpg"
+   ],
+   "caption": "Aceita meu celular? E outras respostas 💬\n\n• Android ou iPhone dos últimos anos\n• Não precisa de experiência\n• De R$ 10 a R$ 40 por hora aprovada\n• Pagamento em até 10 dias úteis\n• Pode gravar no trabalho, com autorização\n• Não tem taxa\n\nFicou alguma dúvida? Manda nos comentários.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C12": {
+   "id": "C12",
+   "title": "O que labs de IA compram em vídeo",
+   "hook": "Dado de casa sobra. Dado de trabalho falta",
+   "cta": "Fale com a TATO: link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook",
+    "LinkedIn"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C12-01.jpg",
+    "m/C12-02.jpg",
+    "m/C12-03.jpg"
+   ],
+   "caption": "Dado de casa sobra. Dado de trabalho falta. 🔧\n\nOficina, obra, cozinha comercial, armazém e elétrica são as áreas que mais faltam para treinar IA. Por isso trabalho paga mais: até R$ 40 por hora aprovada.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C13": {
+   "id": "C13",
+   "title": "Tarefas de casa que contam",
+   "hook": "Lavar louça conta? Dobrar roupa conta?",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C13-01.jpg",
+    "m/C13-02.jpg",
+    "m/C13-03.jpg"
+   ],
+   "caption": "Lavar louça conta? Dobrar roupa conta? 🏠\n\nConta, sim: cozinhar, lavar louça, lavar e dobrar roupa, limpar e organizar, cuidar das plantas. A partir de R$ 10 por hora aprovada.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C14": {
+   "id": "C14",
+   "title": "Bastidor: como revisamos um vídeo",
+   "hook": "Seu vídeo passa por 4 checagens antes do Pix",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C14-01.jpg",
+    "m/C14-02.jpg"
+   ],
+   "caption": "Seu vídeo passa por 4 checagens 🔍\n\nCelular na cabeça, mãos à vista, tarefa certa e real, privacidade de todos. Resultado em até 3 dias úteis.\n\nCadastro: tatodata.com/gravar"
+  },
+  "R1": {
+   "id": "R1",
+   "title": "Ranking: qual trabalho paga mais pra gravar?",
+   "hook": "qual trabalho paga mais pra gravar?",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Qual trabalho paga mais pra gravar? 🔧\n\nCozinha R$ 25, obra R$ 30, elétrica R$ 40 por hora aprovada.\nComenta GRAVAR que a gente te manda o link.",
+   "video": "v/R1.mp4",
+   "poster": "v/R1-cover.jpg"
+  },
+  "R2": {
+   "id": "R2",
+   "title": "POV: isso aqui paga",
+   "hook": "Cozinha, oficina, obra e estoque com o valor por hora (imagens ilustrativas)",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "POV: isso aqui paga 👀\n\nSovar massa, furar e fixar, embalar pedido: tudo vira hora paga.\nComenta GRAVAR.",
+   "video": "v/R2.mp4",
+   "poster": "v/R2-cover.jpg"
+  },
+  "R3": {
+   "id": "R3",
+   "title": "POV oficina: troca de óleo",
+   "hook": "Troquei óleo e ganhei por isso",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Troquei pneu e ganhei por isso 🛞\n\nCelular na testa, mãos à vista, R$ 30 por hora aprovada de oficina. Pagamento em até 10 dias úteis.\nComenta GRAVAR.",
+   "video": "v/R3.mp4",
+   "poster": "v/R3-cover.jpg"
+  },
+  "R4": {
+   "id": "R4",
+   "title": "Explicação em 15 segundos",
+   "hook": "Pagam pra você gravar as suas mãos trabalhando",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Pagam pra você gravar as suas mãos trabalhando 🙌\n\nVocê grava a tarefa, a IA aprende com o vídeo e você recebe por hora aprovada.\nComenta GRAVAR.",
+   "video": "v/R4.mp4",
+   "poster": "v/R4-cover.jpg"
+  },
+  "R5": {
+   "id": "R5",
+   "title": "Tutorial: celular na testa em 20 segundos",
+   "hook": "Monte em 20 segundos",
+   "cta": "Salva",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "gravacao",
+   "kind": "Reel",
+   "note": "Precisa de gravação própria (montar a faixa na cabeça). Fica para quando tivermos a faixa."
+  },
+  "R6": {
+   "id": "R6",
+   "title": "Mito ou verdade (4 cartelas)",
+   "hook": "\"Precisa de iPhone.\" Mito ou verdade?",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Mito ou verdade? 🤔\n\nNão precisa de iPhone, não precisa de experiência e não tem taxa.\nComenta GRAVAR.",
+   "video": "v/R6.mp4",
+   "poster": "v/R6-cover.jpg"
+  },
+  "R7": {
+   "id": "R7",
+   "title": "POV obra: furar e fixar",
+   "hook": "Quanto vale 1 hora de obra filmada?",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Quanto vale 1 hora de obra filmada? 🔨\n\nR$ 30 por hora aprovada, com pagamento em até 10 dias úteis.\nComenta GRAVAR.",
+   "video": "v/R7.mp4",
+   "poster": "v/R7-cover.jpg"
+  },
+  "R8": {
+   "id": "R8",
+   "title": "Ranking: tarefas de casa",
+   "hook": "qual tarefa de casa paga mais?",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Qual tarefa de casa paga mais? 🏠\n\nPassar roupa, dobrar roupa e cozinhar contam. A partir de R$ 10 por hora aprovada.\nComenta GRAVAR.",
+   "video": "v/R8.mp4",
+   "poster": "v/R8-cover.jpg"
+  },
+  "R9": {
+   "id": "R9",
+   "title": "3 motivos de recusa",
+   "hook": "Meu vídeo foi recusado. Por quê?",
+   "cta": "Salva",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Meu vídeo foi recusado. Por quê? 🎥\n\n1. Mãos fora da imagem\n2. Parado ou no celular\n3. Pessoas ou telas na imagem\n\nO trecho ruim sai e o resto é pago. Salva para gravar certo.",
+   "video": "v/R9.mp4",
+   "poster": "v/R9-cover.jpg"
+  },
+  "R10": {
+   "id": "R10",
+   "title": "Robôs aprendem com as suas mãos",
+   "hook": "Esse robô aprendeu com alguém como você",
+   "cta": "Segue",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook",
+    "LinkedIn"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Esse robô aprendeu com alguém como você 🤖\n\nCada movimento das mãos vira dado de treino para IA física, e você recebe por hora aprovada.\nSegue a TATO.",
+   "video": "v/R10.mp4",
+   "poster": "v/R10-cover.jpg"
+  },
+  "R11": {
+   "id": "R11",
+   "title": "POV estoque: separar pedido",
+   "hook": "Separar pedido também paga",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Separar pedido também paga 📦\n\nAchar o item, embalar e fechar: R$ 25 por hora aprovada.\nComenta GRAVAR.",
+   "video": "v/R11.mp4",
+   "poster": "v/R11-cover.jpg"
+  },
+  "R12": {
+   "id": "R12",
+   "title": "POV café: preparo completo",
+   "hook": "Fiz um café e ele virou aula para um robô",
+   "cta": "Comenta GRAVAR",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Fiz um café e ele virou aula para um robô ☕\n\nMoer, medir, extrair: cada gesto conta. R$ 25 por hora aprovada.\nComenta GRAVAR.",
+   "video": "v/R12.mp4",
+   "poster": "v/R12-cover.jpg"
+  },
+  "R13": {
+   "id": "R13",
+   "title": "Para empresas: sua equipe grava, todos ganham",
+   "hook": "Dono de oficina, isso é para você",
+   "cta": "Fale com a TATO: link na bio",
+   "nets": [
+    "Instagram",
+    "TikTok",
+    "YouTube Shorts",
+    "Facebook",
+    "LinkedIn"
+   ],
+   "status": "pronta",
+   "kind": "Reel",
+   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "caption": "Dono de oficina, isso é para você 🏭\n\nSua equipe grava o que já faz, rostos e telas são borrados e a empresa recebe por hora aprovada. Sem custo de entrada.\nFale com a gente: link na bio.",
+   "video": "v/R13.mp4",
+   "poster": "v/R13-cover.jpg"
+  },
+  "C15": {
+   "id": "C15",
+   "title": "Quanto paga cada área",
+   "hook": "Valor por hora, por área",
+   "cta": "Link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C15-01.jpg",
+    "m/C15-02.jpg"
+   ],
+   "caption": "Quanto paga cada área? 🛠️\n\nNa TATO o valor é por hora aprovada e aparece no app antes de você gravar:\n• Elétrica e refrigeração: R$ 40\n• Obra e oficina: R$ 30\n• Cozinha e estoque: R$ 25\n• Tarefas de casa: a partir de R$ 10\n\nPagamento em até 10 dias úteis depois de aprovado.\nCadastro: tatodata.com/gravar"
+  },
+  "C16": {
+   "id": "C16",
+   "title": "Assim a câmera vê o seu trabalho",
+   "hook": "Celular em pé, mãos no quadro",
+   "cta": "Link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C16-01.jpg",
+    "m/C16-02.jpg"
+   ],
+   "caption": "Assim a câmera vê o seu trabalho 🎥\n\nFaixa bem presa, celular em pé e inclinado para baixo, bancada e mãos no quadro, luz boa e lente limpa.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C17": {
+   "id": "C17",
+   "title": "Antes de apertar gravar",
+   "hook": "Checklist de 5 itens",
+   "cta": "Link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C17-01.jpg",
+    "m/C17-02.jpg"
+   ],
+   "caption": "Antes de apertar gravar ✅\n\n1. Celular firme na faixa, na cabeça\n2. Mãos e bancada sempre à vista\n3. Luz boa e lente limpa\n4. Tarefa do início ao fim, sem pausa\n5. A tarefa certa escolhida no app\n\nSalva pra lembrar na hora de gravar. tatodata.com/gravar"
+  },
+  "C18": {
+   "id": "C18",
+   "title": "O que acontece com o seu vídeo",
+   "hook": "Aprovada, cortada ou recusada",
+   "cta": "Link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C18-01.jpg",
+    "m/C18-02.jpg"
+   ],
+   "caption": "O que acontece com o seu vídeo depois que você envia?\n\nUma pessoa revisa em até 3 dias úteis e ele pode ser:\n✔️ Aprovado: as horas entram no saldo\n✂️ Cortado: só o trecho ruim sai, o resto é pago\n✖️ Recusado: a gente diz o motivo\n\nPagamento em até 10 dias úteis depois de aprovado. tatodata.com/gravar"
+  },
+  "C19": {
+   "id": "C19",
+   "title": "Trabalho de oficina, pago por hora",
+   "hook": "Pix enviado (exemplo)",
+   "cta": "Link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C19-01.jpg",
+    "m/C19-02.jpg"
+   ],
+   "caption": "Trabalho de oficina, pago por hora 🛠️\n\nOficina mecânica e obra: R$ 30. Elétrica: R$ 40. Por hora aprovada, com pagamento em até 10 dias úteis.\n\nCadastro: tatodata.com/gravar"
+  },
+  "C20": {
+   "id": "C20",
+   "title": "Sua operação já gera dados de IA",
+   "hook": "Para empresas",
+   "cta": "Link na bio",
+   "nets": [
+    "Instagram",
+    "Facebook"
+   ],
+   "status": "pronta",
+   "kind": "Carrossel",
+   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "slides": [
+    "m/C20-01.jpg",
+    "m/C20-02.jpg"
+   ],
+   "caption": "Sua operação já gera dados de IA 🏭\n\nA equipe grava o que já faz, a gente borra rostos e telas, e a empresa ganha uma receita nova sem investimento.\n\nFale com a gente: tatodata.com"
+  }
+ },
+ "slots": [
+  {
+   "date": "2026-12-07",
+   "dow": "seg",
+   "time": "07:30",
+   "piece": "C15",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-07",
+   "dow": "seg",
+   "time": "12:15",
+   "piece": "R1",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-07",
+   "dow": "seg",
+   "time": "19:30",
+   "piece": "C2",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-08",
+   "dow": "ter",
+   "time": "07:30",
+   "piece": "C17",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-08",
+   "dow": "ter",
+   "time": "12:15",
+   "piece": "R2",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-08",
+   "dow": "ter",
+   "time": "19:30",
+   "piece": "R4",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-09",
+   "dow": "qua",
+   "time": "07:30",
+   "piece": "C18",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-09",
+   "dow": "qua",
+   "time": "12:15",
+   "piece": "R3",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-09",
+   "dow": "qua",
+   "time": "19:30",
+   "piece": "C4",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-10",
+   "dow": "qui",
+   "time": "07:30",
+   "piece": "C9",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-10",
+   "dow": "qui",
+   "time": "12:15",
+   "piece": "C1",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-10",
+   "dow": "qui",
+   "time": "19:30",
+   "piece": "C6",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-11",
+   "dow": "sex",
+   "time": "07:30",
+   "piece": "C7",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-11",
+   "dow": "sex",
+   "time": "12:15",
+   "piece": "R6",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-11",
+   "dow": "sex",
+   "time": "19:30",
+   "piece": "R13",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-12",
+   "dow": "sáb",
+   "time": "07:30",
+   "piece": "C13",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-12",
+   "dow": "sáb",
+   "time": "12:15",
+   "piece": "R7",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-12",
+   "dow": "sáb",
+   "time": "19:30",
+   "piece": "C8",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-13",
+   "dow": "dom",
+   "time": "07:30",
+   "piece": "C10",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-13",
+   "dow": "dom",
+   "time": "12:15",
+   "piece": "R8",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-13",
+   "dow": "dom",
+   "time": "19:30",
+   "piece": "C11",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-14",
+   "dow": "seg",
+   "time": "07:30",
+   "piece": "C14",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-14",
+   "dow": "seg",
+   "time": "12:15",
+   "piece": "R9",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-14",
+   "dow": "seg",
+   "time": "19:30",
+   "piece": "C16",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-15",
+   "dow": "ter",
+   "time": "07:30",
+   "piece": "C12",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-15",
+   "dow": "ter",
+   "time": "12:15",
+   "piece": "R10",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-15",
+   "dow": "ter",
+   "time": "19:30",
+   "piece": "C19",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-16",
+   "dow": "qua",
+   "time": "07:30",
+   "piece": "C3",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-16",
+   "dow": "qua",
+   "time": "12:15",
+   "piece": "R11",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-16",
+   "dow": "qua",
+   "time": "19:30",
+   "piece": "C20",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-17",
+   "dow": "qui",
+   "time": "07:30",
+   "piece": "C5",
+   "state": "agendado",
+   "link": ""
+  },
+  {
+   "date": "2026-12-17",
+   "dow": "qui",
+   "time": "12:15",
+   "piece": "R12",
+   "state": "agendado",
+   "link": ""
+  }
+ ]
+}

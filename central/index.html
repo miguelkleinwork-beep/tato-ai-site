@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><base href="/central/"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/central/manifest.json"><meta name="theme-color" content="#fbfbfd"><link rel="apple-touch-icon" href="/central/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TATO Central"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de conteúdo TATO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newsroom production board, direct and practical.
+   IDEA: the "pauta" wall: every slot of two weeks pinned with its piece.
+   PICTURE: the schedule itself: days down, three fixed times across, real thumbnails.
+   COLOUR and TYPE: Aurora suave: white, near-black, soft aurora gradient; Barlow throughout.
+   LAYOUT: summary strip, schedule grid, then the library of pieces. */
+:root{color-scheme:light;--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7;--g:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);--gd:linear-gradient(90deg,#0ea5e9,#6366f1 55%,#a855f7);--lime:#b4bcff;--red:#b42318}
+:root[data-theme-x=light]{color-scheme:light}:root[data-theme-x=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:var(--soft)}
+.t-agendado{background:var(--ink);color:#fff;border-color:var(--ink)}.t-publicado{background:var(--g);color:#1d1d1f;border-color:transparent}
+.t-pronta{background:#fff;border-color:#b4bcff}.t-produzir{border-style:dashed;color:var(--mute);background:#fff}
+.t-gravacao{border-color:#f3c6c1;color:var(--red);background:#fff5f4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);position:relative;overflow:hidden}.top::before{content:"";position:absolute;left:20%;right:20%;top:-160px;height:260px;background:var(--g);filter:blur(90px);opacity:.25;border-radius:50%;pointer-events:none}.top .wrap{position:relative}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,56px);font-weight:400}.top h1 b{font-weight:500;background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.num{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--soft)}
+.num strong{display:block;font:500 clamp(30px,4vw,44px)/1 Barlow,sans-serif;letter-spacing:-.03em;background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{font-size:13px;color:var(--mute)}
+.next{margin-top:14px;display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff}
+.next img{width:54px;height:68px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.next small{color:var(--mute);display:block;font-size:13px}
+@media(max-width:820px){.top .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top"><div class="wrap">
+ <div><h1>Central de conteúdo <b>TATO</b></h1>
+ <p>O que sai em cada rede, em que dia e horário, e em que pé está cada peça. Clique em qualquer peça para ver os slides ou o vídeo.</p>
+ <p id="upd" style="font-size:13px"></p></div>
+ <div><div class="nums" id="nums"></div><div class="next" id="next"></div></div>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bar h2{font-size:30px;margin-right:auto}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px;font-size:13px;color:var(--mute);align-items:center}
+.grid{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:8px}
+.hd{font:500 14px Barlow,sans-serif;color:var(--mute);padding:4px 2px}
+.hd b{display:block;font-size:24px;color:var(--ink)}
+.day{padding:10px 2px;border-top:1px solid var(--line)}
+.day b{font:500 26px/1 Barlow,sans-serif;letter-spacing:-.02em;display:block}.day span{font-size:13px;color:var(--mute);text-transform:capitalize}
+.day.today b{background:var(--g);color:#1d1d1f;display:inline-block;padding:2px 8px;border-radius:8px}
+.slot{display:flex;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;width:100%;align-items:flex-start;transition:transform .15s}
+.slot:hover{transform:translateY(-2px);border-color:#b4bcff;box-shadow:0 6px 20px rgba(99,102,241,.08)}
+.slot.dim{opacity:.28}
+.th{width:52px;height:65px;flex:none;border-radius:10px;background:var(--soft);object-fit:cover;display:grid;place-items:center;font:500 15px Barlow,sans-serif;color:var(--mute)}
+.th.reel{height:72px;width:42px}
+.sl b{font:500 16px/1.2 Barlow,sans-serif;display:block}
+.sl small{display:block;color:var(--mute);font-size:13px;margin:3px 0 6px}
+.mt{display:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hd{display:none}.day{border-top-width:3px}.mt{display:inline;font-weight:600;color:var(--ink)}}
+</style>
+<main class="band"><div class="wrap">
+ <div class="bar"><h2>Agenda de 2 semanas</h2><div id="f1" role="group" aria-label="Filtrar por status"></div><div id="f2" role="group" aria-label="Filtrar por formato"></div></div>
+ <div class="legend">Status: <span class="tag t-agendado">Agendado</span><span class="tag t-publicado">Publicado</span><span class="tag t-pronta">Pronta, falta agendar</span><span class="tag t-gravacao">Precisa gravar</span><span class="tag t-produzir">A produzir</span></div>
+ <div class="grid" id="grid"></div>
+</div></main>
+
+<style>
+.lib{border-top:1px solid var(--line);background:#fff}
+.lib h2{font-size:30px;margin-bottom:6px}.lib>div>p{color:var(--mute);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.card img,.card .ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:var(--soft);font:500 30px Barlow,sans-serif;color:#b4bcff}
+.card div{padding:12px}.card b{font:500 16px/1.2 Barlow,sans-serif;display:block;margin-bottom:6px}
+.card small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+</style>
+<section class="band lib"><div class="wrap"><h2>Todas as peças</h2><p>20 carrosséis e 13 reels, todos no visual Aurora suave, com vídeos e fotos reais.</p><div class="cards" id="cards"></div></div></section>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;max-width:min(980px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.media{background:var(--soft);position:relative}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%}
+.strip>*{flex:0 0 100%;scroll-snap-align:start;width:100%;object-fit:contain;max-height:78vh;background:var(--soft)}
+.nav{position:absolute;inset:auto 10px 10px;display:flex;justify-content:space-between;pointer-events:none}
+.nav button{pointer-events:auto;background:rgba(255,255,255,.9);color:#121210;border:0;border-radius:999px;min-width:44px;min-height:44px;font-size:20px}
+.info{padding:22px;display:flex;flex-direction:column;gap:12px;max-height:78vh;overflow:auto}
+.info h3{font-size:32px}.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.info dt{color:var(--mute)}.info dd{margin:0}
+.info ul{margin:0;padding-left:18px;font-size:15px}
+.x{position:absolute;top:10px;right:10px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:999px;min-width:44px;min-height:44px;font-size:20px}
+.empty{color:var(--mute);display:grid;place-items:center;min-height:300px;padding:24px;text-align:center}
+@media(max-width:720px){.dl{grid-template-columns:1fr}.strip>*{max-height:56vh}}
+
+/* responsivo: painel lateral (metade da tela) */
+@media(max-width:1100px){.top .wrap{grid-template-columns:1fr;gap:20px}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.hd{display:none}.day{border-top-width:1px;padding-top:16px}.mt{display:inline;font-weight:600;color:var(--ink);margin-right:4px}.slot{padding:10px}.dl{grid-template-columns:1fr}.strip>*{max-height:56vh}.info{max-height:none}}
+@media(max-width:700px){.band{padding:20px 14px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:6px}.bar h2{font-size:24px;width:100%}.chip{padding:6px 11px;min-height:36px;font-size:13px}.cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.legend{gap:6px}.top h1{font-size:34px}}
+#f1,#f2{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<dialog id="dlg"><button class="x" id="x" aria-label="Fechar">×</button><div class="dl"><div class="media" id="media"></div><div class="info" id="info"></div></div></dialog>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LBL={agendado:'Agendado',publicado:'Publicado',pronta:'Pronta, falta agendar',gravacao:'Precisa gravar',produzir:'A produzir'};
+const SHORT={agendado:'Agendado',publicado:'Publicado',pronta:'Pronta',gravacao:'Precisa gravar',produzir:'A produzir'};
+const TIMES=['07:30','12:15','19:30'];
+let D,fs='todos',ff='todos';
+const st=s=>s.state||D.pieces[s.piece].status;
+const thumb=p=>p.slides?p.slides[0]:p.poster||'';
+const tag=k=>`<span class="tag t-${k}">${esc(SHORT[k])}</span>`;
+const todayISO=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function chips(el,opts,cur,set){el.innerHTML=opts.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);render()}}
+function render(){
+ const S=D.slots;const c={agendado:0,publicado:0,pronta:0,falta:0};
+ S.forEach(s=>{const k=st(s);if(k==='agendado')c.agendado++;else if(k==='publicado')c.publicado++;else if(k==='pronta')c.pronta++;else c.falta++});
+ document.getElementById('nums').innerHTML=[['agendado','Agendados'],['publicado','Publicados'],['pronta','Prontos, falta agendar'],['falta','Falta produzir ou gravar']].map(([k,l])=>`<div class="num"><strong>${c[k]}</strong><span>${l}</span></div>`).join('');
+ document.getElementById('upd').textContent=`Conta ${D.account} · atualizado em ${D.updated}`;
+ const nx=S.find(s=>s.date>=todayISO&&st(s)!=='publicado')||S[0],np=D.pieces[nx.piece];
+ document.getElementById('next').innerHTML=`${thumb(np)?`<img src="${esc(thumb(np))}" alt="">`:''}<div><small>Próximo post · ${esc(nx.dow)} ${esc(nx.date.slice(8))}/${esc(nx.date.slice(5,7))} às ${esc(nx.time)}</small><b>${esc(np.id)} · ${esc(np.title)}</b><br>${tag(st(nx))}</div>`;
+ chips(document.getElementById('f1'),[['todos','Todos'],['agendado','Agendados'],['pronta','Prontos'],['falta','Falta fazer']],fs,v=>fs=v);
+ chips(document.getElementById('f2'),[['todos','Tudo'],['Carrossel','Carrosséis'],['Reel','Reels']],ff,v=>ff=v);
+ const days=[...new Set(S.map(s=>s.date))];
+ let h=`<div class="hd"></div>`+TIMES.map((t,i)=>`<div class="hd"><b>${t}</b>${['Carrossel, antes do expediente','Reel, almoço','Reel ou carrossel, volta pra casa'][i]}</div>`).join('');
+ days.forEach(d=>{const ds=S.filter(s=>s.date===d);
+  h+=`<div class="day${d===todayISO?' today':''}"><b>${d.slice(8)}/${d.slice(5,7)}</b><span>${esc(ds[0].dow)}</span></div>`;
+  TIMES.forEach(t=>{const s=ds.find(x=>x.time===t);if(!s){h+='<div></div>';return}
+   const p=D.pieces[s.piece],k=st(s),i=S.indexOf(s);
+   const show=(fs==='todos'||fs===k||(fs==='falta'&&(k==='produzir'||k==='gravacao')))&&(ff==='todos'||ff===p.kind);
+   const im=thumb(p)?`<img class="th${p.kind==='Reel'?' reel':''}" src="${esc(thumb(p))}" alt="" loading="lazy">`:`<span class="th${p.kind==='Reel'?' reel':''}">${esc(p.id)}</span>`;
+   h+=`<button class="slot${show?'':' dim'}" data-i="${i}">${im}<span class="sl"><span class="mt">${t} · </span><b>${esc(p.id)} · ${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.nets.join(', '))}</small>${tag(k)}</span></button>`})});
+ document.getElementById('grid').innerHTML=h;
+ document.getElementById('cards').innerHTML=Object.values(D.pieces).map(p=>{const n=S.filter(s=>s.piece===p.id).length;
+  return `<button class="card" data-p="${esc(p.id)}">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:`<span class="ph">${esc(p.id)}</span>`}<div><b>${esc(p.id)} · ${esc(p.title)}</b>${tag(p.status)}<small>${esc(p.kind)} · sai ${n}x nas 2 semanas</small></div></button>`}).join('');
+}
+const dlg=document.getElementById('dlg');
+function open(pid,slot){const p=D.pieces[pid];const m=document.getElementById('media');
+ if(p.video)m.innerHTML=`<div class="strip"><video src="${esc(p.video)}" poster="${esc(p.poster)}" controls playsinline loop></video></div>`;
+ else if(p.slides)m.innerHTML=`<div class="strip" id="strip">${p.slides.map(s=>`<img src="${esc(s)}" alt="Slide">`).join('')}</div><div class="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nv" aria-label="Próximo">›</button></div>`;
+ else m.innerHTML=`<div class="empty">${p.status==='gravacao'?'Esta peça precisa de gravação própria em POV.':'Esta peça ainda vai ser produzida.'}</div>`;
+ const sl=D.slots.filter(s=>s.piece===pid);
+ document.getElementById('info').innerHTML=`<h3>${esc(p.id)} · ${esc(p.title)}</h3><div>${tag(slot?st(slot):p.status)}</div>
+ <dl><dt>Formato</dt><dd>${esc(p.kind)}${p.slides?` · ${p.slides.length} slides`:''}</dd><dt>Gancho</dt><dd>${esc(p.hook)}</dd><dt>Chamada</dt><dd>${esc(p.cta)}</dd><dt>Redes</dt><dd>${esc(p.nets.join(', '))}</dd></dl>
+ ${p.note?`<p style="margin:0;color:var(--mut, #5e5e58)">${esc(p.note)}</p>`:''}${p.caption?`<details><summary style="cursor:pointer;font-weight:500">Legenda</summary><p style="white-space:pre-line;margin:8px 0 0;font-size:15px">${esc(p.caption)}</p></details>`:''}
+ <div><b>Quando sai</b><ul>${sl.map(s=>`<li>${esc(s.dow)} ${esc(s.date.slice(8))}/${esc(s.date.slice(5,7))} às ${esc(s.time)} · ${esc(LBL[st(s)])}${s.link?` · <a href="${esc(s.link)}">ver post</a>`:''}</li>`).join('')}</ul></div>`;
+ dlg.showModal();
+ const strip=document.getElementById('strip');if(strip){const go=d=>strip.scrollBy({left:d*strip.clientWidth,behavior:'smooth'});document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nv').onclick=()=>go(1);dlg.onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)}}
+}
+document.getElementById('grid').onclick=e=>{const b=e.target.closest('.slot');if(b){const s=D.slots[+b.dataset.i];open(s.piece,s)}};
+document.getElementById('cards').onclick=e=>{const b=e.target.closest('.card');if(b)open(b.dataset.p)};
+document.getElementById('x').onclick=()=>{dlg.querySelector('video')?.pause();dlg.close()};
+dlg.addEventListener('close',()=>dlg.querySelector('video')?.pause());
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{document.getElementById('grid').textContent='Não foi possível carregar a agenda.'});
+}
+</script>
+<div id="gate" style="position:fixed;inset:0;background:#fbfbfd;z-index:99;display:none;place-items:center;font-family:inherit"><form onsubmit="return tatoGate(event)" style="display:flex;flex-direction:column;gap:12px;width:280px"><b style="font-size:22px;font-weight:500">TATO Central</b><input id="gk" type="password" placeholder="Código de acesso" style="padding:12px 14px;border:1px solid #e5e5ea;border-radius:12px;font:inherit"><button style="padding:12px;border:0;border-radius:999px;background:#1d1d1f;color:#fff;font:inherit">Entrar</button><small id="ge" style="color:#6e6e73"></small></form></div>
+<script>
+const TATO_H='7596276968e94aaea266090400569b7aaea5ab3c31fc317d7df8e38827abe0c5';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tatoGate(e){e.preventDefault();if(await sha(document.getElementById('gk').value.trim())===TATO_H){try{localStorage.setItem('tato_ok',TATO_H)}catch(_){}document.getElementById('gate').style.display='none'}else document.getElementById('ge').textContent='Código incorreto.';return false}
+(function(){let ok=false;try{ok=localStorage.getItem('tato_ok')===TATO_H}catch(_){}if(!ok)document.getElementById('gate').style.display='grid'})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/central/sw.js',{scope:'/central/'});
+</script></body></html>

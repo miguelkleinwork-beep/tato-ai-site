@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /app/
+Disallow: /central/
 
 # AI search and assistants
 User-agent: GPTBot
