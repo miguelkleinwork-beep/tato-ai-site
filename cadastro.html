@@ -14,12 +14,12 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 22px;background:rgba(250,249,246,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wm{height:18px;width:auto;display:block}.nav nav{display:flex;gap:22px;font-size:14.5px;font-weight:500}.nav nav a{text-decoration:none;opacity:.8}
 .wrap{max-width:1080px;margin:0 auto;padding:40px 20px 80px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
-h1{font:800 clamp(38px,5.4vw,58px)/1 'Barlow Condensed',sans-serif;letter-spacing:-.01em;margin-bottom:12px}
+h1{font:400 clamp(38px,5.4vw,58px)/1.05 Barlow,sans-serif;letter-spacing:-.03em;margin-bottom:12px}
 h1 em{font-style:normal}
 .lead{color:var(--mut);margin-bottom:26px;max-width:56ch}
 form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
 fieldset{border:0;margin:0 0 26px}
-legend,.lb{display:block;font:700 22px/1.1 'Barlow Condensed',sans-serif;margin-bottom:12px}
+legend,.lb{display:block;font:500 21px/1.2 Barlow,sans-serif;letter-spacing:-.01em;margin-bottom:12px}
 .lb small,legend small{font:400 14px Barlow,sans-serif;color:var(--mut);margin-left:6px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:2fr 1fr;gap:12px}
 label.f{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
@@ -29,7 +29,7 @@ input:focus,select:focus,.chips button:focus-visible{outline:3px solid var(--cas
 .chips button{font:500 15px Barlow,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
 .chips button small{color:var(--mut);margin-left:6px}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.chips button[aria-pressed=true] small{color:var(--cash)}
-.range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:var(--ink)}.range output{font:700 22px 'Barlow Condensed',sans-serif;min-width:70px;text-align:right}
+.range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:var(--ink)}.range output{font:500 21px Barlow,sans-serif;min-width:70px;text-align:right}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:10px}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:12px;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);color:var(--ink);font:700 17px Barlow,sans-serif;border:0;cursor:pointer;width:100%}
 .btn[disabled]{opacity:.5;cursor:wait}
@@ -38,11 +38,11 @@ input:focus,select:focus,.chips button:focus-visible{outline:3px solid var(--cas
 aside{position:sticky;top:84px;display:grid;gap:14px}
 .card{background:var(--ink);color:#fff;border-radius:18px;padding:24px}
 .card .k{font-size:14px;letter-spacing:0;color:#a9a9a3}
-.card b{display:block;font:800 46px/1 'Barlow Condensed',sans-serif;color:var(--cash);margin:8px 0 6px}
+.card b{display:block;font:500 44px/1.05 Barlow,sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 6px}
 .card p{color:#cfcfcf;font-size:14.5px}
 .steps{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .steps ol{margin-left:18px;font-size:15.5px;display:grid;gap:6px}
-.done{display:none;text-align:center;padding:30px 10px}.done h2{font:800 40px/1 'Barlow Condensed',sans-serif;margin-bottom:10px}
+.done{display:none;text-align:center;padding:30px 10px}.done h2{font:500 38px/1.05 Barlow,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
 .done p{color:var(--mut);max-width:46ch;margin:0 auto 18px}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;order:-1}.steps{display:none}}
 @media(max-width:520px){.row,.row3{grid-template-columns:1fr}.nav nav a.hide-m{display:none}}
@@ -105,7 +105,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 
 <aside>
 <div class="card"><span class="k">Você pode receber por mês</span><b id="cardM">R$ 380 – 540</b><p id="cardT">Com 5 h por semana. Por hora aprovada, de R$ 10 em casa a R$ 40 em elétrica e encanamento. Pagamento em até 10 dias úteis.</p></div>
-<div class="steps"><b style="font:700 20px 'Barlow Condensed',sans-serif">Depois do cadastro</b><ol><li>A gente te chama no WhatsApp</li><li>Você recebe as tarefas da sua área</li><li>Grava com o celular na testa</li><li>Hora aprovada vira Pix</li></ol></div>
+<div class="steps"><b style="font:500 20px Barlow,sans-serif">Depois do cadastro</b><ol><li>A gente te chama no WhatsApp</li><li>Você recebe as tarefas da sua área</li><li>Grava com o celular na testa</li><li>Hora aprovada vira Pix</li></ol></div>
 </aside>
 </main>
 
