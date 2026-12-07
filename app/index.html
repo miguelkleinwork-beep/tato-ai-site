@@ -190,7 +190,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section class="view" id="v-gravar"><div id="g-body"></div></section>
 
 <section class="view" id="v-minhas">
-  <div class="pad" style="display:grid;gap:6px"><h1>Meus vídeos</h1><p class="xs">Horas aprovadas caem por Pix em até 10 dias úteis.</p></div>
+  <div class="pad" style="display:grid;gap:6px"><h1>Meus vídeos</h1><p class="xs">Horas aprovadas caem por Pix. Pagamento em até 10 dias úteis.</p></div>
   <div class="sum3" id="sum3"></div>
   <form class="pad" id="f-pix" style="display:grid;gap:8px"><label class="f">Sua chave Pix<input id="pix" maxlength="80" placeholder="CPF, celular, e-mail ou chave aleatória" autocomplete="off"></label><button class="b ghost sm" type="submit" style="justify-self:start">Salvar chave</button></form>
   <div class="list" id="mine"></div>
@@ -303,7 +303,7 @@ function renderOnb(){const s=OB[ob],last=ob===OB.length-1;
    <p><b>O que você envia.</b> Os vídeos que grava, a tarefa escolhida e o local que informar. Não pedimos documentos nem dados bancários aqui.</p>
    <p><b>Privacidade.</b> Rostos de terceiros, placas, telas e documentos são borrados antes de qualquer entrega. Seus dados seguem a LGPD.</p>
    <p><b>Seus direitos.</b> Participar é voluntário. Você pode pedir a exclusão dos vídeos ainda não entregues em contato@tatodata.com.</p>
-   <p><b>Pagamento.</b> O valor por hora aprovada aparece em cada tarefa antes de gravar. As horas aprovadas são pagas por Pix em até 10 dias úteis após a aprovação. Se um valor mudar, a mudança vale só para gravações futuras. Em empresas parceiras, o valor é combinado com a empresa.</p><p><b>Revisão.</b> Cada gravação é revisada. Se for recusada, você vê o motivo para gravar de novo.</p>
+   <p><b>Pagamento.</b> O valor por hora aprovada aparece em cada tarefa antes de gravar. As horas aprovadas são pagas por Pix. Pagamento em até 10 dias úteis após a aprovação. Se um valor mudar, a mudança vale só para gravações futuras. Em empresas parceiras, o valor é combinado com a empresa.</p><p><b>Revisão.</b> Cada gravação é revisada. Se for recusada, você vê o motivo para gravar de novo.</p>
   </div></details><p class="err" id="termo-err"></p></form>`:''}
  <div class="row" style="flex-wrap:nowrap">${ob>0?'<button class="b lite" type="button" id="ob-back" style="flex:none;width:60px;padding:0" aria-label="Voltar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>':''}<button class="b ${last?'rec':'lite'}" type="button" id="ob-next" style="flex:1">${last?'Aceitar e começar':'Continuar'}</button></div></div>`;
  $('#ob-next').onclick=next;$('#ob-back')&&($('#ob-back').onclick=()=>{ob--;renderOnb()});$('#ob-skip')&&($('#ob-skip').onclick=()=>{ob=OB.length-1;renderOnb()})}
