@@ -250,7 +250,7 @@ h1,h2{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif!important;font-
 <p class="ec-sub">A equipe grava com o celular na testa durante o expediente. A TATO revisa, protege e paga a sua empresa por hora aprovada.</p>
 <div class="ec">
 <div>
-<div class="ec-f"><span class="ec-l">O que a sua equipe faz? <small>(pode marcar mais de um)</small></span><div class="ec-chips" id="ecA"></div></div>
+<div class="ec-f"><span class="ec-l">O que a sua equipe faz?</span><div class="ec-chips" id="ecA"></div></div>
 <label class="ec-f"><span class="ec-l">Pessoas interessadas em gravar <output id="ecWo">10</output></span><input id="ecW" type="range" min="1" max="200" value="10"></label>
 <label class="ec-f"><span class="ec-l">Horas por pessoa, por semana <output id="ecHo">5 h</output></span><input id="ecH" type="range" min="1" max="20" value="5"></label>
 </div>
@@ -485,7 +485,7 @@ h1,h2{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif!important;font-
 <script>(function(){const A=[['Elétrica, encanamento, ar-condicionado',40],['Obra',30],['Oficina mecânica',30],['Restaurante e cozinha',25],['Marcenaria',25],['Agro e jardinagem',25],['Varejo e supermercado',25],['Indústria',25],['Armazém e logística',25],['Limpeza comercial',25],['Indústria de alimentos',25],['Eventos',25],['Hotelaria',20],['Salão de beleza',20],['Pet shop',20]];const box=document.getElementById('ecA');if(!box)return;const on=new Set([3]);
 const brl=n=>n>=1e6?'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e4?'R$ '+(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':'R$ '+Math.round(n).toLocaleString('pt-BR');
 box.innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${on.has(i)}">${a[0]}</button>`).join('');
-box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));u()};
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on.clear();on.add(i);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));u()};
 const w=document.getElementById('ecW'),h=document.getElementById('ecH');let last='';
 function u(){document.getElementById('ecWo').textContent=w.value;document.getElementById('ecHo').textContent=h.value+' h';
 if(!on.size){['ecM','ecY'].forEach(id=>document.getElementById(id).textContent='—');document.getElementById('ecT').textContent='Escolha pelo menos uma área.';return}
