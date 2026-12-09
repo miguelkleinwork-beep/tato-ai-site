@@ -1,0 +1,77 @@
+// Aviso de novo cadastro (Supabase Database Webhook -> esta função).
+// Manda e-mail para o Miguel (via SMTP do Zoho) e uma mensagem no WhatsApp dele (CallMeBot).
+//
+// Variáveis de ambiente na Vercel:
+//   WEBHOOK_SECRET      segredo enviado pelo Supabase no cabeçalho x-webhook-secret
+//   ZOHO_SMTP_USER      conta que envia (ex.: miguel@tatodata.com)
+//   ZOHO_SMTP_PASS      senha de app do Zoho (não a senha normal)
+//   NOTIFY_EMAIL        quem recebe o aviso (ex.: miguelkleinwork@gmail.com)
+//   CALLMEBOT_PHONE     número do Miguel com DDI, ex.: +5521999999999
+//   CALLMEBOT_APIKEY    chave recebida do CallMeBot
+const nodemailer = require('nodemailer');
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const list = v => (Array.isArray(v) ? v.join(', ') : v || '—');
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  const secret = process.env.WEBHOOK_SECRET;
+  if (!secret || req.headers['x-webhook-secret'] !== secret) return res.status(401).json({ ok: false });
+
+  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  const r = body.record || body;
+  const table = body.table || 'cadastros';
+
+  const linhas = [
+    ['Nome', r.nome],
+    ['E-mail', r.email],
+    ['WhatsApp', r.whatsapp],
+    ['Cidade', [r.cidade, r.uf].filter(Boolean).join(' / ')],
+    ['Áreas', list(r.areas)],
+    ['Função', r.funcao],
+    ['Onde grava', r.onde_grava],
+    ['Horas por semana', r.horas_semana],
+    ['Período', list(r.periodo)],
+    ['Celular', [r.celular_sistema, r.celular_modelo].filter(Boolean).join(' · ')],
+    ['Tem suporte', r.tem_suporte],
+    ['Como conheceu', r.como_conheceu],
+    ['Código de indicação', r.codigo_indicacao],
+    ['Origem', r.origem],
+  ].filter(([, v]) => v !== null && v !== undefined && v !== '');
+
+  const assunto = `Novo cadastro na TATO: ${r.nome || 'sem nome'}${r.cidade ? ' (' + r.cidade + ')' : ''}`;
+  const texto = linhas.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const html = `<p><b>${esc(assunto)}</b></p><table cellpadding="4">${linhas
+    .map(([k, v]) => `<tr><td style="color:#666">${esc(k)}</td><td>${esc(v)}</td></tr>`)
+    .join('')}</table><p style="color:#888;font-size:12px">Tabela: ${esc(table)}</p>`;
+
+  const out = { email: null, whatsapp: null };
+
+  try {
+    if (process.env.ZOHO_SMTP_USER && process.env.ZOHO_SMTP_PASS) {
+      const t = nodemailer.createTransport({
+        host: 'smtp.zoho.com', port: 465, secure: true,
+        auth: { user: process.env.ZOHO_SMTP_USER, pass: process.env.ZOHO_SMTP_PASS },
+      });
+      await t.sendMail({
+        from: `TATO avisos <${process.env.ZOHO_SMTP_USER}>`,
+        to: process.env.NOTIFY_EMAIL || 'miguelkleinwork@gmail.com',
+        replyTo: r.email || undefined,
+        subject: assunto, text: texto, html,
+      });
+      out.email = 'ok';
+    } else out.email = 'sem credenciais';
+  } catch (e) { out.email = 'erro: ' + e.message; }
+
+  try {
+    if (process.env.CALLMEBOT_PHONE && process.env.CALLMEBOT_APIKEY) {
+      const msg = `*${assunto}*\n${texto}`.slice(0, 1500);
+      const u = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(process.env.CALLMEBOT_PHONE) +
+        '&apikey=' + encodeURIComponent(process.env.CALLMEBOT_APIKEY) + '&text=' + encodeURIComponent(msg);
+      const w = await fetch(u);
+      out.whatsapp = w.ok ? 'ok' : 'http ' + w.status;
+    } else out.whatsapp = 'sem credenciais';
+  } catch (e) { out.whatsapp = 'erro: ' + e.message; }
+
+  return res.status(200).json({ ok: true, ...out });
+};
