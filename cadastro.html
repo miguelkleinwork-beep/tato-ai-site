@@ -44,6 +44,15 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 .steps ol{margin-left:18px;font-size:15.5px;display:grid;gap:6px}
 .done{display:none;text-align:center;padding:30px 10px}.done h2{font:500 38px/1.05 Barlow,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
 .done p{color:var(--mut);max-width:46ch;margin:0 auto 18px}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.pf button,.pf a{display:block;text-align:left;text-decoration:none;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer}
+.pf button:hover,.pf a:hover{border-color:var(--ink)}
+.pf b{display:block;font:600 18px/1.2 Barlow,sans-serif;margin-bottom:4px}.pf span{font-size:14.5px;color:var(--mut)}
+.pf [aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.pfh{font:500 21px/1.2 Barlow,sans-serif;margin-bottom:12px}
+.chg{font-size:14px;color:var(--mut);margin:-6px 0 18px}.chg button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
+.eq{display:none}body.equipe .eq{display:block}body.equipe span.eq{display:inline}body.equipe .so{display:none}.steps ol.eq{display:none}body.equipe .steps ol.eq{display:grid}body.equipe .steps ol.so{display:none}
+@media(max-width:520px){.pf{grid-template-columns:1fr}}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;order:1}.steps{display:none}}
 @media(max-width:520px){.row,.row3{grid-template-columns:1fr}.nav nav a.hide-m{display:none}}
 </style></head><body>
@@ -51,10 +60,19 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 
 <main class="wrap">
 <section>
-<h1>Cadastro para <em>gravar</em></h1>
-<p class="lead">Leva 2 minutos. Com essas respostas a gente libera as tarefas certas para você e chama pelo WhatsApp com o próximo passo.</p>
+<h1 class="so">Cadastro para <em>gravar</em></h1><h1 class="eq">Cadastro do seu <em>negócio</em></h1>
+<p class="lead">Leva 2 minutos. A gente avalia o cadastro em até 2 dias úteis e chama pelo WhatsApp com o próximo passo. Enviar não garante participação: depende da sua área, do celular e dos projetos abertos.</p>
 
-<form id="f" novalidate>
+<div id="pfBox"><p class="pfh">Como você quer participar?</p>
+<div class="pf" id="pf">
+<button type="button" data-p="sozinho" aria-pressed="false"><b>Gravo sozinho(a)</b><span>Trabalho por conta própria ou sou funcionário e quero gravar o meu trabalho.</span></button>
+<button type="button" data-p="equipe" aria-pressed="false"><b>Tenho um negócio com até 20 pessoas</b><span>Eu e minha equipe gravamos as tarefas do dia a dia.</span></button>
+<a href="/#contato" data-p="empresa"><b>Empresa com mais de 20 pessoas</b><span>Plano feito para a sua operação, com o time de empresas.</span></a>
+<a href="/parceiros" data-p="indicar"><b>Quero indicar e ganhar</b><span>Indique pessoas ou negócios e ganhe por hora aprovada.</span></a>
+</div></div>
+<p class="chg" id="chg" hidden>Perfil: <b id="chgT"></b> · <button type="button" id="chgB">trocar</button></p>
+
+<form id="f" novalidate hidden>
 <fieldset><legend>Seus dados</legend>
 <label class="f">Nome completo<input type="text" name="nome" autocomplete="name" required maxlength="120"></label>
 <div class="row"><label class="f">E-mail<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
@@ -63,7 +81,13 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 <label class="f">Estado<select name="uf" autocomplete="address-level1"><option value="">UF</option></select></label></div>
 </fieldset>
 
-<fieldset><legend>Com o que você trabalha? <small>pode marcar mais de um</small></legend>
+<fieldset class="eq"><legend>Seu negócio</legend>
+<label class="f">Nome do negócio<input type="text" name="negocio_nome" maxlength="120" placeholder="Ex.: Oficina do João, Restaurante Sabor da Terra"></label>
+<span class="lb" style="font:600 14px Barlow,sans-serif">Quantas pessoas querem gravar, contando você?</span>
+<div class="range"><input type="range" id="eqN" min="1" max="20" value="3"><output id="eqO">3</output></div>
+</fieldset>
+
+<fieldset><legend><span class="so">Com o que você trabalha?</span><span class="eq">Com o que vocês trabalham?</span> <small>pode marcar mais de um</small></legend>
 <div class="chips" id="areas"></div>
 <label class="f" style="margin-top:14px">Sua função <input type="text" name="funcao" maxlength="120" placeholder="Ex.: mecânico, cozinheira, eletricista, estoquista"></label>
 </fieldset>
@@ -73,7 +97,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 </fieldset>
 
 <fieldset><legend>Quanto tempo você tem?</legend>
-<span class="lb" style="font:600 14px Barlow,sans-serif">Horas por semana</span>
+<span class="lb" style="font:600 14px Barlow,sans-serif"><span class="so">Horas por semana</span><span class="eq">Horas por semana, por pessoa</span></span>
 <div class="range"><input type="range" id="hrs" min="1" max="40" value="5"><output id="hrsO">5 h</output></div>
 <p class="hint" id="est"></p>
 <span class="lb" style="font:600 14px Barlow,sans-serif;margin-top:16px">Em que períodos?</span>
@@ -101,12 +125,12 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 <p class="err" id="err" role="alert"></p>
 </form>
 
-<div class="done" id="done"><h2>Cadastro recebido!</h2><p>A gente vai te chamar no WhatsApp com o próximo passo e as tarefas liberadas para você.</p><a class="btn" style="width:auto" href="/gravar">Ver como gravar bem</a></div>
+<div class="done" id="done"><h2>Cadastro recebido!</h2><p class="so">A gente avalia em até 2 dias úteis e te chama no WhatsApp com o próximo passo e as tarefas liberadas para você.</p><p class="eq">A gente valida as atividades do seu negócio em até 2 dias úteis e chama no WhatsApp com o guia para a equipe e o termo de autorização do local.</p><a class="btn" style="width:auto" href="/gravar">Ver como gravar bem</a></div>
 </section>
 
 <aside>
 
-<div class="steps"><b style="font:500 20px Barlow,sans-serif">Depois do cadastro</b><ol><li>A gente te chama no WhatsApp</li><li>Você recebe as tarefas da sua área</li><li>Grava com o celular na testa</li><li>Hora aprovada vira Pix</li></ol></div>
+<div class="steps"><b style="font:500 20px Barlow,sans-serif">Depois do cadastro</b><ol class="so"><li>A gente avalia em até 2 dias úteis</li><li>Te chama no WhatsApp</li><li>Você recebe as tarefas da sua área</li><li>Grava com o celular na testa</li><li>Hora aprovada vira Pix</li></ol><ol class="eq"><li>A gente valida as atividades em até 2 dias úteis</li><li>Chama no WhatsApp</li><li>A equipe recebe o guia e assina o termo</li><li>Grava durante a rotina</li><li>Hora aprovada vira Pix</li></ol></div>
 </aside>
 </main>
 
@@ -132,22 +156,29 @@ const txt=brl(m*lo*.7)+' – '+brl(m*hi).slice(3);if(document.getElementById('ca
 if(document.getElementById('cardT'))document.getElementById('cardT').textContent=`Com ${h} h por semana, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada. Só a hora aprovada é paga. Pagamento em até 10 dias úteis.`;
 document.getElementById('est').textContent=`Estimativa com ${h} h por semana: ${txt} por mês.`}
 hrs.addEventListener('input',calc);calc();
-const U=new URLSearchParams(location.search);const ref=U.get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
+const PF={sozinho:'Gravo sozinho(a)',equipe:'Negócio com até 20 pessoas'};let perfil=null;
+const pfBox=document.getElementById('pfBox'),chg=document.getElementById('chg');
+function setPerfil(p){perfil=p;document.body.classList.toggle('equipe',p==='equipe');pfBox.hidden=true;f.hidden=false;chg.hidden=false;document.getElementById('chgT').textContent=PF[p];if(p==='equipe'&&!one.onde_grava){const b=f.querySelector('[data-one=onde_grava] [data-v=trabalho]');b&&b.click()}}
+document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)setPerfil(b.dataset.p)});
+document.getElementById('chgB').onclick=()=>{pfBox.hidden=false;f.hidden=true;chg.hidden=true};
+const eqN=document.getElementById('eqN');eqN.addEventListener('input',()=>document.getElementById('eqO').textContent=eqN.value);
+const U=new URLSearchParams(location.search);if(PF[U.get('perfil')])setPerfil(U.get('perfil'));const ref=U.get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
 f.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
 const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();
 if(g('nome').length<2)return err.textContent='Escreva seu nome.';
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email')))return err.textContent='Confira seu e-mail.';
 if(g('whatsapp').replace(/\D/g,'').length<10)return err.textContent='Coloque o WhatsApp com DDD.';
+if(perfil==='equipe'&&g('negocio_nome').length<2)return err.textContent='Escreva o nome do negócio.';
 if(!areas.size)return err.textContent='Marque pelo menos uma área de trabalho.';
 if(!one.como_conheceu)return err.textContent='Conte como você conheceu a TATO.';
 if(!$('[name=maior_18]').checked)return err.textContent='O cadastro é só para maiores de 18 anos.';
-const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,como_conheceu_detalhe:(CQ[one.como_conheceu]&&g('como_conheceu_detalhe'))||null,utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign'),codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200)};
+const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,como_conheceu_detalhe:(CQ[one.como_conheceu]&&g('como_conheceu_detalhe'))||null,utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign'),codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200),perfil:perfil,negocio_nome:perfil==='equipe'?g('negocio_nome'):null,equipe_tamanho:perfil==='equipe'?+eqN.value:null};
 const go=document.getElementById('go');go.disabled=true;go.textContent='Enviando...';
 const post=b=>fetch(SB+'/rest/v1/cadastros',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(b)});
 try{let r=await post(body);
-if(r.status===400){const b2={...body};delete b2.como_conheceu_detalhe;delete b2.utm_source;delete b2.utm_medium;delete b2.utm_campaign;if(body.como_conheceu_detalhe)b2.como_conheceu=(body.como_conheceu+': '+body.como_conheceu_detalhe).slice(0,200);const u=['utm_source','utm_medium','utm_campaign'].map(k=>body[k]?k.slice(4)+'='+body[k]:'').filter(Boolean).join('&');if(u)b2.origem=(b2.origem+' | '+u).slice(0,200);r=await post(b2)}
+if(r.status===400){const b1={...body};delete b1.perfil;delete b1.negocio_nome;delete b1.equipe_tamanho;if(perfil==='equipe')b1.funcao=('[Negócio até 20 pessoas] '+body.negocio_nome+' · '+body.equipe_tamanho+' pessoas'+(body.funcao?' · '+body.funcao:'')).slice(0,200);r=await post(b1);if(r.status===400){const b2={...b1};delete b2.como_conheceu_detalhe;delete b2.utm_source;delete b2.utm_medium;delete b2.utm_campaign;if(body.como_conheceu_detalhe)b2.como_conheceu=(body.como_conheceu+': '+body.como_conheceu_detalhe).slice(0,200);const u=['utm_source','utm_medium','utm_campaign'].map(k=>body[k]?k.slice(4)+'='+body[k]:'').filter(Boolean).join('&');if(u)b2.origem=(b2.origem+' | '+u).slice(0,200);r=await post(b2)}}
 if(!r.ok)throw new Error(r.status);f.style.display='none';document.getElementById('done').style.display='block';scrollTo({top:0,behavior:'smooth'});
-try{gtag&&gtag('event','cadastro')}catch(_){}}
+try{gtag&&gtag('event','cadastro',{perfil})}catch(_){}}
 catch(x){go.disabled=false;go.textContent='Enviar cadastro';err.textContent='Não deu para enviar agora. Tente de novo em instantes ou escreva para contato@tatodata.com.'}});
 }
 </script>
