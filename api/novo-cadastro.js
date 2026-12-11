@@ -34,7 +34,8 @@ module.exports = async (req, res) => {
     ['Período', list(r.periodo)],
     ['Celular', [r.celular_sistema, r.celular_modelo].filter(Boolean).join(' · ')],
     ['Tem suporte', r.tem_suporte],
-    ['Como conheceu', r.como_conheceu],
+    ['Como conheceu', [r.como_conheceu, r.como_conheceu_detalhe].filter(Boolean).join(': ')],
+    ['Campanha (utm)', [r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(' / ')],
     ['Código de indicação', r.codigo_indicacao],
     ['Origem', r.origem],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');

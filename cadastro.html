@@ -89,7 +89,8 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 </fieldset>
 
 <fieldset><legend>Como conheceu a TATO?</legend>
-<div class="chips" data-one="como_conheceu"><button type="button" data-v="Instagram">Instagram</button><button type="button" data-v="TikTok">TikTok</button><button type="button" data-v="YouTube">YouTube</button><button type="button" data-v="Indicação">Indicação</button><button type="button" data-v="Google">Google</button><button type="button" data-v="Outro">Outro</button></div>
+<div class="chips" data-one="como_conheceu"><button type="button" data-v="Instagram">Instagram</button><button type="button" data-v="TikTok">TikTok</button><button type="button" data-v="YouTube">YouTube</button><button type="button" data-v="LinkedIn">LinkedIn</button><button type="button" data-v="Grupo de WhatsApp">Grupo de WhatsApp</button><button type="button" data-v="Criador de conteúdo">Criador de conteúdo</button><button type="button" data-v="Indicação">Indicação de alguém</button><button type="button" data-v="Google">Google</button><button type="button" data-v="Outro">Outro</button></div>
+<label class="f" id="cqWrap" style="margin-top:12px;display:none"><span id="cqLb">Qual?</span><input type="text" name="como_conheceu_detalhe" maxlength="120"></label>
 <label class="f" style="margin-top:12px">Código de indicação <small style="font-weight:400;color:var(--mut)">(se tiver)</small><input type="text" name="codigo_indicacao" maxlength="40"></label>
 </fieldset>
 
@@ -121,6 +122,8 @@ ab.innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="fal
 ab.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;areas.has(i)?areas.delete(i):areas.add(i);b.setAttribute('aria-pressed',areas.has(i));calc()};
 const one={},many={};
 f.querySelectorAll('[data-one]').forEach(g=>{g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));g.onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));one[g.dataset.one]=b.dataset.v}});
+const CQ={'Criador de conteúdo':'Qual criador? (nome ou @)','Indicação':'Quem indicou?','Grupo de WhatsApp':'Qual grupo?','Outro':'Onde?'};
+f.querySelector('[data-one=como_conheceu]').addEventListener('click',()=>{const v=one.como_conheceu,w=document.getElementById('cqWrap');w.style.display=CQ[v]?'block':'none';if(CQ[v])document.getElementById('cqLb').textContent=CQ[v]});
 f.querySelectorAll('[data-many]').forEach(g=>{many[g.dataset.many]=new Set();g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=many[g.dataset.many],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v))}});
 const hrs=document.getElementById('hrs');
 const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
@@ -129,17 +132,20 @@ const txt=brl(m*lo*.7)+' – '+brl(m*hi).slice(3);if(document.getElementById('ca
 if(document.getElementById('cardT'))document.getElementById('cardT').textContent=`Com ${h} h por semana, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada. Só a hora aprovada é paga. Pagamento em até 10 dias úteis.`;
 document.getElementById('est').textContent=`Estimativa com ${h} h por semana: ${txt} por mês.`}
 hrs.addEventListener('input',calc);calc();
-const ref=new URLSearchParams(location.search).get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
+const U=new URLSearchParams(location.search);const ref=U.get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
 f.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
 const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();
 if(g('nome').length<2)return err.textContent='Escreva seu nome.';
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email')))return err.textContent='Confira seu e-mail.';
 if(g('whatsapp').replace(/\D/g,'').length<10)return err.textContent='Coloque o WhatsApp com DDD.';
 if(!areas.size)return err.textContent='Marque pelo menos uma área de trabalho.';
+if(!one.como_conheceu)return err.textContent='Conte como você conheceu a TATO.';
 if(!$('[name=maior_18]').checked)return err.textContent='O cadastro é só para maiores de 18 anos.';
-const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200)};
+const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,como_conheceu_detalhe:(CQ[one.como_conheceu]&&g('como_conheceu_detalhe'))||null,utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign'),codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200)};
 const go=document.getElementById('go');go.disabled=true;go.textContent='Enviando...';
-try{const r=await fetch(SB+'/rest/v1/cadastros',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)});
+const post=b=>fetch(SB+'/rest/v1/cadastros',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(b)});
+try{let r=await post(body);
+if(r.status===400){const b2={...body};delete b2.como_conheceu_detalhe;delete b2.utm_source;delete b2.utm_medium;delete b2.utm_campaign;if(body.como_conheceu_detalhe)b2.como_conheceu=(body.como_conheceu+': '+body.como_conheceu_detalhe).slice(0,200);const u=['utm_source','utm_medium','utm_campaign'].map(k=>body[k]?k.slice(4)+'='+body[k]:'').filter(Boolean).join('&');if(u)b2.origem=(b2.origem+' | '+u).slice(0,200);r=await post(b2)}
 if(!r.ok)throw new Error(r.status);f.style.display='none';document.getElementById('done').style.display='block';scrollTo({top:0,behavior:'smooth'});
 try{gtag&&gtag('event','cadastro')}catch(_){}}
 catch(x){go.disabled=false;go.textContent='Enviar cadastro';err.textContent='Não deu para enviar agora. Tente de novo em instantes ou escreva para contato@tatodata.com.'}});
