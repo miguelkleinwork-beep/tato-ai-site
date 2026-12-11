@@ -186,21 +186,10 @@ footer a{text-decoration:none}
 <div class="step"><b>4</b><strong>Grava durante a rotina</strong><p>Celular na testa, trabalho normal. Sem roteiro e sem encenação.</p></div>
 <div class="step"><b>5</b><strong>Recebe por hora aprovada</strong><p>Revisão em até 3 dias úteis e Pix em até 10 dias úteis depois da aprovação.</p></div>
 </div>
-<p class="note">O cadastro mostra o seu interesse. A participação depende da avaliação das atividades, do celular e dos projetos abertos no momento. A gente sempre explica o motivo quando algo não entra.</p>
+<p class="note">O cadastro mostra o seu interesse. A participação depende da avaliação das atividades, do celular e dos projetos abertos no momento. A gente sempre explica o motivo quando algo não entra. <a href="/gravar">Veja as regras de gravação ›</a></p>
 </section>
 
-<section class="sec" id="exemplos">
-<div class="lbl">Exemplos</div>
-<h2>É assim que fica um vídeo bom.</h2>
-<p class="sub">Celular na testa, mãos e ferramentas no centro, ritmo normal. Toque para ver.</p>
-<div class="exg">
-<figure class="ex"><video src="/ex/oleo.mp4" poster="/ex/oleo.jpg" muted loop playsinline preload="none" aria-label="Exemplo: óleo no motor"></video><figcaption><span class="tag">Oficina</span><b>Óleo no motor</b><small>Tampa, funil e óleo à vista</small></figcaption></figure>
-<figure class="ex"><video src="/ex/furadeira.mp4" poster="/ex/furadeira.jpg" muted loop playsinline preload="none" aria-label="Exemplo: usar furadeira"></video><figcaption><span class="tag">Obra</span><b>Usar furadeira</b><small>As duas mãos aparecendo</small></figcaption></figure>
-<figure class="ex"><video src="/ex/massa.mp4" poster="/ex/massa.jpg" muted loop playsinline preload="none" aria-label="Exemplo: abrir massa"></video><figcaption><span class="tag">Cozinha</span><b>Abrir massa</b><small>Bancada inteira no quadro</small></figcaption></figure>
-<figure class="ex"><video src="/ex/cafe.mp4" poster="/ex/cafe.jpg" muted loop playsinline preload="none" aria-label="Exemplo: café com leite"></video><figcaption><span class="tag">Casa</span><b>Café com leite</b><small>Xícara e leiteira à vista</small></figcaption></figure>
-</div>
-<a class="more" href="/gravar">Guia completo: regras, revisão e o que não entra ›</a>
-</section>
+
 
 <section class="sec" id="por-que">
 <div class="lbl">Por que a TATO</div>
@@ -286,7 +275,6 @@ function calc(){const r=A[+ar.value][1],p=mode==='equipe'?+$('pp').value:1,h=+$(
 $('ppO').textContent=$('pp').value;$('hdO').textContent=h+' h';$('dwO').textContent=d;
 const m=p*h*d*4.33*r;$('rv').textContent=brl(m*.7)+' – '+brl(m).slice(3);
 $('rt').textContent=(mode==='equipe'?`${p} ${p>1?'pessoas':'pessoa'} × `:'')+`${h} h por dia × ${d} dias por semana, a R$ ${r} por hora aprovada.`}
-document.querySelectorAll('.ex').forEach(f=>f.addEventListener('click',()=>{const v=f.querySelector('video');v.paused?v.play():v.pause()}));
 ['ar','pp','hd','dw'].forEach(i=>$(i).addEventListener('input',calc));setMode(mode,false);if(MODES[Q.get('p')])setTimeout(()=>$('comecar').scrollIntoView(),50);
 }
 </script>
