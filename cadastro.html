@@ -51,7 +51,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 .pf [aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
 .pfh{font:500 21px/1.2 Barlow,sans-serif;margin-bottom:12px}
 .chg{font-size:14px;color:var(--mut);margin:-6px 0 18px}.chg button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
-.eq{display:none}body.equipe .eq{display:block}body.equipe span.eq{display:inline}body.equipe .so{display:none}.steps ol.eq{display:none}body.equipe .steps ol.eq{display:grid}body.equipe .steps ol.so{display:none}
+.eq{display:none}.emp{display:none}body.empresa .emp{display:block}body.equipe .eq{display:block}body.equipe span.eq{display:inline}body.equipe .so{display:none}.steps ol.eq{display:none}body.equipe .steps ol.eq{display:grid}body.equipe .steps ol.so{display:none}
 @media(max-width:520px){.pf{grid-template-columns:1fr}}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;order:1}.steps{display:none}}
 @media(max-width:520px){.row,.row3{grid-template-columns:1fr}.nav nav a.hide-m{display:none}}
@@ -60,14 +60,14 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 
 <main class="wrap">
 <section>
-<h1 class="so">Cadastro para <em>gravar</em></h1><h1 class="eq">Cadastro do seu <em>negócio</em></h1>
+<h1 class="so">Cadastro para <em>gravar</em></h1><h1 class="eq">Cadastro da sua <em>empresa</em></h1>
 <p class="lead">Leva 2 minutos. A gente avalia o cadastro em até 2 dias úteis e chama pelo WhatsApp com o próximo passo. Enviar não garante participação: depende da sua área, do celular e dos projetos abertos.</p>
 
 <div id="pfBox"><p class="pfh">Como você quer participar?</p>
 <div class="pf" id="pf">
 <button type="button" data-p="sozinho" aria-pressed="false"><b>Gravo sozinho(a)</b><span>Quero gravar o meu trabalho ou tarefas de casa.</span></button>
 <button type="button" data-p="equipe" aria-pressed="false"><b>Tenho um negócio com até 20 pessoas</b><span>Eu e minha equipe gravamos as tarefas do dia a dia.</span></button>
-<a href="/#contato" data-p="empresa"><b>Empresa com mais de 20 pessoas</b><span>Plano feito para a sua operação, com o time de empresas.</span></a>
+<button type="button" data-p="empresa" aria-pressed="false"><b>Empresa com mais de 20 pessoas</b><span>A equipe grava a operação e a empresa recebe por hora aprovada.</span></button>
 <a href="/parceiros" data-p="indicar"><b>Quero indicar e ganhar</b><span>Indique pessoas ou negócios e ganhe por hora aprovada.</span></a>
 </div></div>
 <p class="chg" id="chg" hidden>Perfil: <b id="chgT"></b> · <button type="button" id="chgB">trocar</button></p>
@@ -83,8 +83,9 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 
 <fieldset class="eq"><legend>Seu negócio</legend>
 <label class="f">Nome do negócio<input type="text" name="negocio_nome" maxlength="120" placeholder="Ex.: Oficina do João, Restaurante Sabor da Terra"></label>
-<span class="lb" style="font:600 14px Barlow,sans-serif">Quantas pessoas querem gravar, contando você?</span>
+<span class="lb" style="font:600 14px Barlow,sans-serif" id="eqL">Quantas pessoas querem gravar, contando você?</span>
 <div class="range"><input type="range" id="eqN" min="1" max="20" value="3"><output id="eqO">3</output></div>
+<label class="f emp" style="margin-top:12px">Seu cargo<input type="text" name="cargo" maxlength="120" placeholder="Ex.: sócio, diretor de operações, gerente"></label>
 </fieldset>
 
 <fieldset><legend><span class="so">Com o que você trabalha?</span><span class="eq">Com o que vocês trabalham?</span> <small>pode marcar mais de um</small></legend>
@@ -156,23 +157,23 @@ const txt=brl(m*lo*.7)+' – '+brl(m*hi).slice(3);if(document.getElementById('ca
 if(document.getElementById('cardT'))document.getElementById('cardT').textContent=`Com ${h} h por semana, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada. Só a hora aprovada é paga. Pagamento em até 10 dias úteis.`;
 document.getElementById('est').textContent=`Estimativa com ${h} h por semana: ${txt} por mês.`}
 hrs.addEventListener('input',calc);calc();
-const PF={sozinho:'Gravo sozinho(a)',equipe:'Negócio com até 20 pessoas'};let perfil=null;
+const PF={sozinho:'Gravo sozinho(a)',equipe:'Negócio com até 20 pessoas',empresa:'Empresa com mais de 20 pessoas'};let perfil=null;
 const pfBox=document.getElementById('pfBox'),chg=document.getElementById('chg');
-function setPerfil(p){perfil=p;document.body.classList.toggle('equipe',p==='equipe');pfBox.hidden=true;f.hidden=false;chg.hidden=false;document.getElementById('chgT').textContent=PF[p];if(p==='equipe'&&!one.onde_grava){const b=f.querySelector('[data-one=onde_grava] [data-v=trabalho]');b&&b.click()}}
+function setPerfil(p){perfil=p;const biz=p==='equipe'||p==='empresa';document.body.classList.toggle('equipe',biz);document.body.classList.toggle('empresa',p==='empresa');const n=document.getElementById('eqN');if(p==='empresa'){n.min=21;n.max=500;n.step=1;if(+n.value<21)n.value=50;document.getElementById('eqL').textContent='Quantas pessoas trabalham na operação?'}else{n.min=1;n.max=20;if(+n.value>20)n.value=3;document.getElementById('eqL').textContent='Quantas pessoas querem gravar, contando você?'}document.getElementById('eqO').textContent=n.value+(p==='empresa'&&+n.value>=500?'+':'');pfBox.hidden=true;f.hidden=false;chg.hidden=false;document.getElementById('chgT').textContent=PF[p];if(biz&&!one.onde_grava){const b=f.querySelector('[data-one=onde_grava] [data-v=trabalho]');b&&b.click()}}
 document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)setPerfil(b.dataset.p)});
 document.getElementById('chgB').onclick=()=>{pfBox.hidden=false;f.hidden=true;chg.hidden=true};
-const eqN=document.getElementById('eqN');eqN.addEventListener('input',()=>document.getElementById('eqO').textContent=eqN.value);
+const eqN=document.getElementById('eqN');eqN.addEventListener('input',()=>document.getElementById('eqO').textContent=eqN.value+(perfil==='empresa'&&+eqN.value>=500?'+':''));
 const U=new URLSearchParams(location.search);if(PF[U.get('perfil')])setPerfil(U.get('perfil'));const ref=U.get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
 f.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
 const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();
 if(g('nome').length<2)return err.textContent='Escreva seu nome.';
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email')))return err.textContent='Confira seu e-mail.';
 if(g('whatsapp').replace(/\D/g,'').length<10)return err.textContent='Coloque o WhatsApp com DDD.';
-if(perfil==='equipe'&&g('negocio_nome').length<2)return err.textContent='Escreva o nome do negócio.';
+if((perfil==='equipe'||perfil==='empresa')&&g('negocio_nome').length<2)return err.textContent=perfil==='empresa'?'Escreva o nome da empresa.':'Escreva o nome do negócio.';
 if(!areas.size)return err.textContent='Marque pelo menos uma área de trabalho.';
 if(!one.como_conheceu)return err.textContent='Conte como você conheceu a TATO.';
 if(!$('[name=maior_18]').checked)return err.textContent='O cadastro é só para maiores de 18 anos.';
-const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,como_conheceu_detalhe:(CQ[one.como_conheceu]&&g('como_conheceu_detalhe'))||null,utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign'),codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200),perfil:perfil,negocio_nome:perfil==='equipe'?g('negocio_nome'):null,equipe_tamanho:perfil==='equipe'?+eqN.value:null};
+const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,como_conheceu_detalhe:(CQ[one.como_conheceu]&&g('como_conheceu_detalhe'))||null,utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign'),codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200),perfil:perfil,negocio_nome:(perfil==='equipe'||perfil==='empresa')?g('negocio_nome'):null,equipe_tamanho:(perfil==='equipe'||perfil==='empresa')?+eqN.value:null,funcao:perfil==='empresa'?[g('cargo')&&('Cargo: '+g('cargo')),g('funcao')].filter(Boolean).join(' · ')||null:(g('funcao')||null)};
 const go=document.getElementById('go');go.disabled=true;go.textContent='Enviando...';
 const post=b=>fetch(SB+'/rest/v1/cadastros',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(b)});
 try{let r=await post(body);
