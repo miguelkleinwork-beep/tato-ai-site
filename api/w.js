@@ -10,7 +10,7 @@ module.exports = (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (n.length < 12) {
     res.statusCode = 302;
-    res.setHeader('Location', `/cadastro?${b.startsWith('AUT') ? 'perfil=equipe&' : ''}utm_source=whatsapp&utm_campaign=${encodeURIComponent(b)}`);
+    res.setHeader('Location', `/cadastro?${b.includes('-EQ') ? 'perfil=equipe&' : (b.includes('CASA') ? 'perfil=sozinho&' : '')}utm_source=whatsapp&utm_campaign=${encodeURIComponent(b)}`);
     return res.end();
   }
   const txt = `Oi, TATO! Quero saber como gravar o trabalho e receber por hora aprovada. (código ${b})`;

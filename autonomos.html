@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renda extra para autônomos e pequenas empresas · TATO</title>
-<meta name="description" content="Para autônomos e negócios de até 20 pessoas: você e sua equipe gravam o trabalho do dia a dia com o celular e recebem por hora aprovada, por Pix. Valores de R$ 20 a R$ 40 por hora, conforme a área.">
+<title>Ganhe gravando o seu trabalho · TATO</title>
+<meta name="description" content="Autônomos, pequenos negócios de até 20 pessoas e quem quer gravar em casa: grave as tarefas do dia a dia com o celular na testa e receba por hora aprovada, por Pix. De R$ 10 a R$ 40 por hora, conforme a área.">
 <link rel="canonical" href="https://www.tatodata.com/autonomos">
 <meta property="og:title" content="Seu negócio já faz o trabalho. Agora ele também gera renda · TATO">
 <meta property="og:description" content="Você e sua equipe gravam o trabalho do dia a dia com o celular e recebem por hora aprovada, por Pix.">
@@ -14,6 +14,7 @@
 {"@type":"Question","name":"Preciso ter CNPJ?","acceptedAnswer":{"@type":"Answer","text":"Não. Autônomos que trabalham por conta própria também participam. Se você tem um negócio com equipe, cadastre o negócio e diga quantas pessoas vão gravar."}},
 {"@type":"Question","name":"Minha equipe é obrigada a gravar?","acceptedAnswer":{"@type":"Answer","text":"Não. Só grava quem quiser e assinar o termo. Cada pessoa pode parar quando quiser."}},
 {"@type":"Question","name":"Quanto tempo leva para começar?","acceptedAnswer":{"@type":"Answer","text":"Depois do cadastro, a TATO avalia as atividades do seu negócio em até 2 dias úteis e chama no WhatsApp com o próximo passo."}},
+{"@type":"Question","name":"Posso gravar em casa?","acceptedAnswer":{"@type":"Answer","text":"Pode. Tarefas de casa como cozinhar, lavar louça, lavar roupa, limpar e cuidar do jardim pagam a partir de R$ 10 por hora aprovada. Tarefas de trabalho pagam mais, de R$ 20 a R$ 40."}},
 {"@type":"Question","name":"Como recebo?","acceptedAnswer":{"@type":"Answer","text":"Por Pix, por hora aprovada, em até 10 dias úteis depois da aprovação. O valor aparece na tela antes de gravar."}}]}</script>
 <style>
 :root{--ink:#111;--mut:#5e5e58;--line:#e2e2de;--paper:#f5f5f3;--cash:#b4bcff;--grad:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff)}
@@ -91,6 +92,26 @@ details p{margin-top:10px;color:var(--mut);font-size:16px}
 .final .ctas{justify-content:center}
 footer{border-top:1px solid var(--line);margin-top:72px;padding:30px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut)}
 footer a{text-decoration:none}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.pick button:hover{border-color:var(--ink)}
+.pick button:focus-visible{outline:3px solid var(--cash);outline-offset:2px}
+.pick button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.pick svg{width:30px;height:30px;margin-bottom:6px}
+.pick b{font:600 21px/1.2 Barlow,sans-serif}
+.pick span{font-size:15px;color:var(--mut)}
+.pick .v{margin-top:auto;padding-top:10px;font:500 22px/1.1 Barlow,sans-serif}.pick .v small{font:500 14px Barlow,sans-serif;color:var(--mut)}
+.pick .tg{align-self:flex-start;font:700 12px Barlow,sans-serif;background:var(--grad);border-radius:4px;padding:2px 7px}
+.casa{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.casa svg{width:30px;height:30px}.casa h3{font:600 19px/1.2 Barlow,sans-serif}.casa p{font-size:15px;color:var(--mut)}.casa .pay{font:500 22px Barlow,sans-serif;white-space:nowrap}
+.exg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ex{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.ex video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#121212}
+.ex figcaption{padding:10px 12px 12px;display:grid;gap:3px}.ex b{font-size:17px;line-height:1.15}.ex small{color:var(--mut);font-size:14px}
+.ex .tag{justify-self:start;font:700 12px Barlow,sans-serif;background:var(--grad);border-radius:4px;padding:2px 7px}
+.more{display:inline-block;margin-top:14px;font-weight:600}
+.hide{display:none!important}
+@media(max-width:900px){.pick{grid-template-columns:1fr}.exg{grid-template-columns:1fr 1fr}.casa{grid-template-columns:auto 1fr}.casa .pay{grid-column:2}}
 @media(max-width:900px){.roles,.why{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.req{grid-template-columns:1fr 1fr}.calc,.dark{grid-template-columns:1fr}}
 @media(max-width:560px){.roles,.why,.steps,.req{grid-template-columns:1fr}.ref{grid-template-columns:1fr}.nav nav a.hide-m{display:none}body{font-size:17px}}
 </style></head><body>
@@ -99,17 +120,28 @@ footer a{text-decoration:none}
 <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 <header class="nav"><a href="/" aria-label="TATO"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.6"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
-<nav><a href="/gravar">Ganhe gravando</a><a href="/parceiros" class="hide-m">Indique e ganhe</a><a href="/" class="hide-m">Para empresas</a></nav></header>
+<nav><a href="/gravar">Como gravar</a><a href="/parceiros" class="hide-m">Indique e ganhe</a><a href="/" class="hide-m">Para empresas</a></nav></header>
 
 <section class="hero"><img src="/blog/img/obra.jpg" alt="Profissional em obra com as mãos no trabalho"><div class="in">
 <div class="kick"><span>Trabalho real</span><span>Sem roteiro</span><span>Sem aparecer</span></div>
-<h1>Seu negócio já faz o trabalho. <em>Agora ele também gera renda.</em></h1>
-<p>Para autônomos e pequenas empresas de até 20 pessoas: você e sua equipe gravam as tarefas do dia a dia com o celular na testa e recebem por hora aprovada, por Pix.</p>
-<div class="ctas"><a class="btn" href="/cadastro?perfil=equipe&amp;utm_source=site&amp;utm_campaign=autonomos">Cadastrar meu negócio</a><a class="btn ghost" href="/w?b=AUT-SITE"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a></div>
-<div class="facts"><div><b>R$ 20 a R$ 40</b>por hora aprovada</div><div><b>R$ 0</b>para participar</div><div><b>Pix</b>em até 10 dias úteis</div></div>
+<h1>Seu trabalho já acontece todo dia. <em>Agora ele também gera renda.</em></h1>
+<p>Autônomos, pequenos negócios de até 20 pessoas e quem prefere gravar em casa: grave as tarefas do dia a dia com o celular na testa e receba por hora aprovada, por Pix.</p>
+<div class="ctas"><a class="btn" href="#comecar">Ver quanto posso ganhar</a><a class="btn ghost" href="/w?b=AUT-SITE" data-wa="AUT-SITE"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a></div>
+<div class="facts"><div><b>R$ 10 a R$ 40</b>por hora aprovada</div><div><b>R$ 0</b>para participar</div><div><b>Pix</b>em até 10 dias úteis</div></div>
 </div></section>
 
 <div class="ticker" aria-hidden="true"><div class="t" id="tk"></div></div>
+
+<section class="sec" id="comecar">
+<div class="lbl">Comece por aqui</div>
+<h2>Como você quer gravar?</h2>
+<p class="sub">Escolha uma opção. A conta e o cadastro se ajustam a ela, e dá para trocar quando quiser.</p>
+<div class="pick" id="pick">
+<button type="button" data-m="trabalho" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span class="tg">Paga mais</span><b>No meu trabalho</b><span>Sou autônomo ou trabalho em algum lugar e quero gravar o que faço.</span><div class="v">R$ 20 a R$ 40 <small>por hora aprovada</small></div></button>
+<button type="button" data-m="equipe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 5 2.2 5 5"/></svg><span class="tg">Para negócios</span><b>Com a minha equipe</b><span>Tenho um negócio de até 20 pessoas e a equipe pode gravar junto.</span><div class="v">R$ 20 a R$ 40 <small>por hora, por pessoa</small></div></button>
+<button type="button" data-m="casa" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><b>Em casa</b><span>Cozinhar, lavar louça, lavar roupa, limpar e cuidar do jardim.</span><div class="v">A partir de R$ 10 <small>por hora aprovada</small></div></button>
+</div>
+</section>
 
 <section class="sec" id="quem">
 <div class="lbl">Quem pode gravar</div>
@@ -123,22 +155,23 @@ footer a{text-decoration:none}
 <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9h12v11"/><path d="M9 9V5h6v4"/><path d="M10 14h4"/></svg><h3>Limpeza e hotelaria</h3><ul><li>Camareira</li><li>Equipe de limpeza</li><li>Lavanderia</li><li>Copeira</li></ul><p class="pay">Limpeza comercial: <b>R$ 25/h</b> · Hotelaria: <b>R$ 20/h</b></p></div>
 <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><h3>Beleza e serviços</h3><ul><li>Cabeleireiro</li><li>Barbeiro</li><li>Tosador</li><li>Jardineiro</li></ul><p class="pay">Salão e pet shop: <b>R$ 20/h</b> · Jardinagem: <b>R$ 25/h</b></p></div>
 </div>
-<p class="note">Seu ramo não está aqui? <a href="/w?b=AUT-OUTRO">Mande uma mensagem</a> contando o que vocês fazem. A gente diz se dá para gravar.</p>
+<div class="casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><div><h3>Em casa também dá</h3><p>Cozinhar, lavar louça, lavar e dobrar roupa, limpar e organizar, jardim e plantas.</p></div><div class="pay">R$ 10+/h</div></div>
+<p class="note">Seu ramo não está aqui? <a href="/w?b=AUT-OUTRO" data-wa="AUT-OUTRO">Mande uma mensagem</a> contando o que vocês fazem. A gente diz se dá para gravar.</p>
 </section>
 
 <section class="sec" id="calculadora">
 <div class="lbl">Calculadora</div>
-<h2>Quanto o seu negócio pode render por mês?</h2>
-<p class="sub">Escolha a área e quantas pessoas vão gravar. A conta usa a tabela atual e considera que de 70% a 100% das horas são aprovadas.</p>
+<h2 id="cTitle">Quanto você pode receber por mês?</h2>
+<p class="sub">A conta usa a tabela atual e considera que de 70% a 100% das horas são aprovadas.</p>
 <div class="calc">
 <div>
-<label>Área do seu negócio<select id="ar"></select></label>
-<label>Pessoas gravando<div class="rg"><input type="range" id="pp" min="1" max="20" value="3"><output id="ppO">3</output></div></label>
-<label>Horas por dia, por pessoa<div class="rg"><input type="range" id="hd" min="1" max="8" value="2"><output id="hdO">2 h</output></div></label>
+<label><span id="arL">Área do seu trabalho</span><select id="ar"></select></label>
+<label id="ppW">Pessoas gravando<div class="rg"><input type="range" id="pp" min="1" max="20" value="3"><output id="ppO">3</output></div></label>
+<label><span id="hdL">Horas por dia</span><div class="rg"><input type="range" id="hd" min="1" max="8" value="2"><output id="hdO">2 h</output></div></label>
 <label style="margin-bottom:0">Dias por semana<div class="rg"><input type="range" id="dw" min="1" max="6" value="5"><output id="dwO">5</output></div></label>
 </div>
 <div class="res"><div><div class="k">Estimativa por mês</div><div class="v" id="rv">—</div><p id="rt"></p></div>
-<a class="btn" href="/cadastro?perfil=equipe&amp;utm_source=site&amp;utm_campaign=autonomos-calculadora">Quero começar</a>
+<a class="btn" data-cad="calculadora" href="/cadastro">Quero começar</a>
 <p>Simulação ilustrativa. Só a hora aprovada é paga.</p></div>
 </div>
 </section>
@@ -147,13 +180,26 @@ footer a{text-decoration:none}
 <div class="lbl">Como funciona</div>
 <h2>Do cadastro ao Pix, em 5 passos.</h2>
 <div class="steps">
-<div class="step"><b>1</b><strong>Cadastre o negócio</strong><p>Conte o que vocês fazem e quantas pessoas querem gravar. Leva poucos minutos.</p></div>
-<div class="step"><b>2</b><strong>A gente valida as atividades</strong><p>Em até 2 dias úteis a TATO confere quais tarefas do seu negócio entram e chama no WhatsApp.</p></div>
-<div class="step"><b>3</b><strong>A equipe aprende a gravar</strong><p>Cada pessoa recebe o guia com exemplos de certo e errado e assina o termo.</p></div>
+<div class="step"><b>1</b><strong>Faça o cadastro</strong><p>Conte o que você faz e, se tiver equipe, quantas pessoas querem gravar. Leva poucos minutos.</p></div>
+<div class="step"><b>2</b><strong>A gente valida as atividades</strong><p>Em até 2 dias úteis a TATO confere quais tarefas entram e chama no WhatsApp.</p></div>
+<div class="step"><b>3</b><strong>Aprende a gravar</strong><p>Cada pessoa recebe o guia com exemplos de certo e errado e assina o termo.</p></div>
 <div class="step"><b>4</b><strong>Grava durante a rotina</strong><p>Celular na testa, trabalho normal. Sem roteiro e sem encenação.</p></div>
 <div class="step"><b>5</b><strong>Recebe por hora aprovada</strong><p>Revisão em até 3 dias úteis e Pix em até 10 dias úteis depois da aprovação.</p></div>
 </div>
 <p class="note">O cadastro mostra o seu interesse. A participação depende da avaliação das atividades, do celular e dos projetos abertos no momento. A gente sempre explica o motivo quando algo não entra.</p>
+</section>
+
+<section class="sec" id="exemplos">
+<div class="lbl">Exemplos</div>
+<h2>É assim que fica um vídeo bom.</h2>
+<p class="sub">Celular na testa, mãos e ferramentas no centro, ritmo normal. Toque para ver.</p>
+<div class="exg">
+<figure class="ex"><video src="/ex/oleo.mp4" poster="/ex/oleo.jpg" muted loop playsinline preload="none" aria-label="Exemplo: óleo no motor"></video><figcaption><span class="tag">Oficina</span><b>Óleo no motor</b><small>Tampa, funil e óleo à vista</small></figcaption></figure>
+<figure class="ex"><video src="/ex/furadeira.mp4" poster="/ex/furadeira.jpg" muted loop playsinline preload="none" aria-label="Exemplo: usar furadeira"></video><figcaption><span class="tag">Obra</span><b>Usar furadeira</b><small>As duas mãos aparecendo</small></figcaption></figure>
+<figure class="ex"><video src="/ex/massa.mp4" poster="/ex/massa.jpg" muted loop playsinline preload="none" aria-label="Exemplo: abrir massa"></video><figcaption><span class="tag">Cozinha</span><b>Abrir massa</b><small>Bancada inteira no quadro</small></figcaption></figure>
+<figure class="ex"><video src="/ex/cafe.mp4" poster="/ex/cafe.jpg" muted loop playsinline preload="none" aria-label="Exemplo: café com leite"></video><figcaption><span class="tag">Casa</span><b>Café com leite</b><small>Xícara e leiteira à vista</small></figcaption></figure>
+</div>
+<a class="more" href="/gravar">Guia completo: regras, revisão e o que não entra ›</a>
 </section>
 
 <section class="sec" id="por-que">
@@ -199,6 +245,7 @@ footer a{text-decoration:none}
 <details><summary>Preciso ter CNPJ?</summary><p>Não. Autônomos que trabalham por conta própria também participam. Se você tem um negócio com equipe, cadastre o negócio e diga quantas pessoas vão gravar.</p></details>
 <details><summary>Minha equipe é obrigada a gravar?</summary><p>Não. Só grava quem quiser e assinar o termo. Cada pessoa pode parar quando quiser.</p></details>
 <details><summary>Quanto tempo leva para começar?</summary><p>Depois do cadastro, a TATO avalia as atividades do seu negócio em até 2 dias úteis e chama no WhatsApp com o próximo passo.</p></details>
+<details><summary>Posso gravar em casa?</summary><p>Pode. Tarefas de casa como cozinhar, lavar louça, lavar roupa, limpar e cuidar do jardim pagam a partir de R$ 10 por hora aprovada. Tarefas de trabalho pagam mais, de R$ 20 a R$ 40.</p></details>
 <details><summary>Como recebo?</summary><p>Por Pix, por hora aprovada, em até 10 dias úteis depois da aprovação. O valor aparece na tela antes de gravar.</p></details>
 <details><summary>Tenho mais de 20 pessoas. Posso participar?</summary><p>Pode, com um plano feito para a sua operação. <a href="/#contato">Fale com o time de empresas</a>.</p></details>
 </section>
@@ -208,25 +255,39 @@ footer a{text-decoration:none}
 </section>
 
 <section class="final"><div class="box">
-<h2>Comece com o que vocês já fazem.</h2>
-<p>Cadastre o negócio em poucos minutos. A gente valida as atividades e chama no WhatsApp.</p>
-<div class="ctas"><a class="btn" href="/cadastro?perfil=equipe&amp;utm_source=site&amp;utm_campaign=autonomos-final">Cadastrar meu negócio</a><a class="btn ghost" href="/w?b=AUT-FINAL"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a></div>
+<h2>Comece com o que você já faz.</h2>
+<p>O cadastro leva poucos minutos. A gente valida as atividades e chama no WhatsApp.</p>
+<div class="ctas"><a class="btn" data-cad="final" href="/cadastro">Quero me cadastrar</a><a class="btn ghost" href="/w?b=AUT-FINAL" data-wa="AUT-FINAL"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a></div>
 </div></section>
 
-<footer><span>© 2026 TATO · tatodata.com</span><span><a href="/gravar">Ganhe gravando</a> · <a href="/autonomos">Autônomos e pequenas empresas</a> · <a href="/parceiros">Parceiros</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>
+<footer><span>© 2026 TATO · tatodata.com</span><span><a href="/autonomos">Ganhe gravando</a> · <a href="/gravar">Como gravar</a> · <a href="/parceiros">Parceiros</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>
 
 <script>
 {
 const T=['Restaurante','Cozinha profissional','Padaria','Confeitaria','Obra','Reforma','Elétrica','Encanamento','Ar-condicionado','Oficina mecânica','Funilaria','Borracharia','Lava-rápido','Marcenaria','Serralheria','Armazém','Mercado','Lavanderia','Hotel e pousada','Salão de beleza','Barbearia','Pet shop','Jardinagem'];
 const tk=document.getElementById('tk');tk.innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join('');
-const A=[['Elétrica, encanamento, ar-condicionado',40],['Obra e reforma',30],['Oficina mecânica e automotivo',30],['Restaurante e cozinha comercial',25],['Marcenaria e serralheria',25],['Armazém e logística',25],['Varejo e supermercado',25],['Indústria e produção de alimentos',25],['Limpeza comercial',25],['Agro e jardinagem',25],['Hotelaria',20],['Salão de beleza e barbearia',20],['Pet shop',20]];
+const A=[['Elétrica, encanamento, ar-condicionado',40],['Obra e reforma',30],['Oficina mecânica e automotivo',30],['Restaurante e cozinha comercial',25],['Marcenaria e serralheria',25],['Armazém e logística',25],['Varejo e supermercado',25],['Indústria e produção de alimentos',25],['Limpeza comercial',25],['Agro e jardinagem',25],['Hotelaria',20],['Salão de beleza e barbearia',20],['Pet shop',20],['Tarefas de casa',10]];
+const CASA=A.length-1;
 const ar=document.getElementById('ar');ar.innerHTML=A.map((a,i)=>`<option value="${i}">${a[0]} · R$ ${a[1]}/h</option>`).join('');ar.value=3;
 const $=id=>document.getElementById(id),brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
-function calc(){const r=A[+ar.value][1],p=+$('pp').value,h=+$('hd').value,d=+$('dw').value;
-$('ppO').textContent=p;$('hdO').textContent=h+' h';$('dwO').textContent=d;
+const Q=new URLSearchParams(location.search);
+const keep=['utm_source','utm_medium','utm_campaign','ref'].filter(k=>Q.get(k)).map(k=>k+'='+encodeURIComponent(Q.get(k)));
+const MODES={trabalho:{perfil:'sozinho',t:'Quanto você pode receber por mês?',arL:'Área do seu trabalho',hd:'Horas por dia',cta:'Quero me cadastrar'},equipe:{perfil:'equipe',t:'Quanto o seu negócio pode render por mês?',arL:'Área do seu negócio',hd:'Horas por dia, por pessoa',cta:'Cadastrar meu negócio'},casa:{perfil:'sozinho',t:'Quanto você pode receber gravando em casa?',arL:'O que você vai gravar',hd:'Horas por dia',cta:'Quero me cadastrar'}};
+let mode=MODES[Q.get('p')]?Q.get('p'):'trabalho';
+function links(){const m=MODES[mode];document.querySelectorAll('[data-cad]').forEach(a=>{const ps=['perfil='+m.perfil,...(keep.length?keep:['utm_source=site','utm_campaign=autonomos-'+a.dataset.cad])];if(!Q.get('utm_campaign')&&keep.length)ps.push('utm_campaign=autonomos-'+a.dataset.cad);a.href='/cadastro?'+ps.join('&');a.textContent=m.cta});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='/w?b='+a.dataset.wa+(mode==='casa'?'-CASA':mode==='equipe'?'-EQ':'')})}
+function setMode(m,scroll){mode=m;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+const M=MODES[m];$('cTitle').textContent=M.t;$('arL').textContent=M.arL;$('hdL').textContent=M.hd;$('ppW').classList.toggle('hide',m!=='equipe');
+if(m==='casa')ar.value=CASA;else if(+ar.value===CASA)ar.value=3;
+if(m!=='equipe')$('pp').value=1;else if(+$('pp').value<2)$('pp').value=3;
+links();calc();if(scroll)$('calculadora').scrollIntoView({behavior:'smooth'})}
+document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){setMode(b.dataset.m,true);try{gtag&&gtag('event','perfil_escolhido',{perfil:b.dataset.m})}catch(_){}}});
+function calc(){const r=A[+ar.value][1],p=mode==='equipe'?+$('pp').value:1,h=+$('hd').value,d=+$('dw').value;
+$('ppO').textContent=$('pp').value;$('hdO').textContent=h+' h';$('dwO').textContent=d;
 const m=p*h*d*4.33*r;$('rv').textContent=brl(m*.7)+' – '+brl(m).slice(3);
-$('rt').textContent=`${p} ${p>1?'pessoas':'pessoa'} × ${h} h por dia × ${d} dias por semana, a R$ ${r} por hora aprovada.`}
-['ar','pp','hd','dw'].forEach(i=>$(i).addEventListener('input',calc));calc();
+$('rt').textContent=(mode==='equipe'?`${p} ${p>1?'pessoas':'pessoa'} × `:'')+`${h} h por dia × ${d} dias por semana, a R$ ${r} por hora aprovada.`}
+document.querySelectorAll('.ex').forEach(f=>f.addEventListener('click',()=>{const v=f.querySelector('video');v.paused?v.play():v.pause()}));
+['ar','pp','hd','dw'].forEach(i=>$(i).addEventListener('input',calc));setMode(mode,false);if(MODES[Q.get('p')])setTimeout(()=>$('comecar').scrollIntoView(),50);
 }
 </script>
 </body></html>

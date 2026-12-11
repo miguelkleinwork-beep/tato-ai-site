@@ -209,7 +209,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
       <a href="#laboratorios">Laboratórios de IA</a>
       <a href="#setores">Setores</a>
       <a href="#privacidade">Privacidade</a>
-      <a href="/gravar">Quero gravar</a>
+      <a href="/autonomos">Quero gravar</a>
     </nav>
   </div>
   <div class="nav-r">
@@ -229,7 +229,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
         <a class="b b-big b-white" href="#contato" data-perfil="empresa">Sou uma empresa <span class="chev">›</span></a>
         <a class="b b-big b-glass" href="/labs">Sou um laboratório de IA <span class="chev">›</span></a>
       </div>
-      <a class="hero-rec" href="/gravar">Quer ganhar gravando o seu trabalho? <span class="nw"><u>Veja quanto paga</u>&nbsp;›</span></a>
+      <a class="hero-rec" href="/autonomos">Quer ganhar gravando o seu trabalho? <span class="nw"><u>Veja quanto paga</u>&nbsp;›</span></a>
     </div>
     <div class="hero-foot">
       <span class="rec"><i></i><span id="heroLabel">Oficina · 1ª pessoa</span></span>
@@ -293,7 +293,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
   <div class="rail fade" id="rail"></div>
 </section>
 
-<section class="recband" id="gravar"><div class="fade"><span class="tag">Para quem grava</span><h2>Trabalha com as mãos? Grave e receba por Pix.</h2><p>Oficina, obra, cozinha, salão, estoque. Até R$ 40 por hora aprovada, gravando com o seu celular.</p><a class="b b-big b-cash" href="/gravar">Quero gravar <span class="chev">›</span></a><p style="margin-top:16px;font-size:16px"><a href="/autonomos" style="color:inherit">Tem um negócio com equipe? Veja como funciona para autônomos e pequenas empresas ›</a></p></div></section>
+<section class="recband" id="gravar"><div class="fade"><span class="tag">Para quem grava</span><h2>Trabalha com as mãos? Grave e receba por Pix.</h2><p>Oficina, obra, cozinha, salão, estoque, com a sua equipe ou em casa. De R$ 10 a R$ 40 por hora aprovada, gravando com o seu celular.</p><a class="b b-big b-cash" href="/autonomos">Ver quanto posso ganhar <span class="chev">›</span></a><p style="margin-top:16px;font-size:16px;display:flex;gap:18px;flex-wrap:wrap;justify-content:inherit"><a href="/autonomos?p=trabalho" style="color:inherit">No meu trabalho ›</a><a href="/autonomos?p=equipe" style="color:inherit">Com a minha equipe ›</a><a href="/autonomos?p=casa" style="color:inherit">Em casa ›</a></p></div></section>
 <section class="chapter" id="privacidade">
   <div class="stage fade"><div class="stack" data-src="6169088/6169088-sd_640_360_25fps.mp4" data-blur="1"></div></div>
   <div class="fade">
@@ -328,7 +328,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
 
 <footer>
   <a class="logo" href="#top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
-  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios de IA</a><a href="#privacidade">Privacidade</a><a href="/gravar">Ganhe gravando</a><a href="/blog/como-transformar-video-de-cameras-em-receita">Vídeo vira receita</a><a href="/blog/videotelemetria-imagens-da-frota">Frotas</a><a href="/blog">Blog</a><a href="mailto:contato@tatodata.com">Contato</a></nav>
+  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios de IA</a><a href="#privacidade">Privacidade</a><a href="/autonomos">Ganhe gravando</a><a href="/blog/como-transformar-video-de-cameras-em-receita">Vídeo vira receita</a><a href="/blog/videotelemetria-imagens-da-frota">Frotas</a><a href="/blog">Blog</a><a href="mailto:contato@tatodata.com">Contato</a></nav>
   <span>© 2026 TATO · Rio de Janeiro · Vídeos ilustrativos: Pexels</span>
 </footer>
 
@@ -351,7 +351,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
   const hideOnErr=v=>v.addEventListener('error',()=>v.style.display='none');
 
   // ---------- i18n ----------
-  const EN={'Empresas':'Companies','Laboratórios de IA':'AI labs','Setores':'Sectors','Privacidade':'Privacy','Começar':'Get started','Contato':'Contact','Mercado':'Market',
+  const EN={'Oficina, obra, cozinha, salão, estoque, com a sua equipe ou em casa. De R$ 10 a R$ 40 por hora aprovada, gravando com o seu celular.':'Workshops, construction, kitchens, salons, stockrooms, with your team or at home. R$10 to R$40 per approved hour, recording with your phone.','Ver quanto posso ganhar':'See how much I can earn','No meu trabalho ›':'At my job ›','Com a minha equipe ›':'With my team ›','Em casa ›':'At home ›','Veio para ganhar gravando?':'Here to earn by recording?','Veja quanto você pode receber':'See how much you can earn','Empresas':'Companies','Laboratórios de IA':'AI labs','Setores':'Sectors','Privacidade':'Privacy','Começar':'Get started','Contato':'Contact','Mercado':'Market',
   'A próxima geração de IA aprende vendo o mundo real.':'The next generation of AI learns by watching the real world.',
   'Role para ver':'Scroll to explore','Robôs não aprendem com texto.':'Robots don’t learn from text.',
   'Seu vídeo parado vale dinheiro.':'Your idle footage is worth money.',
@@ -507,5 +507,22 @@ document.getElementById('ecM').textContent=brl(m0)+' – '+brl(m1).slice(3);docu
 document.getElementById('ecT').textContent=`Cerca de ${Math.round(hrs).toLocaleString('pt-BR')} horas gravadas por mês, a ${lo===hi?'R$ '+lo:'R$ '+lo+' a R$ '+hi} por hora aprovada.`;
 last=`Calculadora: ${[...on].map(i=>A[i][0]).join(', ')}; ${w.value} pessoas; ${h.value} h por pessoa por semana; estimativa ${document.getElementById('ecM').textContent} por mês.`}
 [w,h].forEach(e=>e.addEventListener('input',u));u();
-document.getElementById('ecGo').addEventListener('click',()=>{const t=document.getElementById('msgTa');if(t&&last&&!t.value.includes('Calculadora:'))t.value=(t.value?t.value+'\n\n':'')+last});})();</script></body>
+document.getElementById('ecGo').addEventListener('click',()=>{const t=document.getElementById('msgTa');if(t&&last&&!t.value.includes('Calculadora:'))t.value=(t.value?t.value+'\n\n':'')+last});})();</script><style>.firstbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:14px;justify-content:space-between;background:#111;color:#fff;border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:620px;margin:0 auto;font:500 16px Barlow,system-ui,sans-serif}
+.firstbar a.go{flex:none;text-decoration:none;color:#111;font-weight:700;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);border-radius:10px;padding:10px 14px}
+.firstbar button{flex:none;background:none;border:0;color:#aaa;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+@media(max-width:520px){.firstbar{font-size:15px;line-height:1.2}.firstbar a.go{padding:10px 12px}}</style>
+<script>(function(){try{
+var Q=new URLSearchParams(location.search),r=(document.referrer||'').toLowerCase(),src=(Q.get('utm_source')||'').toLowerCase();
+var social=/instagram|tiktok|facebook|whatsapp|wa\.me|youtube|t\.co|threads/.test(r)||/instagram|tiktok|facebook|whatsapp|youtube|criador|influ/.test(src)||Q.get('ref');
+var b2b=/linkedin|empresa|lab/.test(src)||Q.get('utm_campaign')&&/empresa|lab|b2b/i.test(Q.get('utm_campaign'));
+var seen=false;try{seen=sessionStorage.getItem('tato_fb')==='1'}catch(_){}
+if(!social||b2b||seen)return;
+var keep=['utm_source','utm_medium','utm_campaign','ref'].filter(function(k){return Q.get(k)}).map(function(k){return k+'='+encodeURIComponent(Q.get(k))});
+if(!Q.get('utm_source'))keep.push('utm_source='+encodeURIComponent((r.match(/instagram|tiktok|facebook|whatsapp|youtube/)||['social'])[0]));
+var d=document.createElement('div');d.className='firstbar';d.setAttribute('role','region');d.setAttribute('aria-label','Ganhe gravando');
+d.innerHTML='<span>Veio para ganhar gravando?</span><a class="go" href="/autonomos?'+keep.join('&')+'">Ver quanto ganho ›</a><button type="button" aria-label="Fechar">×</button>';
+d.querySelector('button').onclick=function(){d.remove();try{sessionStorage.setItem('tato_fb','1')}catch(_){}};
+document.body.appendChild(d);
+}catch(_){}})();</script>
+</body>
 </html>
