@@ -328,7 +328,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
 
 <footer>
   <a class="logo" href="#top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a>
-  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios de IA</a><a href="#privacidade">Privacidade</a><a href="/autonomos">Ganhe gravando</a><a href="/blog/como-transformar-video-de-cameras-em-receita">Vídeo vira receita</a><a href="/blog/videotelemetria-imagens-da-frota">Frotas</a><a href="/blog">Blog</a><a href="mailto:contato@tatodata.com">Contato</a></nav>
+  <nav><a href="#empresas">Empresas</a><a href="#laboratorios">Laboratórios de IA</a><a href="#privacidade">Privacidade</a><a href="/autonomos">Quanto paga</a><a href="/blog/como-transformar-video-de-cameras-em-receita">Vídeo vira receita</a><a href="/blog/videotelemetria-imagens-da-frota">Frotas</a><a href="/blog">Blog</a><a href="mailto:contato@tatodata.com">Contato</a></nav>
   <span>© 2026 TATO · Rio de Janeiro · Vídeos ilustrativos: Pexels</span>
 </footer>
 
@@ -495,7 +495,7 @@ footer nav,nav:not(.links){flex-wrap:wrap}
   });
 })();
 </script>
-<script>(function(){const A=[['Elétrica, encanamento, ar-condicionado',40],['Obra',30],['Oficina mecânica',30],['Restaurante e cozinha',25],['Marcenaria',25],['Agro e jardinagem',25],['Varejo e supermercado',25],['Indústria',25],['Armazém e logística',25],['Limpeza comercial',25],['Indústria de alimentos',25],['Eventos',25],['Hotelaria',20],['Salão de beleza',20],['Pet shop',20]];const box=document.getElementById('ecA');if(!box)return;const on=new Set([3]);
+<script>(function(){const A=[['Elétrica, encanamento, ar-condicionado',40],['Obra',20],['Oficina mecânica',20],['Restaurante e cozinha',20],['Marcenaria',20],['Agro e jardinagem',20],['Varejo e supermercado',20],['Indústria',20],['Armazém e logística',20],['Limpeza comercial',20],['Indústria de alimentos',20],['Eventos',20],['Hotelaria',20],['Salão de beleza',20],['Pet shop',20]];const box=document.getElementById('ecA');if(!box)return;const on=new Set([3]);
 const brl=n=>n>=1e6?'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e4?'R$ '+(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':'R$ '+Math.round(n).toLocaleString('pt-BR');
 box.innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${on.has(i)}">${a[0]}</button>`).join('');
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on.clear();on.add(i);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));u()};
