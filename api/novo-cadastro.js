@@ -23,6 +23,8 @@ module.exports = async (req, res) => {
   const table = body.table || 'cadastros';
 
   const linhas = [
+    ['Perfil', r.perfil === 'equipe' ? 'Negócio com até 20 pessoas' : (r.perfil === 'sozinho' ? 'Grava sozinho(a)' : r.perfil)],
+    ['Negócio', r.negocio_nome ? `${r.negocio_nome}${r.equipe_tamanho ? ` · ${r.equipe_tamanho} pessoas` : ''}` : ''],
     ['Nome', r.nome],
     ['E-mail', r.email],
     ['WhatsApp', r.whatsapp],
