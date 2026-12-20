@@ -1,4 +1,25 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/w", "destination": "/api/w" }]
+  "rewrites": [
+    {
+      "source": "/w",
+      "destination": "/api/w"
+    }
+  ],
+  "functions": {
+    "api/adm.js": {
+      "includeFiles": "api/_adm.enc"
+    }
+  },
+  "headers": [
+    {
+      "source": "/adm/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }
