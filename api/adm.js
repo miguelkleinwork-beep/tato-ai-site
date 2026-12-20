@@ -27,7 +27,15 @@ module.exports = async (req, res) => {
   if (!keyB) { res.statusCode = 503; return res.end(JSON.stringify({ erro: 'Falta ADM_KEY na Vercel.' })); }
   const key = Buffer.from(keyB, 'base64');
   // Sem ADM_PASS, a Central fica aberta (escolha do Miguel até ele criar a senha).
-  if (!pass) { res.setHeader('Content-Type', 'application/json; charset=utf-8'); return res.end(JSON.stringify({ token: null, aberta: true, dados: JSON.parse(decrypt(key)) })); }
+  if (!pass) {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    const d = JSON.parse(decrypt(key));
+    if (req.query && req.query.w) {   // resumo para o widget do iPhone
+      const comigo = d.pend.filter(p => p.status !== 'Feito' && /Miguel/.test(p.quem || '')).map(p => ({ item: p.item, quando: p.quando || null }));
+      return res.end(JSON.stringify({ atualizado: d.atualizado, meta: d.meta, horas: d.horas || 0, prazos: d.prazos.map(([data, titulo]) => ({ data, titulo })), comigo }));
+    }
+    return res.end(JSON.stringify({ token: null, aberta: true, dados: d }));
+  }
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   body = body || {};
