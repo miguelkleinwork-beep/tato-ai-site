@@ -145,7 +145,6 @@ async function load(body){const s=JSON.parse(localStorage.getItem(K)||'null');
   localStorage.setItem(K,JSON.stringify({token:j.token,dados:j.dados}));return j.dados;}
 async function boot(){const s=JSON.parse(localStorage.getItem(K)||'null');
   if(s&&s.dados){D=s.dados;$('login').hidden=true;render();}
-  if(!s){return;}
   try{D=await load();$('login').hidden=true;render();}catch(e){if(e.status===401){localStorage.removeItem(K);$('login').hidden=false;}else if(D){D._off=true;render();}}}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('le').textContent='';try{D=await load({senha:$('pw').value});$('pw').value='';$('login').hidden=true;render();}catch(err){$('le').textContent=err.message;}});
 boot();

@@ -24,8 +24,10 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
   const pass = process.env.ADM_PASS, keyB = process.env.ADM_KEY;
-  if (!pass || !keyB) { res.statusCode = 503; return res.end(JSON.stringify({ erro: 'A senha ainda não foi criada na Vercel (ADM_PASS).' })); }
+  if (!keyB) { res.statusCode = 503; return res.end(JSON.stringify({ erro: 'Falta ADM_KEY na Vercel.' })); }
   const key = Buffer.from(keyB, 'base64');
+  // Sem ADM_PASS, a Central fica aberta (escolha do Miguel até ele criar a senha).
+  if (!pass) { res.setHeader('Content-Type', 'application/json; charset=utf-8'); return res.end(JSON.stringify({ token: null, aberta: true, dados: JSON.parse(decrypt(key)) })); }
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   body = body || {};
