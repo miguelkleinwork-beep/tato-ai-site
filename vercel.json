@@ -21,5 +21,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/central",
+      "destination": "/adm/",
+      "permanent": false
+    },
+    {
+      "source": "/central/",
+      "destination": "/adm/",
+      "permanent": false
+    },
+    {
+      "source": "/central/index.html",
+      "destination": "/adm/",
+      "permanent": false
+    }
   ]
 }

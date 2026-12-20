@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-20",
  "account": "@tatodata.ai",
  "pieces": {
   "C1": {
@@ -19,7 +19,7 @@
     "m/C1-02.jpg",
     "m/C1-03.jpg"
    ],
-   "caption": "Do cadastro ao Pix em 4 passos 📲\n\n1. Cadastre-se e conte o que você faz\n2. Prenda o celular na testa\n3. Grave a tarefa pelo app\n4. Receba por Pix\n\nSem entrevista e sem taxa. Pagamento em até 10 dias úteis depois de aprovado.\n\nCadastro: tatodata.com/gravar"
+   "caption": "Do cadastro ao Pix em 4 passos 📲\n\n1. Cadastre-se e conte o que você faz\n2. Prenda o celular na testa\n3. Grave a tarefa pelo app\n4. Receba por Pix\n\nSem entrevista e sem taxa. Pagamento em até 7 dias úteis depois de aprovado.\n\nCadastro: tatodata.com/gravar"
   },
   "C2": {
    "id": "C2",
@@ -211,7 +211,7 @@
     "m/C11-02.jpg",
     "m/C11-03.jpg"
    ],
-   "caption": "Aceita meu celular? E outras respostas 💬\n\n• Android ou iPhone dos últimos anos\n• Não precisa de experiência\n• De R$ 10 a R$ 40 por hora aprovada\n• Pagamento em até 10 dias úteis\n• Pode gravar no trabalho, com autorização\n• Não tem taxa\n\nFicou alguma dúvida? Manda nos comentários.\n\nCadastro: tatodata.com/gravar"
+   "caption": "Aceita meu celular? E outras respostas 💬\n\n• Android ou iPhone dos últimos anos\n• Não precisa de experiência\n• De R$ 10 a R$ 40 por hora aprovada\n• Pagamento em até 7 dias úteis\n• Pode gravar no trabalho, com autorização\n• Não tem taxa\n\nFicou alguma dúvida? Manda nos comentários.\n\nCadastro: tatodata.com/gravar"
   },
   "C12": {
    "id": "C12",
@@ -242,9 +242,9 @@
     "Instagram",
     "Facebook"
    ],
-   "status": "pronta",
+   "status": "pausada",
    "kind": "Carrossel",
-   "note": "Pronto no visual Aurora suave, com fotos reais. Legenda pronta.",
+   "note": "Pausada: gravação em casa não está aceita agora.",
    "slides": [
     "m/C13-01.jpg",
     "m/C13-02.jpg",
@@ -320,7 +320,7 @@
    "status": "pronta",
    "kind": "Reel",
    "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
-   "caption": "Troquei pneu e ganhei por isso 🛞\n\nCelular na testa, mãos à vista, R$ 30 por hora aprovada de oficina. Pagamento em até 10 dias úteis.\nComenta GRAVAR.",
+   "caption": "Troquei pneu e ganhei por isso 🛞\n\nCelular na testa, mãos à vista, R$ 30 por hora aprovada de oficina. Pagamento em até 7 dias úteis.\nComenta GRAVAR.",
    "video": "v/R3.mp4",
    "poster": "v/R3-cover.jpg"
   },
@@ -389,7 +389,7 @@
    "status": "pronta",
    "kind": "Reel",
    "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
-   "caption": "Quanto vale 1 hora de obra filmada? 🔨\n\nR$ 30 por hora aprovada, com pagamento em até 10 dias úteis.\nComenta GRAVAR.",
+   "caption": "Quanto vale 1 hora de obra filmada? 🔨\n\nR$ 30 por hora aprovada, com pagamento em até 7 dias úteis.\nComenta GRAVAR.",
    "video": "v/R7.mp4",
    "poster": "v/R7-cover.jpg"
   },
@@ -404,9 +404,9 @@
     "YouTube Shorts",
     "Facebook"
    ],
-   "status": "pronta",
+   "status": "pausada",
    "kind": "Reel",
-   "note": "Pronto no visual Aurora suave, com vídeos reais (sem áudio: adicionar música em alta no Instagram). Legenda pronta.",
+   "note": "Pausada: gravação em casa não está aceita agora.",
    "caption": "Qual tarefa de casa paga mais? 🏠\n\nPassar roupa, dobrar roupa e cozinhar contam. A partir de R$ 10 por hora aprovada.\nComenta GRAVAR.",
    "video": "v/R8.mp4",
    "poster": "v/R8-cover.jpg"
@@ -519,7 +519,7 @@
     "m/C15-01.jpg",
     "m/C15-02.jpg"
    ],
-   "caption": "Quanto paga cada área? 🛠️\n\nNa TATO o valor é por hora aprovada e aparece no app antes de você gravar:\n• Elétrica e refrigeração: R$ 40\n• Obra e oficina: R$ 30\n• Cozinha e estoque: R$ 25\n• Tarefas de casa: a partir de R$ 10\n\nPagamento em até 10 dias úteis depois de aprovado.\nCadastro: tatodata.com/gravar"
+   "caption": "Quanto paga cada área? 🛠️\n\nNa TATO o valor é por hora aprovada e aparece no app antes de você gravar:\n• Elétrica e refrigeração: R$ 40\n• Obra e oficina: R$ 30\n• Cozinha e estoque: R$ 25\n• Tarefas de casa: a partir de R$ 10\n\nPagamento em até 7 dias úteis depois de aprovado.\nCadastro: tatodata.com/gravar"
   },
   "C16": {
    "id": "C16",
@@ -573,7 +573,7 @@
     "m/C18-01.jpg",
     "m/C18-02.jpg"
    ],
-   "caption": "O que acontece com o seu vídeo depois que você envia?\n\nUma pessoa revisa em até 3 dias úteis e ele pode ser:\n✔️ Aprovado: as horas entram no saldo\n✂️ Cortado: só o trecho ruim sai, o resto é pago\n✖️ Recusado: a gente diz o motivo\n\nPagamento em até 10 dias úteis depois de aprovado. tatodata.com/gravar"
+   "caption": "O que acontece com o seu vídeo depois que você envia?\n\nUma pessoa revisa em até 3 dias úteis e ele pode ser:\n✔️ Aprovado: as horas entram no saldo\n✂️ Cortado: só o trecho ruim sai, o resto é pago\n✖️ Recusado: a gente diz o motivo\n\nPagamento em até 7 dias úteis depois de aprovado. tatodata.com/gravar"
   },
   "C19": {
    "id": "C19",
@@ -591,7 +591,7 @@
     "m/C19-01.jpg",
     "m/C19-02.jpg"
    ],
-   "caption": "Trabalho de oficina, pago por hora 🛠️\n\nOficina mecânica e obra: R$ 30. Elétrica: R$ 40. Por hora aprovada, com pagamento em até 10 dias úteis.\n\nCadastro: tatodata.com/gravar"
+   "caption": "Trabalho de oficina, pago por hora 🛠️\n\nOficina mecânica e obra: R$ 30. Elétrica: R$ 40. Por hora aprovada, com pagamento em até 7 dias úteis.\n\nCadastro: tatodata.com/gravar"
   },
   "C20": {
    "id": "C20",
@@ -618,7 +618,7 @@
    "dow": "seg",
    "time": "07:30",
    "piece": "C15",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -626,7 +626,7 @@
    "dow": "seg",
    "time": "12:15",
    "piece": "R1",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -634,7 +634,7 @@
    "dow": "seg",
    "time": "19:30",
    "piece": "C2",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -642,7 +642,7 @@
    "dow": "ter",
    "time": "07:30",
    "piece": "C17",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -650,7 +650,7 @@
    "dow": "ter",
    "time": "12:15",
    "piece": "R2",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -658,7 +658,7 @@
    "dow": "ter",
    "time": "19:30",
    "piece": "R4",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -666,7 +666,7 @@
    "dow": "qua",
    "time": "07:30",
    "piece": "C18",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -674,7 +674,7 @@
    "dow": "qua",
    "time": "12:15",
    "piece": "R3",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -682,7 +682,7 @@
    "dow": "qua",
    "time": "19:30",
    "piece": "C4",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -690,7 +690,7 @@
    "dow": "qui",
    "time": "07:30",
    "piece": "C9",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -698,7 +698,7 @@
    "dow": "qui",
    "time": "12:15",
    "piece": "C1",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -706,7 +706,7 @@
    "dow": "qui",
    "time": "19:30",
    "piece": "C6",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -714,7 +714,7 @@
    "dow": "sex",
    "time": "07:30",
    "piece": "C7",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -722,7 +722,7 @@
    "dow": "sex",
    "time": "12:15",
    "piece": "R6",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -730,7 +730,7 @@
    "dow": "sex",
    "time": "19:30",
    "piece": "R13",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -738,7 +738,7 @@
    "dow": "sáb",
    "time": "07:30",
    "piece": "C13",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -746,7 +746,7 @@
    "dow": "sáb",
    "time": "12:15",
    "piece": "R7",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -754,7 +754,7 @@
    "dow": "sáb",
    "time": "19:30",
    "piece": "C8",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -762,7 +762,7 @@
    "dow": "dom",
    "time": "07:30",
    "piece": "C10",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -770,7 +770,7 @@
    "dow": "dom",
    "time": "12:15",
    "piece": "R8",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -778,7 +778,7 @@
    "dow": "dom",
    "time": "19:30",
    "piece": "C11",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -786,7 +786,7 @@
    "dow": "seg",
    "time": "07:30",
    "piece": "C14",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -794,7 +794,7 @@
    "dow": "seg",
    "time": "12:15",
    "piece": "R9",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -802,7 +802,7 @@
    "dow": "seg",
    "time": "19:30",
    "piece": "C16",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -810,7 +810,7 @@
    "dow": "ter",
    "time": "07:30",
    "piece": "C12",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -818,7 +818,7 @@
    "dow": "ter",
    "time": "12:15",
    "piece": "R10",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -826,7 +826,7 @@
    "dow": "ter",
    "time": "19:30",
    "piece": "C19",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -834,7 +834,7 @@
    "dow": "qua",
    "time": "07:30",
    "piece": "C3",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -842,7 +842,7 @@
    "dow": "qua",
    "time": "12:15",
    "piece": "R11",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -850,7 +850,7 @@
    "dow": "qua",
    "time": "19:30",
    "piece": "C20",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -858,7 +858,7 @@
    "dow": "qui",
    "time": "07:30",
    "piece": "C5",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   },
   {
@@ -866,8 +866,146 @@
    "dow": "qui",
    "time": "12:15",
    "piece": "R12",
-   "state": "agendado",
+   "state": "conferir",
    "link": ""
   }
- ]
+ ],
+ "semana": {
+  "titulo": "Semana de 21 a 27/12",
+  "foco": "Fechar as primeiras empresas no Rio antes do início em 28/12",
+  "slots": [
+   {
+    "date": "2026-12-21",
+    "dow": "seg",
+    "time": "18:30",
+    "piece": "R13",
+    "nets": [
+     "Instagram",
+     "Facebook",
+     "TikTok"
+    ],
+    "state": "planejado",
+    "why": "Abre a semana falando com dono de empresa: o foco agora é fechar locais.",
+    "link": ""
+   },
+   {
+    "date": "2026-12-22",
+    "dow": "ter",
+    "time": "07:30",
+    "piece": "C20",
+    "nets": [
+     "Instagram",
+     "Facebook"
+    ],
+    "state": "planejado",
+    "why": "Carrossel salvável para empresas; chama para o link da bio.",
+    "link": ""
+   },
+   {
+    "date": "2026-12-23",
+    "dow": "qua",
+    "time": "18:30",
+    "piece": "R10",
+    "nets": [
+     "Instagram",
+     "Facebook",
+     "TikTok",
+     "YouTube Shorts"
+    ],
+    "state": "planejado",
+    "why": "Reel de alcance que explica o porquê em 15 s.",
+    "link": ""
+   },
+   {
+    "date": "2026-12-26",
+    "dow": "sáb",
+    "time": "10:00",
+    "piece": "R3",
+    "nets": [
+     "Instagram",
+     "TikTok",
+     "YouTube Shorts"
+    ],
+    "state": "planejado",
+    "why": "POV de oficina: o setor que mais visitamos.",
+    "link": ""
+   },
+   {
+    "date": "2026-12-27",
+    "dow": "dom",
+    "time": "18:00",
+    "piece": "C3",
+    "nets": [
+     "Instagram",
+     "Facebook"
+    ],
+    "state": "planejado",
+    "why": "Véspera do início: \"sua empresa pode ganhar com o que já faz\".",
+    "link": ""
+   }
+  ],
+  "stories": [
+   [
+    "seg 21",
+    "Enquete: \"Sua equipe trabalha em pé com as mãos?\" Sim / Às vezes"
+   ],
+   [
+    "ter 22",
+    "Bastidor da visita de rua (foto do suporte na mão, sem rosto) + \"Responde EMPRESA\""
+   ],
+   [
+    "qua 23",
+    "Caixa de perguntas: \"O que você quer saber antes de topar?\""
+   ],
+   [
+    "qui 24",
+    "Feliz Natal da TATO (1 story simples, sem pedir nada)"
+   ],
+   [
+    "sáb 26",
+    "Repost do Reel de oficina + link"
+   ],
+   [
+    "dom 27",
+    "Contagem: \"Começamos a gravar com as primeiras empresas amanhã\""
+   ]
+  ],
+  "linkedin": [
+   {
+    "dia": "seg 21, 8h30",
+    "titulo": "Post 1: por que estou batendo de porta em porta",
+    "texto": "Esta semana vou estar na rua, visitando oficinas, lavanderias e cozinhas do Rio.\n\nO motivo: a próxima geração de robôs aprende vendo gente de verdade trabalhar com as mãos. E quem tem esse conhecimento são as equipes de operação, não os laboratórios.\n\nNa TATO, a gente conecta essas empresas a quem treina IA. A equipe grava o que já faz com o celular preso na cabeça, rostos e telas são borrados, e a empresa ganha uma receita nova sem investimento.\n\nEstamos fechando as primeiras empresas no Rio para começar em 28/12. Se você tem uma operação com gente trabalhando em pé (oficina, cozinha, lavanderia, manutenção, estoque), me chama aqui."
+   },
+   {
+    "dia": "qua 23, 8h30",
+    "titulo": "Post 2: o que ouvi nas primeiras visitas",
+    "texto": "3 coisas que ouvi nas primeiras conversas com donos de empresa sobre gravar trabalho manual:\n\n1. Ver o suporte na mão explica mais que qualquer slide.\n2. A pergunta número 1 é privacidade. A resposta: rosto e tela borrados, e só a tarefa aparece.\n3. Quem decide de verdade é quem vai gravar. Por isso a gente sugere que parte do valor por hora vá para a equipe.\n\nSe você é dono ou gestor de operação no Rio e quer entender como funciona, comenta \"quero\" que eu te mando."
+   }
+  ],
+  "metas": [
+   [
+    "Alcance",
+    "Reels de empresa: 1.000+ contas alcançadas cada"
+   ],
+   [
+    "Conversa",
+    "5 DMs ou comentários de empresa na semana"
+   ],
+   [
+    "Lead",
+    "2 empresas no app de campo vindas das redes"
+   ],
+   [
+    "LinkedIn",
+    "2 posts e 20 convites para donos e gestores no Rio"
+   ]
+  ],
+  "regras": [
+   "Foco da semana: empresas no Rio (locais), não quem grava em casa.",
+   "Nunca citar o comprador nem valores do contrato; dizer \"empresas de IA\".",
+   "Nunca falar em \"piloto\".",
+   "Responder todo comentário em até 2 horas; empresa vai para o app de campo.",
+   "Pix em até 7 dias úteis (valor igual ao site)."
+  ]
+ }
 }

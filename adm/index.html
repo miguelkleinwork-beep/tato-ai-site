@@ -81,7 +81,7 @@ nav button svg{width:22px;height:22px}nav button[aria-selected="true"]{color:var
 <script>
 const WM='<svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg>';
 const SV=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const TABS=[['hoje','Hoje','<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'],['tarefas','Pendências','<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'],['memories','Memories','<path d="M4 19V5h16v14Z"/><path d="M8 9h8M8 13h5"/>'],['dinheiro','Dinheiro','<path d="M3 7h18v12H3z"/><circle cx="12" cy="13" r="3"/>'],['contatos','Contatos','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/>'],['empresa','Empresa','<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/>']];
+const TABS=[['hoje','Hoje','<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'],['tarefas','Pendências','<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'],['marketing','Marketing','<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M16 8a5 5 0 0 1 0 8"/>'],['memories','Memories','<path d="M4 19V5h16v14Z"/><path d="M8 9h8M8 13h5"/>'],['empresa','Empresa','<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/>'],['contatos','Contatos','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/>']];
 const K='tato_adm';let D=null,TAB='hoje',ST={st:'abertas',q:'',cat:''};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -129,11 +129,35 @@ function renderList(){const el=$('clist');if(!el)return;const q=ST.q.toLowerCase
       return '<details class="it" style="display:block"><summary><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div style="min-width:0"><div class="t">'+esc(r.empresa)+'</div><div class="d">'+esc([r.pessoa,r.setor||r.cat].filter(Boolean).join(' · '))+'</div></div>'+supTag(r.status)+'</div></summary><dl style="margin-top:10px">'+
       [['Próximo passo',r.prox],['Cargo',r.cargo],['Canal',r.canal],['Local',r.local],['Último contato',r.ult?dm(r.ult)+'/'+r.ult.slice(2,4):''],['Notas',r.obs]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><div class="row" style="margin-top:8px">'+(mail?'<a class="btn" href="mailto:'+esc(ct)+'">E-mail</a>':'')+(tel?'<a class="btn" href="tel:'+esc(ct.replace(/[^\d+]/g,''))+'">Ligar</a>':'')+(r.link&&/^https?:/.test(r.link)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(r.link)+'">Perfil</a>':'')+(!mail&&!tel&&ct?'<span class="sm mute">'+esc(ct)+'</span>':'')+'</div></details>';}).join('')+(s.length>120?'<p class="sm mute">Mostrando 120. Use a busca.</p>':'')+'</div>';}
   el.innerHTML=out||'<p class="mute">Nada encontrado.</p>';}
-V.empresa=()=>head('Empresa','Dados, documentos e ferramentas.')+
+
+const MK={sel:null,ver:'semana'};
+function pecaOf(id){return (D.mkt.pecas||[]).find(p=>p.id===id);}
+function thumb(p,w){const src=p.poster||(p.slides||[])[0];return src?'<img src="'+esc(src)+'" alt="" loading="lazy" style="width:'+w+'px;height:'+Math.round(w*1.25)+'px;object-fit:cover;border-radius:10px;background:var(--sunk);flex:none">':'<div style="width:'+w+'px;height:'+Math.round(w*1.25)+'px;border-radius:10px;background:var(--sunk);flex:none"></div>';}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);const b=document.getElementById('copied');if(b){b.textContent='Copiado';setTimeout(()=>b.textContent='',1500);}}
+V.marketing=()=>{const m=D.mkt,w=m.semana;
+  if(MK.sel){const p=pecaOf(MK.sel);if(p){window.__cap=p.caption||'';return head(esc(p.title),esc(p.kind)+' · '+esc((p.nets||[]).join(', ')))+
+    '<button class="btn" onclick="MK.sel=null;render()">‹ Voltar</button>'+
+    (p.video?'<video src="'+esc(p.video)+'" poster="'+esc(p.poster||'')+'" controls playsinline style="width:100%;max-height:70vh;border-radius:16px;background:#000"></video>':'')+
+    ((p.slides||[]).length?'<div class="chips" style="gap:10px">'+p.slides.map(x=>'<img src="'+esc(x)+'" alt="" style="height:360px;border-radius:12px;flex:none">').join('')+'</div>':'')+
+    '<div class="card"><h3>Legenda</h3><p style="margin:0;white-space:pre-wrap">'+esc(p.caption||'—')+'</p><div class="row"><button class="btn pri" onclick="copyTxt(window.__cap)">Copiar legenda</button>'+(p.video?'<a class="btn" href="'+esc(p.video)+'" download>Baixar vídeo</a>':'')+'<span class="sm mute" id="copied"></span></div></div>'+
+    (p.note?'<p class="sm mute">'+esc(p.note)+'</p>':'');}}
+  const tabs=[['semana','Esta semana'],['pecas','Peças'],['linkedin','LinkedIn']];
+  let h=head('Marketing',esc(w.foco))+'<div class="chips">'+tabs.map(([k,l])=>'<button class="chip" aria-pressed="'+(MK.ver===k)+'" onclick="MK.ver=\''+k+'\';render()">'+l+'</button>').join('')+'</div>';
+  if(MK.ver==='semana'){
+    h+='<div class="card au"><h3>'+esc(w.titulo)+': feed</h3>'+w.slots.map(s=>{const p=pecaOf(s.piece)||{};return '<div class="it" onclick="MK.sel=\''+s.piece+'\';render()" style="cursor:pointer">'+thumb(p,56)+'<div style="flex:1;min-width:0"><div class="t">'+esc(s.dow)+' '+dm(s.date)+' · '+esc(s.time)+'</div><div>'+esc(p.title||s.piece)+'</div><div class="d">'+esc(s.why)+'</div><div class="row" style="margin-top:6px"><span class="tag">'+esc(p.kind||'')+'</span><span class="tag">'+esc(s.nets.join(', '))+'</span></div></div></div>';}).join('')+'</div>'+
+    '<div class="card"><h3>Stories</h3>'+w.stories.map(([d,t])=>'<div class="it"><span class="when">'+esc(d)+'</span><div>'+esc(t)+'</div></div>').join('')+'</div>'+
+    '<div class="card"><h3>Metas da semana</h3><dl>'+w.metas.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></div>'+
+    '<div class="card"><h3>Regras</h3>'+w.regras.map(r=>'<div class="it"><div>'+esc(r)+'</div></div>').join('')+'</div>';}
+  else if(MK.ver==='pecas'){const ord={pronta:0,gravacao:1,pausada:2};const ps=[...m.pecas].sort((a,b)=>(ord[a.status]??1)-(ord[b.status]??1));
+    h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'+ps.map(p=>'<button onclick="MK.sel=\''+p.id+'\';render();document.getElementById(\'main\').scrollTop=0" style="text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px">'+thumb(p,132).replace('width:132px','width:100%')+'<b style="font-size:13.5px;line-height:1.25">'+esc(p.title)+'</b><span class="row"><span class="tag">'+esc(p.kind)+'</span><span class="tag '+(p.status==='pronta'?'ok':p.status==='pausada'?'bad':'wait')+'">'+esc(p.status)+'</span></span></button>').join('')+'</div>';}
+  else{h+=w.linkedin.map((l,i)=>'<div class="card"><h3>'+esc(l.dia)+'</h3><b>'+esc(l.titulo)+'</b><p style="margin:0;white-space:pre-wrap">'+esc(l.texto)+'</p><div class="row"><button class="btn pri" onclick="copyTxt(D.mkt.semana.linkedin['+i+'].texto)">Copiar texto</button><a class="btn" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Abrir LinkedIn</a><span class="sm mute" id="copied"></span></div></div>').join('')+'<p class="sm mute">Saem do seu perfil pessoal: revise antes de postar.</p>';}
+  return h;};
+V.empresa=()=>head('Empresa','Dinheiro, dados e documentos.')+V.dinheiro().replace(/<h1>Dinheiro<\/h1><p class="sub">[^<]*<\/p>/,'')+head2('Dados e documentos')+
   '<div class="card au"><h3>Dados da TATO</h3><dl>'+D.empresa.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><button class="btn" onclick="copyCo()">Copiar razão social e CNPJ</button></div>'+
   '<div class="card"><h3>Documentos</h3>'+D.docs.map(d=>'<div class="it"><div style="flex:1"><div class="t">'+esc(d[0])+'</div><div class="d">'+esc(d[1])+'</div></div>'+(d[2]?'<a class="btn" target="_blank" rel="noopener" href="'+esc(d[2])+'">Abrir</a>':'')+'</div>').join('')+'</div>'+
   '<div class="card"><h3>Ferramentas</h3>'+D.links.map(l=>'<div class="it"><div class="t" style="flex:1">'+esc(l[0])+'</div><a class="btn" target="_blank" rel="noopener" href="'+esc(l[1])+'">Abrir</a></div>').join('')+'</div>'+
   '<div class="card"><h3>Sessão</h3><button class="btn" onclick="sair()">Sair deste aparelho</button></div>';
+function head2(t){return '<h3 style="margin:10px 2px 0">'+t+'</h3>';}
 function copyCo(){const t='TATO DATA TECNOLOGIA LTDA · CNPJ 70.627.283/0001-81';navigator.clipboard&&navigator.clipboard.writeText(t);}
 function sair(){localStorage.removeItem(K);location.reload();}
 function go(t){TAB=t;render();$('main').scrollTop=0;}
