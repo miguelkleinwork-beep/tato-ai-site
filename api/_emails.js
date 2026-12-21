@@ -130,7 +130,7 @@ const ETAPAS = {
   },
 };
 
-const LOGO = SITE + '/email/logo.png';
+const LOGO = SITE + '/email/logo.gif';
 
 function html(e) {
   const passos = e.passos ? `<tr><td style="padding:8px 40px 4px">${e.passos.map((p, i) => {
@@ -142,8 +142,7 @@ function html(e) {
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(e.assunto)}</title></head>
 <body style="margin:0;background:#f1f1ee"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f1ee"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fbfbf9;border-radius:16px;overflow:hidden">
-<tr><td style="padding:32px 40px 0"><img src="${LOGO}" width="96" height="26" alt="TATO" style="display:block"></td></tr>
-<tr><td style="padding:20px 40px 0"><div style="height:6px;border-radius:3px;background:#b4bcff;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff)"></div></td></tr>
+<tr><td style="padding:30px 40px 0"><img src="${LOGO}" width="120" height="40" alt="TATO" style="display:block;border:0"></td></tr>
 <tr><td style="padding:28px 40px 8px;font:600 26px/1.2 Arial,sans-serif;color:#0a0a0a">${esc(e.titulo)}</td></tr>
 ${e.paragrafos.map(p => `<tr><td style="padding:8px 40px;font:16px/1.55 Arial,sans-serif;color:#3a3a36">${esc(p)}</td></tr>`).join('')}
 ${passos}
