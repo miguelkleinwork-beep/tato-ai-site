@@ -9,6 +9,7 @@
 //   CALLMEBOT_PHONE     número do Miguel com DDI, ex.: +5521999999999
 //   CALLMEBOT_APIKEY    chave recebida do CallMeBot
 const nodemailer = require('nodemailer');
+const { montar } = require('./_emails');
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const list = v => (Array.isArray(v) ? v.join(', ') : v || '—');
@@ -48,7 +49,7 @@ module.exports = async (req, res) => {
     .map(([k, v]) => `<tr><td style="color:#666">${esc(k)}</td><td>${esc(v)}</td></tr>`)
     .join('')}</table><p style="color:#888;font-size:12px">Tabela: ${esc(table)}</p>`;
 
-  const out = { email: null, whatsapp: null };
+  const out = { email: null, whatsapp: null, boas_vindas: null };
 
   try {
     if (process.env.ZOHO_SMTP_USER && process.env.ZOHO_SMTP_PASS) {
@@ -65,6 +66,25 @@ module.exports = async (req, res) => {
       out.email = 'ok';
     } else out.email = 'sem credenciais';
   } catch (e) { out.email = 'erro: ' + e.message; }
+
+  // E-mail de boas-vindas para quem se cadastrou (só no cadastro novo)
+  try {
+    const novo = !body.type || body.type === 'INSERT';
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(r.email || ''));
+    if (novo && ok && process.env.ZOHO_SMTP_USER && process.env.ZOHO_SMTP_PASS && process.env.ONBOARDING_OFF !== '1') {
+      const m = montar('boas_vindas', r);
+      const t = nodemailer.createTransport({
+        host: 'smtp.zoho.com', port: 465, secure: true,
+        auth: { user: process.env.ZOHO_SMTP_USER, pass: process.env.ZOHO_SMTP_PASS },
+      });
+      await t.sendMail({
+        from: `TATO <${process.env.ZOHO_SMTP_USER}>`,
+        to: r.email, replyTo: process.env.ZOHO_SMTP_USER,
+        subject: m.assunto, text: m.texto, html: m.html,
+      });
+      out.boas_vindas = 'ok';
+    } else out.boas_vindas = novo ? (ok ? 'desligado' : 'sem e-mail') : 'não é cadastro novo';
+  } catch (e) { out.boas_vindas = 'erro: ' + e.message; }
 
   try {
     if (process.env.CALLMEBOT_PHONE && process.env.CALLMEBOT_APIKEY) {
