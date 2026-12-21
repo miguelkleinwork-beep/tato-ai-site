@@ -114,7 +114,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 </fieldset>
 
 <fieldset><legend>Como conheceu a TATO?</legend>
-<div class="chips" data-one="como_conheceu"><button type="button" data-v="Instagram">Instagram</button><button type="button" data-v="TikTok">TikTok</button><button type="button" data-v="YouTube">YouTube</button><button type="button" data-v="LinkedIn">LinkedIn</button><button type="button" data-v="Grupo de WhatsApp">Grupo de WhatsApp</button><button type="button" data-v="Criador de conteúdo">Criador de conteúdo</button><button type="button" data-v="Indicação">Indicação de alguém</button><button type="button" data-v="Google">Google</button><button type="button" data-v="Outro">Outro</button></div>
+<div class="chips" data-one="como_conheceu"><button type="button" data-v="Instagram">Instagram</button><button type="button" data-v="TikTok">TikTok</button><button type="button" data-v="YouTube">YouTube</button><button type="button" data-v="LinkedIn">LinkedIn</button><button type="button" data-v="Grupo de WhatsApp">Grupo de WhatsApp</button><button type="button" data-v="Criador de conteúdo">Criador de conteúdo</button><button type="button" data-v="Indicação">Indicação de alguém</button><button type="button" data-v="Google">Google</button><button type="button" data-v="Facebook">Facebook</button><button type="button" data-v="ChatGPT ou outra IA">ChatGPT ou outra IA</button><button type="button" data-v="TV ou notícia">TV ou notícia</button><button type="button" data-v="Outro">Outro lugar</button></div>
 <label class="f" id="cqWrap" style="margin-top:12px;display:none"><span id="cqLb">Qual?</span><input type="text" name="como_conheceu_detalhe" maxlength="120"></label>
 <label class="f" style="margin-top:12px">Código de indicação <small style="font-weight:400;color:var(--mut)">(se tiver)</small><input type="text" name="codigo_indicacao" maxlength="40"></label>
 </fieldset>
@@ -163,7 +163,7 @@ function setPerfil(p){perfil=p;const biz=p==='equipe'||p==='empresa';document.bo
 document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)setPerfil(b.dataset.p)});
 document.getElementById('chgB').onclick=()=>{pfBox.hidden=false;f.hidden=true;chg.hidden=true};
 const eqN=document.getElementById('eqN');eqN.addEventListener('input',()=>document.getElementById('eqO').textContent=eqN.value+(perfil==='empresa'&&+eqN.value>=500?'+':''));
-const U=new URLSearchParams(location.search);if(PF[U.get('perfil')])setPerfil(U.get('perfil'));const ref=U.get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
+const U=new URLSearchParams(location.search);try{const LU=JSON.parse(localStorage.getItem('tato_utm')||'{}');if(U.get('utm_source'))localStorage.setItem('tato_utm',JSON.stringify({utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign')}));else['utm_source','utm_medium','utm_campaign'].forEach(k=>{if(LU[k])U.set(k,LU[k])})}catch(e){}if(PF[U.get('perfil')])setPerfil(U.get('perfil'));const ref=U.get('ref');if(ref)$('[name=codigo_indicacao]').value=ref.slice(0,40);
 f.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
 const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();
 if(g('nome').length<2)return err.textContent='Escreva seu nome.';
@@ -171,7 +171,7 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email')))return err.textContent='Confir
 if(g('whatsapp').replace(/\D/g,'').length<10)return err.textContent='Coloque o WhatsApp com DDD.';
 if((perfil==='equipe'||perfil==='empresa')&&g('negocio_nome').length<2)return err.textContent=perfil==='empresa'?'Escreva o nome da empresa.':'Escreva o nome do negócio.';
 if(!areas.size)return err.textContent='Marque pelo menos uma área de trabalho.';
-if(!one.como_conheceu)return err.textContent='Conte como você conheceu a TATO.';
+if(!one.como_conheceu)return err.textContent='Conte como você conheceu a TATO.';if(one.como_conheceu==='Outro'&&g('como_conheceu_detalhe').length<2)return err.textContent='Conte onde você viu a TATO.';
 if(!$('[name=maior_18]').checked)return err.textContent='O cadastro é só para maiores de 18 anos.';
 const body={nome:g('nome'),email:g('email').toLowerCase(),whatsapp:g('whatsapp'),cidade:g('cidade')||null,uf:g('uf')||null,areas:[...areas].map(i=>A[i][0]),funcao:g('funcao')||null,onde_grava:one.onde_grava||null,horas_semana:+hrs.value,periodo:[...(many.periodo||[])],celular_sistema:one.celular_sistema||null,celular_modelo:g('celular_modelo')||null,tem_suporte:one.tem_suporte||null,como_conheceu:one.como_conheceu||null,como_conheceu_detalhe:(CQ[one.como_conheceu]&&g('como_conheceu_detalhe'))||null,utm_source:U.get('utm_source'),utm_medium:U.get('utm_medium'),utm_campaign:U.get('utm_campaign'),codigo_indicacao:g('codigo_indicacao')||null,maior_18:true,aceite_contato:$('[name=aceite_contato]').checked,origem:(document.referrer||'direto').slice(0,200),perfil:perfil,negocio_nome:(perfil==='equipe'||perfil==='empresa')?g('negocio_nome'):null,equipe_tamanho:(perfil==='equipe'||perfil==='empresa')?+eqN.value:null,funcao:perfil==='empresa'?[g('cargo')&&('Cargo: '+g('cargo')),g('funcao')].filter(Boolean).join(' · ')||null:(g('funcao')||null)};
 const go=document.getElementById('go');go.disabled=true;go.textContent='Enviando...';
