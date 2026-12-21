@@ -229,6 +229,7 @@ const CASA=A.length-1;
 const ar=document.getElementById('ar');ar.innerHTML=A.map((a,i)=>`<option value="${i}">${a[0]} · R$ ${a[1]}/h</option>`).join('');ar.value=3;
 const $=id=>document.getElementById(id),brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 const Q=new URLSearchParams(location.search);
+try{if(Q.get('utm_source'))localStorage.setItem('tato_utm',JSON.stringify({utm_source:Q.get('utm_source'),utm_medium:Q.get('utm_medium'),utm_campaign:Q.get('utm_campaign')}));else{const LU=JSON.parse(localStorage.getItem('tato_utm')||'{}');['utm_source','utm_medium','utm_campaign'].forEach(k=>{if(LU[k])Q.set(k,LU[k])})}}catch(e){}
 const keep=['utm_source','utm_medium','utm_campaign','ref'].filter(k=>Q.get(k)).map(k=>k+'='+encodeURIComponent(Q.get(k)));
 const MODES={trabalho:{perfil:'sozinho',t:'Quanto você pode receber por mês?',arL:'Área do seu trabalho',hd:'Horas por dia',cta:'Quero me cadastrar'},equipe:{perfil:'equipe',t:'Quanto o seu negócio pode render por mês?',arL:'Área do seu negócio',hd:'Horas por dia, por pessoa',cta:'Cadastrar meu negócio'},empresa:{perfil:'empresa',t:'Quanto a sua empresa pode render por mês?',arL:'Área da operação',hd:'Horas por dia, por pessoa',cta:'Cadastrar minha empresa'},casa:{perfil:'sozinho',t:'Quanto você pode receber gravando em casa?',arL:'O que você vai gravar',hd:'Horas por dia',cta:'Quero me cadastrar'}};
 let mode=MODES[Q.get('p')]?Q.get('p'):'trabalho';
