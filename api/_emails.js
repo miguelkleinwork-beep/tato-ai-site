@@ -41,7 +41,7 @@ const ETAPAS = {
         'Pelo WhatsApp a gente manda as tarefas liberadas e o passo a passo para instalar o app de gravação.',
         'Dica de quem já grava: boa luz, celular firme na testa e as mãos sempre aparecendo.',
       ],
-      passos: ['Cadastro enviado', 'Aprovado', 'Primeira gravação', 'Primeiro Pix'],
+      passos: ['Cadastro enviado', 'Aprovado', 'Primeira hora aprovada', 'Primeiro Pix'],
       atual: 2,
       botao: ['Ver como gravar bem', SITE + '/gravar'],
     }),
@@ -131,24 +131,44 @@ const ETAPAS = {
 };
 
 const LOGO = SITE + '/email/logo.png';
+const FOTO = { boas_vindas: g => 'boasvindas-' + g, aprovado: g => 'aprovado-' + g, primeira_hora: () => 'primeirahora', primeiro_pix: () => 'pix', dez_horas: () => 'marco' };
+const ALT = { boas_vindas: 'Mãos trabalhando com uma ferramenta', aprovado: 'Profissional trabalhando com as mãos', primeira_hora: 'Mãos separando peças', primeiro_pix: 'Mãos trabalhando numa cozinha', dez_horas: 'Mãos preparando café' };
+const DESTAQUE = {
+  primeira_hora: { pessoa: ['1 h', 'aprovada'], negocio: ['1ª', 'semana aprovada'] },
+  primeiro_pix: { pessoa: ['Pix', 'enviado'], negocio: ['R$', 'pagamento feito'] },
+  dez_horas: { pessoa: ['10 h', 'aprovadas'], negocio: ['100 h', 'aprovadas'] },
+};
+const GRAD = 'background:#b4bcff;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff)';
+
+function trilha(passos, atual) {
+  const w = Math.floor(100 / passos.length);
+  const cel = passos.map((p, i) => {
+    const feito = i < atual, agora = i === atual - 1;
+    return `<td width="${w}%" valign="top" style="padding:0 3px">
+<div style="height:8px;border-radius:4px;${feito ? GRAD : 'background:#e4e4df'}"></div>
+<div style="font:${agora ? '700' : '400'} 12px/1.35 Arial,sans-serif;color:${feito ? '#0a0a0a' : '#9a9a94'};padding-top:8px">${feito ? '✓ ' : ''}${esc(p)}</div></td>`;
+  }).join('');
+  return `<tr><td style="padding:20px 37px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${cel}</tr></table></td></tr>`;
+}
 
 function html(e) {
-  const passos = e.passos ? `<tr><td style="padding:8px 40px 4px">${e.passos.map((p, i) => {
-    const feito = i < e.atual;
-    return `<div style="font:15px/1.4 Arial,sans-serif;color:${feito ? '#0a0a0a' : '#8a8a84'};padding:5px 0">` +
-      `<span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;font-size:12px;font-weight:bold;margin-right:10px;background:${feito ? '#b4bcff' : '#ececE8'};color:#0a0a0a">${feito ? '✓' : i + 1}</span>` +
-      `${feito && i === e.atual - 1 ? '<b>' + esc(p) + '</b>' : esc(p)}</div>`;
-  }).join('')}</td></tr>` : '';
+  const destaque = e.destaque ? `<tr><td style="padding:24px 40px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius:14px;${GRAD}"><tr>
+<td style="padding:22px 24px;font:700 52px/1 Arial,sans-serif;color:#0a0a0a;letter-spacing:-1px;white-space:nowrap" width="1">${esc(e.destaque[0])}</td>
+<td style="padding:22px 24px 22px 0;font:600 18px/1.3 Arial,sans-serif;color:#0a0a0a">${esc(e.destaque[1])}</td></tr></table></td></tr>` : '';
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(e.assunto)}</title></head>
 <body style="margin:0;background:#f1f1ee"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f1ee"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fbfbf9;border-radius:16px;overflow:hidden">
-<tr><td style="padding:32px 40px 0"><img src="${LOGO}" width="96" height="26" alt="TATO" style="display:block"></td></tr>
-<tr><td style="padding:20px 40px 0"><div style="height:6px;border-radius:3px;background:#b4bcff;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff)"></div></td></tr>
-<tr><td style="padding:28px 40px 8px;font:600 26px/1.2 Arial,sans-serif;color:#0a0a0a">${esc(e.titulo)}</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fbfbf9;border-radius:18px;overflow:hidden">
+<tr><td style="padding:26px 40px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td><img src="${LOGO}" width="96" height="26" alt="TATO" style="display:block"></td>
+<td align="right" style="font:700 11px Arial,sans-serif;letter-spacing:2px;color:#4f58c9;text-transform:uppercase">${esc(e.selo || '')}</td></tr></table></td></tr>
+<tr><td style="position:relative"><img src="${SITE}/email/${e.foto}.jpg" width="560" alt="${esc(e.alt)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td style="height:6px;line-height:6px;font-size:0;${GRAD}">&nbsp;</td></tr>
+${destaque}
+<tr><td style="padding:26px 40px 6px;font:700 27px/1.2 Arial,sans-serif;color:#0a0a0a;letter-spacing:-.3px">${esc(e.titulo)}</td></tr>
 ${e.paragrafos.map(p => `<tr><td style="padding:8px 40px;font:16px/1.55 Arial,sans-serif;color:#3a3a36">${esc(p)}</td></tr>`).join('')}
-${passos}
-<tr><td style="padding:24px 40px 8px"><a href="${esc(e.botao[1])}" style="display:inline-block;background:#0a0a0a;color:#fbfbf9;text-decoration:none;font:600 16px Arial,sans-serif;padding:14px 22px;border-radius:999px">${esc(e.botao[0])}</a></td></tr>
-<tr><td style="padding:28px 40px 32px;font:13px/1.5 Arial,sans-serif;color:#8a8a84">Dúvidas? Responda este e-mail ou chame no WhatsApp (21) 93618-7420.<br>TATO · tatodata.com</td></tr>
+${e.passos ? trilha(e.passos, e.atual) : ''}
+<tr><td style="padding:26px 40px 8px"><a href="${esc(e.botao[1])}" style="display:inline-block;background:#0a0a0a;color:#fbfbf9;text-decoration:none;font:700 16px Arial,sans-serif;padding:15px 26px;border-radius:999px">${esc(e.botao[0])} &rarr;</a></td></tr>
+<tr><td style="padding:28px 40px 32px;font:13px/1.5 Arial,sans-serif;color:#8a8a84;border-top:1px solid #ececE8">Dúvidas? Responda este e-mail ou chame no WhatsApp <a href="${SITE}/w?b=EMAIL-RODAPE" style="color:#4f58c9">(21) 93618-7420</a>.<br>TATO · tatodata.com</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -161,6 +181,9 @@ function montar(etapa, r) {
   const f = ETAPAS[etapa] && ETAPAS[etapa][grupo];
   if (!f) return null;
   const e = f(r);
+  e.foto = FOTO[etapa](grupo); e.alt = ALT[etapa];
+  e.destaque = DESTAQUE[etapa] && DESTAQUE[etapa][grupo];
+  e.selo = { boas_vindas: 'Cadastro recebido', aprovado: grupo === 'pessoa' ? 'Aprovado' : 'Parceria', primeira_hora: 'Conquista', primeiro_pix: 'Conquista', dez_horas: 'Marco' }[etapa];
   return { assunto: e.assunto, html: html(e), texto: texto(e) };
 }
 
