@@ -23,6 +23,24 @@ module.exports = async (req, res) => {
   const r = body.record || body;
   const table = body.table || 'cadastros';
 
+  // Mudança de etapa (webhook de UPDATE): manda o e-mail daquela etapa, uma vez, e não avisa o Miguel de novo
+  if (body.type === 'UPDATE') {
+    const MAP = { aprovado: 'aprovado', primeira_hora: 'primeira_hora', primeiro_pix: 'primeiro_pix', marco: 'dez_horas' };
+    const antes = (body.old_record || {}).etapa, agora = r.etapa;
+    const etapa = MAP[agora];
+    if (!etapa || antes === agora) return res.status(200).json({ ok: true, etapa: 'sem mudança' });
+    if (process.env.ONBOARDING_OFF === '1' || !process.env.ZOHO_SMTP_USER || !process.env.ZOHO_SMTP_PASS) return res.status(200).json({ ok: true, etapa: 'desligado' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(r.email || ''))) return res.status(200).json({ ok: true, etapa: 'sem e-mail' });
+    try {
+      const m = montar(etapa, r);
+      const t = nodemailer.createTransport({ host: 'smtp.zoho.com', port: 465, secure: true, auth: { user: process.env.ZOHO_SMTP_USER, pass: process.env.ZOHO_SMTP_PASS } });
+      await t.sendMail({ from: `TATO <${process.env.ZOHO_SMTP_USER}>`, to: r.email, replyTo: process.env.ZOHO_SMTP_USER, subject: m.assunto, text: m.texto, html: m.html });
+      console.log(JSON.stringify({ evento: 'email_etapa', etapa: agora, id: r.id }));
+      return res.status(200).json({ ok: true, etapa: agora, email: 'ok' });
+    } catch (e) { return res.status(200).json({ ok: false, etapa: agora, email: 'erro: ' + e.message }); }
+  }
+  if (body.type && body.type !== 'INSERT') return res.status(200).json({ ok: true, ignorado: body.type });
+
   const linhas = [
     ['Perfil', r.perfil === 'equipe' ? 'Negócio com até 20 pessoas' : (r.perfil === 'empresa' ? 'Empresa com mais de 20 pessoas' : (r.perfil === 'sozinho' ? 'Grava sozinho(a)' : r.perfil))],
     ['Negócio', r.negocio_nome ? `${r.negocio_nome}${r.equipe_tamanho ? ` · ${r.equipe_tamanho} pessoas` : ''}` : ''],
