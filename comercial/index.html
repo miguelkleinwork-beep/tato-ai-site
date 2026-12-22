@@ -18,7 +18,7 @@
 <style>
 /* Layout: phone-first field-sales app. Deep green header band, card list, full-screen lead sheet with a sticky action bar. */
 :root{
-  --bg:#F5F5F7; --surface:#FFFFFF; --sunk:#F2F2F5; --ink:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA;
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F4F4F6; --ink:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA;
   --brand:#0A0A0A; --brand-ink:#F5F5F3; --brand-2:#1C1C1E;
   --accent:#1D1D1F; --accent-ink:#FFFFFF; --accent-soft:#EEF0FF;
   --aurora:linear-gradient(90deg,#A5E8FF,#B4BCFF 55%,#DCC2FF); --aurora-d:linear-gradient(90deg,#0EA5E9,#6366F1 55%,#A855F7);
@@ -404,6 +404,8 @@ body.sim-showon #screen-sim .wrap{padding-top:calc(var(--safe-t) + 10px)}
   .sheet-body{padding:20px 24px 28px}
 }
 #quem{display:none}
+.kgrid.week .kcard.hit b{color:var(--s-gravando)}
+@media (min-width:900px){.kgrid.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:900px){#quem{display:block;margin-top:auto;border:0;background:none;color:var(--muted);font-size:13px;text-align:left;padding:8px 12px}#quem:hover{color:var(--ink)}}
 @media (min-width:1400px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
@@ -1314,6 +1316,12 @@ function siteProj(l){const s=S(l);if(!s.people||!s.start||l.stage==='perdido')re
 function siteStart2w(l){const s=S(l);if(!s.people||!s.start)return 0;return workdays(s.start,addDays(s.start,13),s.dpw||5)*s.people*(s.hpd||4);}
 const sites=()=>DB.leads.filter(l=>SITE_ST.includes(l.stage));
 const nf=n=>Math.round(n).toLocaleString('pt-BR');
+function weekPanel(){const since=iso(new Date(Date.now()-6*864e5)),ls=DB.leads;
+  const touched=ls.filter(l=>(l.history||[]).some(x=>(x.d||'')>=since&&!/criad|adicionad/i.test(x.t||'')&&/mensagem|etapa|feito|visit|liga|respond|enviad/i.test(x.t||''))).length;
+  const conv=ls.filter(l=>l.stage==='respondeu').length,vis=ls.filter(l=>l.stage==='reuniao').length,loc=ls.filter(l=>['topou','cadastro','gravando'].includes(l.stage)).length;
+  const k=(v,goal,lab)=>h('div',{class:'kcard'+(v>=goal?' hit':'')},h('b',{text:String(v)}),h('span',{text:lab+' · meta '+goal}));
+  const next=touched<40?'Prioridade: mais primeiros contatos (faltam '+(40-touched)+' nesta semana).':conv<8?'Prioridade: transformar contatos em conversa, com follow-up.':vis<4?'Prioridade: marcar visitas com quem está em conversa.':'Prioridade: fechar os locais visitados e marcar o início.';
+  return h('div',{class:'panel'},h('h3',{text:'Esta semana'}),h('div',{class:'kgrid week'},k(touched,40,'contatos em 7 dias'),k(conv,8,'em conversa'),k(vis,4,'visitas'),k(loc,2,'locais fechados')),h('p',{class:'hint',style:'margin:0',text:next}));}
 function metaPanel(compact){const ls=sites(),tot=ls.reduce((a,l)=>a+siteProj(l),0),gap=Math.max(0,META.total-tot);
   const wd=workdays(addDays(today(),7)>META.ate?today():addDays(today(),7),META.ate,5)||1;const need=Math.ceil(gap/(wd*4));
   const rec=ls.filter(l=>l.stage==='gravando').length;
@@ -1434,6 +1442,7 @@ function todoRow(l,sub){return h('button',{class:'todo',type:'button',onclick:()
 function renderHoje(){const el=document.getElementById('hoje');el.replaceChildren();
   document.getElementById('hoje-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   el.append(metaPanel(true));
+  el.append(weekPanel());
   // agenda
   const t=today(),day=PLAN.find(p=>p.d===t)||PLAN.find(p=>p.d>t);
   if(day){const dd=ruaDate(day.d);const tl=h('div',{class:'rua-tl'});
