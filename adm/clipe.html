@@ -67,6 +67,13 @@ video{width:100%;max-height:70vh;border-radius:12px;background:#000}
   </div>
 
   <div class="card">
+    <h3>Lote (imagens, vozes e vídeos)</h3>
+    <textarea id="lote" placeholder='[{"img":"...","size":"768x1344"},{"tts":"...","voice":"onyx"},{"prompt":"...","seconds":6,"audio":true}]'></textarea>
+    <div class="row"><span class="cost" id="lotest"></span><button id="lgo">Rodar lote</button></div>
+    <div id="lres"></div>
+  </div>
+
+  <div class="card">
     <h3>Narração</h3>
     <textarea id="tts" placeholder="Texto da narração em português"></textarea>
     <div class="row">
@@ -157,6 +164,30 @@ $('gv').onclick=async()=>{
   }
   rv();$('gv').disabled=false;
 };
+const LK='tato_lote';
+const ll=()=>{try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return[]}};
+function rl(){$('lres').innerHTML=ll().map(x=>'<div class="job"><div class="meta">'+x.tipo+' · '+(x.nome||'')+'</div>'+(x.url?(x.tipo==='img'?'<img src="'+x.url+'" style="width:160px;border-radius:8px">':x.tipo==='tts'?'<audio controls src="'+x.url+'" style="width:100%"></audio>':'')+'<a class="meta" href="'+x.url+'" target="_blank" rel="noopener">Link: '+(x.nome||x.tipo)+'</a>':'<div class="meta">'+(x.erro||'...')+'</div>')+'</div>').join('');}
+$('lgo').onclick=async()=>{
+  let jobs;try{jobs=JSON.parse($('lote').value)}catch(e){aviso('O lote não é um JSON válido.');return;}
+  $('lgo').disabled=true;let n=0;
+  for(const j of jobs){
+    n++;$('lotest').textContent=n+' de '+jobs.length;
+    if(j.prompt){
+      const r=await fetch('/api/clipe',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify(j)});
+      const d=await r.json().catch(()=>({}));
+      if(r.ok){const js=load();js.unshift({id:d.id,status:d.status||'queued',prompt:(j.nome?j.nome+': ':'')+j.prompt,seconds:d.seconds,size:d.size,t:Date.now()});save(js);render();}
+      else{const l=ll();l.unshift({tipo:'video',nome:j.nome,erro:d.erro||('Erro '+r.status)});localStorage.setItem(LK,JSON.stringify(l.slice(0,60)));}
+      continue;
+    }
+    const r=await fetch('/api/clipe',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify(j)});
+    const d=await r.json().catch(()=>({}));
+    const l=ll();l.unshift({tipo:j.img?'img':'tts',nome:j.nome,url:r.ok?d.url:null,erro:r.ok?null:(d.erro||('Erro '+r.status))});
+    try{localStorage.setItem(LK,JSON.stringify(l.slice(0,60)))}catch(e){}
+    rl();
+  }
+  $('lotest').textContent='Lote concluído';$('lgo').disabled=false;rl();
+};
+rl();
 rv();
 render();poll();setInterval(poll,15000);
 load().filter(k=>k.status==='completed'&&!k.link&&Date.now()-k.t<3600e3).forEach(k=>baixar(k.id));
