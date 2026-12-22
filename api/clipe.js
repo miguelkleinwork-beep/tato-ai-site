@@ -49,7 +49,7 @@ module.exports = async (req, res) => {
       if (!sg.ok || !sj.signedURL) throw new Error('Guardou, mas não gerou o link.');
       return SB + sj.signedURL;
     }
-    if (b.guardar || b.tts) {
+    if (b.guardar || b.tts || b.img) {
       if (!sk) return out(res, 503, { erro: 'Falta SUPABASE_SECRET_KEY na Vercel.' });
       try {
         if (b.guardar) {   // copia o MP4 pronto para o Storage
@@ -59,6 +59,16 @@ module.exports = async (req, res) => {
           const buf = Buffer.from(await v.arrayBuffer());
           const nome = 'fifthnine/' + crypto.createHash('sha256').update(gid).digest('hex').slice(0, 16) + '.mp4';
           return out(res, 200, { url: await guardar(buf, nome, 'video/mp4'), bytes: buf.length });
+        }
+        if (b.img) {   // imagem (MiniMax H3 image), PNG
+          const sizes = ['1024x1024', '1344x768', '768x1344', '1152x640', '640x1152', '864x864'];
+          const size = sizes.includes(b.size) ? b.size : '768x1344';
+          const g = await fetch('https://api.fifthnine.com/v1/images/generations', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: JSON.stringify({ model: 'image', prompt: String(b.img).slice(0, 2000), size, response_format: 'b64_json' }) });
+          const gj = await g.json().catch(() => ({}));
+          if (!g.ok || !gj.data || !gj.data[0]) return out(res, g.status || 502, { erro: 'A Fifth Nine não gerou a imagem (' + g.status + ').' });
+          const buf = Buffer.from(gj.data[0].b64_json, 'base64');
+          const nome = 'img/' + crypto.createHash('sha256').update(size + b.img + Date.now()).digest('hex').slice(0, 16) + '.png';
+          return out(res, 200, { url: await guardar(buf, nome, 'image/png'), size });
         }
         // narração (TTS da Fifth Nine)
         const input = String(b.tts).trim().slice(0, 4000);
