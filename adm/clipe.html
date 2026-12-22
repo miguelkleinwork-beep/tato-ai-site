@@ -98,7 +98,7 @@ function render(){
     const st=j.status==='completed'?'<span class="tag ok">Pronto</span>':j.status==='failed'?'<span class="tag bad">Falhou</span>':'<span class="tag wait">Gerando…</span>';
     const v=URLS[j.id]?'<video src="'+URLS[j.id]+'" controls playsinline loop></video><a class="meta" href="'+URLS[j.id]+'" download="tato-clipe-'+j.id.slice(-8)+'.mp4">Baixar MP4</a>':'';
     const exp=j.status==='completed'&&!URLS[j.id]?'<button class="sec" data-ver="'+j.id+'">Ver vídeo</button>':'';
-    return '<div class="job"><div class="row" style="justify-content:space-between"><span>'+st+'</span><span class="meta">'+j.seconds+' s · '+j.size+' · '+new Date(j.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</span></div><div class="p">'+j.prompt.replace(/</g,'&lt;')+'</div>'+(j.erro?'<div class="meta">'+j.erro+'</div>':'')+v+exp+'</div>';
+    return '<div class="job"><div class="row" style="justify-content:space-between"><span>'+st+'</span><span class="meta">'+j.seconds+' s · '+j.size+' · '+new Date(j.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</span></div><div class="p">'+j.prompt.replace(/</g,'&lt;')+'</div>'+(j.erro?'<div class="meta">'+j.erro+'</div>':'')+v+exp+(j.link?'<a class="meta" href="'+j.link+'" target="_blank" rel="noopener">Link para edição (6 h)</a>':'')+'</div>';
   }).join('');
 }
 $('jobs').onclick=e=>{const b=e.target.closest('[data-ver]');if(b)baixar(b.dataset.ver);};
@@ -106,6 +106,13 @@ async function baixar(id){
   const r=await fetch('/api/clipe?id='+id+'&mp4=1',{headers:H});
   if(!r.ok){const j=await r.json().catch(()=>({}));const js=load();const x=js.find(k=>k.id===id);if(x){x.erro=j.erro||('Erro '+r.status);save(js);}render();return;}
   URLS[id]=URL.createObjectURL(await r.blob());render();
+  guardar(id);
+}
+async function guardar(id){
+  const js=load();const x=js.find(k=>k.id===id);if(!x||x.link)return;
+  const r=await fetch('/api/clipe',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({guardar:id})});
+  const d=await r.json().catch(()=>({}));
+  const js2=load();const y=js2.find(k=>k.id===id);if(y){if(r.ok){y.link=d.url;y.erro=null;}else y.erro=d.erro||('Erro '+r.status);save(js2);}render();
 }
 async function poll(){
   const js=load();let mudou=false;
@@ -127,6 +134,7 @@ $('go').onclick=async()=>{
   $('go').disabled=false;
 };
 render();poll();setInterval(poll,15000);
+load().filter(k=>k.status==='completed'&&!k.link&&Date.now()-k.t<3600e3).forEach(k=>baixar(k.id));
 </script>
 </body>
 </html>
