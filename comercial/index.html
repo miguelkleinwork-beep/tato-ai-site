@@ -1163,21 +1163,16 @@ function ruaCal(kind,s,order){const p=n=>z(n);const d=s.d,y=d.getFullYear(),mo=p
 const RUA_PITCH='Bom dia! Sou o Miguel, da TATO. Quem é o responsável aqui?\n\n(Com o dono) A gente trabalha com empresas de tecnologia que pagam para gravar o trabalho manual do dia a dia, para treinar inteligência artificial. O funcionário prende o celular na cabeça, assim [mostrar o suporte], e grava o que já faz normalmente.\n\nA empresa recebe R$ 20 por hora de vídeo aprovada, sem custo e sem mudar a rotina. Uma pessoa gravando meio turno rende uns R$ 1.600 por mês de extra para a equipe.\n\nSó gravamos a área de trabalho, sem clientes, e todo mundo assina autorização. Começamos agora com as primeiras equipes. Posso pegar seu WhatsApp e te explicar com calma?\n\nAntes de sair, anote: quantas pessoas trabalham ali, se o trabalho é em pé e o WhatsApp do dono.';
 
 
-/* semana planejada (compromissos da agenda pessoal + blocos de visita) */
+/* roteiro de campo da semana (só blocos de visita e ligações) */
 const PLAN=[
  {d:'2026-12-21',items:[
-  {t:'ev',a:9.5,b:10,title:'Conversa com Lucas Lameiras'},{t:'ev',a:10.5,b:10.75,title:'Flavio (High Bridge)'},{t:'ev',a:11,b:12,title:'Dentista'},
   {t:'calls',a:13,b:14.5,title:'Ligações: confirmar quem começa e quando',goal:'Fechar data de início com quem já conversou (confecções primeiro).'},
-  {t:'ev',a:15,b:16,title:'Fábio (SO_Lo Leblon)'},
-  {t:'visit',a:16.25,b:17.75,title:'Visitas em Botafogo',areas:['Botafogo'],goal:'Fica no caminho entre o Leblon e o Flamengo.'},
-  {t:'ev',a:18,b:21,title:'Gente Boa Christmas (Visagio, Flamengo)'}]},
+  {t:'visit',a:16.25,b:17.75,title:'Visitas em Botafogo',areas:['Botafogo'],goal:'Fica no caminho entre o Leblon e o Flamengo.'}]},
  {d:'2026-12-22',items:[
   {t:'visit',a:9,b:12,title:'Centro e São Cristóvão',areas:['Centro','Santo Cristo','Imperial de São Cristóvão','São Cristóvão','Rio Comprido','Benfica','Lapa','Praça da Bandeira'],goal:'Confecções e lavanderias perto uma da outra.'},
-  {t:'visit',a:14,b:17.5,title:'Méier e Engenho de Dentro',areas:['Engenho de Dentro','Méier','Todos os Santos','Piedade','Pilares','Engenho Novo','Maria da Graça','Engenho da Rainha'],goal:'Amarração e Alastra ficam aqui. Em confecção, vale corte, passadoria e expedição (em pé); costura na máquina não serve.'},
-  {t:'ev',a:18.5,b:21,title:'Compras de Natal'}]},
+  {t:'visit',a:14,b:17.5,title:'Méier e Engenho de Dentro',areas:['Engenho de Dentro','Méier','Todos os Santos','Piedade','Pilares','Engenho Novo','Maria da Graça','Engenho da Rainha'],goal:'Amarração e Alastra ficam aqui. Em confecção, vale corte, passadoria e expedição (em pé); costura na máquina não serve.'}]},
  {d:'2026-12-23',items:[
   {t:'calls',a:8.5,b:10,title:'Ligações: retornos e quem pediu para voltar',goal:'Retornos da segunda e da terça.'},
-  {t:'ev',a:10,b:10.5,title:'High Bridge (online)'},
   {t:'visit',a:14,b:17.5,title:'Tijuca, Andaraí e Vila Isabel',areas:['Tijuca','Andaraí','Vila Isabel','São Francisco Xavier'],goal:'Oficinas e lavanderias da Tijuca.'}]},
  {d:'2026-12-26',items:[
   {t:'visit',a:9,b:13,title:'Jacarepaguá, Curicica e Pechincha',areas:['Curicica','Pechincha','Jacarepaguá','Taquara','Anil','Freguesia (Jacarepaguá)','Barra Olímpica'],goal:'Estamparia, lavanderia industrial e limpeza. Sábado: confira quem abre.'}]}
