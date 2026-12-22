@@ -63,7 +63,7 @@ def page(title, desc, path, body, ld=None, img="/blog/img/capa.jpg", lang="pt-BR
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-{lds}<style>{CSS}</style></head><body>
+{lds}<style>{CSS}</style><script src="/t.js"></script></head><body>
 <header class="nav"><a href="/" aria-label="TATO">{WM}</a><nav>{NAV_EN if lang=="en" else NAV_PT}</nav></header>
 {body}
 <footer><span>© 2026 TATO · tatodata.com</span><span><a href="/gravar">Ganhe gravando</a> · <a href="/parceiros">Parceiros</a> · <a href="/blog">Blog</a> · <a href="mailto:contato@tatodata.com">contato@tatodata.com</a></span></footer>

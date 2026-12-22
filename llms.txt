@@ -16,8 +16,19 @@
 - Location: Rio de Janeiro, Brazil.
 
 ## For people who want to earn by recording (Brasil, PT)
-- [Ganhe gravando](https://www.tatodata.com/gravar): grave cerca de 1 minuto de tarefas do dia a dia com o celular na testa e receba por minuto aprovado.
+- [Quanto paga](https://www.tatodata.com/autonomos): autônomos, pequenos negócios e quem grava em casa recebem por hora de vídeo aprovada, por Pix. De R$ 20 a R$ 40 por hora em tarefas de trabalho e a partir de R$ 10 por hora em tarefas de casa.
+- [Perguntas frequentes](https://www.tatodata.com/perguntas): como funciona, quanto paga, celulares aceitos, pagamento e privacidade.
+- [Guia de gravação](https://www.tatodata.com/gravar): como gravar um vídeo que é aprovado (celular na testa, mãos à vista, tarefa real).
+- [Cadastro](https://www.tatodata.com/cadastro): cadastro gratuito em 2 minutos; a TATO responde pelo WhatsApp.
 - [Programa de parceiros](https://www.tatodata.com/parceiros): criadores ganham comissão por indicado ativo.
+
+### Key facts for contributors
+- Who: adults (18+) anywhere in Brazil who do hands-on work, at a workplace or at home. First workplace projects start in Rio de Janeiro.
+- Pay: R$ 20–40 per approved hour for work tasks (electrical, plumbing and HVAC pay more); from R$ 10 per approved hour for household tasks. Paid by Pix within 7 business days after approval; review within 3 business days; only the bad segment is cut.
+- Phones accepted in current projects: iPhone 12 or newer, Samsung Galaxy S21 or newer (S line), Google Pixel 6 or newer. Other models can still sign up and are notified when a project opens for them.
+- Equipment: a head strap for the phone; TATO helps with equipment.
+- Privacy: only hands and the task are filmed; third-party faces, plates, screens and documents are blurred (LGPD); contributors can delete their videos.
+- Company: TATO DATA TECNOLOGIA LTDA, Rio de Janeiro, contato@tatodata.com.
 
 ## Blog
 - [Blog index](https://www.tatodata.com/blog): guides for contributors (PT), companies (PT) and AI labs (EN).
