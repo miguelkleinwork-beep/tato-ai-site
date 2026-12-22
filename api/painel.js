@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
     for (const l of leads) {
       const s = l.stage || 'novo';
       por[s] = (por[s] || 0) + 1;
-      if ((l.history || []).some(x => (x.d || '') >= semana)) contatos7++;
+      if ((l.history || []).some(x => (x.d || '') >= semana && !/criad|adicionad/i.test(x.t || '') && /mensagem|etapa|feito|visit|liga|respond|enviad/i.test(x.t || ''))) contatos7++;
     }
     resp.locais = { total: leads.length, por, contatos7, atualizado: j[0] ? j[0].atualizado : null };
   }
