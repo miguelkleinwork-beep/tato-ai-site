@@ -47,6 +47,8 @@ body.locked{overflow:hidden}
 @media(max-width:700px){.roles{grid-template-columns:minmax(0,1fr)}}
 .rules{background:var(--soft);border-radius:12px;padding:18px 20px;margin-top:22px;font-size:16px}.rules b{display:block;margin-bottom:6px}.rules ul{margin:0}
 .read a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.read a::after{content:"↗";color:var(--mute)}.read span{grid-column:1;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.two>div{border:1px solid var(--line);border-radius:12px;padding:20px}.two h3{margin-bottom:4px}.two .k{color:var(--mute);font-size:15px;margin-bottom:10px;display:block}.two ol{margin:0;padding-left:20px;font-size:16px}.two li{margin-bottom:10px}.two li b{display:block}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </style></head><body>
 <div id="gate"><form id="gf"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><h2>Onboarding</h2><p>Digite o código que você recebeu da TATO.</p><input id="gc" autocomplete="off" autocapitalize="characters" aria-label="Código de acesso" placeholder="CÓDIGO"><button>Entrar</button><div class="err" id="ge"></div></form></div>
@@ -56,7 +58,7 @@ document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();i
 <div class="w"><div class="top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></div>
 <div class="intro"><h1>Bem-vindo, Rafael. Aqui está o que importa para começar.</h1>
 <p>A TATO paga pessoas no Brasil para gravarem o próprio trabalho, do ponto de vista de quem faz, e vende esses vídeos para empresas que treinam IA e robôs. Janeiro decide o ritmo da empresa, e você chega no meio disso.</p>
-<nav class="toc"><a href="#tese">A tese</a><a href="#mercado">O mercado</a><a href="#modelo">Como ganhamos dinheiro</a><a href="#agora">O momento</a><a href="#desafio">O desafio</a><a href="#voce">Onde você entra</a><a href="#ferramentas">Ferramentas</a><a href="#ler">Para ler</a></nav></div></div>
+<nav class="toc"><a href="#tese">A tese</a><a href="#mercado">O mercado</a><a href="#modelo">Como ganhamos dinheiro</a><a href="#agora">O momento</a><a href="#desafio">O desafio</a><a href="#estrategia">Como crescemos</a><a href="#voce">Onde você entra</a><a href="#ferramentas">Ferramentas</a><a href="#ler">Para ler</a></nav></div></div>
 
 <section id="tese"><div class="w"><span class="n">A tese</span>
 <h2>Robôs vão aprender trabalho físico vendo gente trabalhar</h2>
@@ -105,6 +107,27 @@ document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();i
 <div><b>Qualidade</b><span>Boa luz, mãos à vista e a tarefa certa. Hora reprovada é hora perdida.</span></div>
 <div><b>Ritmo</b><span>Acompanhar todo dia quem gravou, quanto foi aprovado e quem parou.</span></div>
 </div>
+</div></section>
+
+<section id="estrategia"><div class="w"><span class="n">Como crescemos</span>
+<h2>Duas frentes ao mesmo tempo: quem compra e quem grava</h2>
+<p>Comprador sem gente gravando não gera receita. Gente gravando sem comprador também não. Esta é a estratégia de hoje em cada lado.</p>
+<div class="two">
+<div><h3>Quem compra</h3><span class="k">Buy side</span><ol>
+<li><b>Entregar bem o primeiro contrato</b>Horas aprovadas no prazo são a nossa melhor venda. Outros compradores esperam a TATO passar de 1.000 horas entregues para entrar.</li>
+<li><b>Vender para empresas de dados agora</b>Elas já têm demanda e pagam por hora aprovada. Laboratórios direto vêm depois, quando houver volume.</li>
+<li><b>Mais de um tipo de vídeo</b>Primeira pessoa no trabalho, vídeo de câmeras de frotas e vídeo de máquinas fora de estrada (tratores, colhedoras, máquinas de obra).</li>
+<li><b>Relacionamento, não anúncio</b>Compradores chegam pela rede dos sócios e investidores e por conversas diretas com quem trabalha com IA e robótica.</li>
+</ol></div>
+<div><h3>Quem grava</h3><span class="k">Supply side</span><ol>
+<li><b>Locais parceiros primeiro</b>Oficinas, cozinhas, obras, confecções e limpeza. A equipe inteira grava no mesmo lugar, o que dá volume e qualidade.</li>
+<li><b>Mostrar, não explicar</b>Levar o equipamento na visita, fazer demonstrações pagas e mostrar a conta: 1 pessoa = R$ 20/h, 10 pessoas = R$ 200/h. Um bônus para a equipe que não sai do bolso do dono.</li>
+<li><b>Priorizar quem mais precisa</b>Negócios em que a renda extra pesa mais tendem a fechar rápido e gravar com constância.</li>
+<li><b>Conectores e indicação</b>Contatos que abrem portas em empresas, criadores de renda extra com comissão por indicado ativo, e o cadastro em tatodata.com/gravar.</li>
+<li><b>Frotas e fazendas</b>Para vídeo veicular e de máquinas, empresas que já têm câmera ou recebem a nossa, com a TATO cuidando da instalação.</li>
+</ol></div>
+</div>
+<p class="m sm" style="margin-top:16px">Um limite importante: o comprador só aceita celulares mais recentes (linha iPhone 12 em diante e Galaxy S21 em diante, por exemplo). A maioria dos celulares populares não serve, então começamos pelas pessoas que já têm um aparelho aceito.</p>
 </div></section>
 
 <section id="voce"><div class="w"><span class="n">Onde você entra</span>
