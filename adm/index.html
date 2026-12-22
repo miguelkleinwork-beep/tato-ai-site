@@ -161,7 +161,7 @@ function renderList(){const el=$('clist');if(!el)return;const q=ST.q.toLowerCase
       [['Próximo passo',r.prox],['Cargo',r.cargo],['Canal',r.canal],['Local',r.local],['Último contato',r.ult?dm(r.ult)+'/'+r.ult.slice(2,4):''],['Notas',r.obs]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><div class="row" style="margin-top:8px">'+(mail?'<a class="btn" href="mailto:'+esc(ct)+'">E-mail</a>':'')+(tel?'<a class="btn" href="tel:'+esc(ct.replace(/[^\d+]/g,''))+'">Ligar</a>':'')+(r.link&&/^https?:/.test(r.link)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(r.link)+'">Perfil</a>':'')+(!mail&&!tel&&ct?'<span class="sm mute">'+esc(ct)+'</span>':'')+'</div></details>';}).join('')+(s.length>120?'<p class="sm mute">Mostrando 120. Use a busca.</p>':'')+'</div>';}
   el.innerHTML=out||'<p class="mute">Nada encontrado.</p>';}
 
-const MK={sel:null,ver:'semana'};
+const MK={sel:null,ver:'indicadores'};
 function pecaOf(id){return (D.mkt.pecas||[]).find(p=>p.id===id);}
 function thumb(p,w){const src=p.poster||(p.slides||[])[0];return src?'<img src="'+esc(src)+'" alt="" loading="lazy" style="width:'+w+'px;height:'+Math.round(w*1.25)+'px;object-fit:cover;border-radius:10px;background:var(--sunk);flex:none">':'<div style="width:'+w+'px;height:'+Math.round(w*1.25)+'px;border-radius:10px;background:var(--sunk);flex:none"></div>';}
 function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);const b=document.getElementById('copied');if(b){b.textContent='Copiado';setTimeout(()=>b.textContent='',1500);}}
@@ -169,7 +169,7 @@ function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);const 
 const PN={d:null,erro:null,_c:0};
 async function pnLoad(){const s=JSON.parse(localStorage.getItem(K)||'null');PN.erro=null;
   try{const r=await fetch('/api/painel',{headers:s&&s.token?{Authorization:'Bearer '+s.token}:{}});const j=await r.json().catch(()=>({}));if(!r.ok)PN.erro=j.erro||'Erro '+r.status;else PN.d=j;}catch(e){PN.erro='Sem internet.';}
-  if(TAB==='painel')render();}
+  if(TAB==='painel'||TAB==='marketing')render();}
 const LST=[['novo','A contatar'],['enviada','Contatada'],['respondeu','Em conversa'],['reuniao','Visita'],['topou','Topou'],['cadastro','Cadastro'],['gravando','Gravando']];
 const PST=[['cadastrado','Cadastrado'],['aprovado','Aprovado'],['primeira_hora','1ª hora'],['primeiro_pix','1º Pix'],['marco','10 horas']];
 function funil(por,stages,cum){const v=stages.map(([k])=>por[k]||0);const c=cum?v.map((_,i)=>v.slice(i).reduce((a,b)=>a+b,0)):v;const mx=Math.max(1,...c);
@@ -182,7 +182,7 @@ V.painel=()=>{if(!PN._c){PN._c=1;pnLoad();}
   const proj=r7>0?Math.round(ap+r7*Math.max(0,daysTo(m.ate))):null;
   const ritmo='<div class="card au"><h3>Ritmo da meta</h3><div class="row" style="justify-content:space-between;align-items:baseline"><span class="big">'+ap.toLocaleString('pt-BR')+' de '+m.total.toLocaleString('pt-BR')+' h</span><span class="mute sm">aprovadas até 27/01</span></div>'+
    '<div class="bar"><i style="width:'+Math.min(100,ap/m.total*100)+'%"></i></div>'+
-   '<div class="kpis"><div><b>'+porDia+' h</b><span>por dia necessárias'+(t<m.inicio?' a partir de '+dm(m.inicio):'')+'</span></div><div><b>'+(r7?r7+' h':'—')+'</b><span>média por dia, últimos 7 dias</span></div><div><b>'+Math.max(0,daysTo(m.ate))+'</b><span>dias até 27/01</span></div><div><b>'+(proj!=null?proj.toLocaleString('pt-BR')+' h':'—')+'</b><span>projeção no ritmo atual</span></div></div>'+
+   '<div class="kpis"><div><b>'+porDia+' h</b><span>por dia necessárias'+(t<m.inicio?' a partir de '+dm(m.inicio)+', quando a maioria dos locais começa':'')+'</span></div><div><b>'+(r7?r7+' h':'—')+'</b><span>média por dia, últimos 7 dias</span></div><div><b>'+Math.max(0,daysTo(m.ate))+'</b><span>dias até 27/01</span></div><div><b>'+(proj!=null?proj.toLocaleString('pt-BR')+' h':'—')+'</b><span>projeção no ritmo atual</span></div></div>'+
    '<p class="callout">'+esc(e.norte||'')+'</p></div>';
   let fl='';
   if(PN.erro)fl='<div class="card"><h3>Funil de oferta</h3><p style="margin:0" class="mute">'+esc(PN.erro)+'</p><button class="btn" onclick="PN._c=0;render()">Tentar de novo</button></div>';
@@ -192,13 +192,31 @@ V.painel=()=>{if(!PN._c){PN._c=1;pnLoad();}
        '<div class="card"><h3>Funil de pessoas</h3>'+(P?funil(P.por,PST,true)+'<p class="sm mute" style="margin:0">'+P.total+' cadastros únicos · '+P.novos7+' novos nos últimos 7 dias</p>'+(gargalo(P.por,PST)?'<p class="callout">Onde trava: '+esc(gargalo(P.por,PST))+'</p>':''):'<p class="mute" style="margin:0">Sem dados de cadastros.</p>')+'<button class="btn" onclick="go(\'cadastros\')">Ver cadastros</button></div>';}
   const pri='<div class="card"><h3>Prioridades da semana</h3>'+e.prioridades.map((p,i)=>'<div class="pr"><span class="i">'+(i+1)+'</span><span class="t">'+esc(p[0])+'</span><span class="tag">'+esc(p[2])+'</span><span class="d">'+esc(p[1])+' · '+esc(p[3])+'</span></div>').join('')+'</div>';
   const ris='<div class="card"><h3>Riscos</h3>'+e.riscos.map(r=>'<div class="it"><div><div class="t" style="font-weight:600">'+esc(r[0])+'</div><div class="d">'+esc(r[1])+'</div></div></div>').join('')+'</div>';
-  const c=D.caixa,mx=Math.max(...c.meses.map(r=>r[5]||0)),lo=Math.min(...c.meses.map(r=>r[5]||0));
+  const c=D.caixa,mx=Math.max(...c.meses.map(r=>r[4]||0)),lo=Math.min(...c.meses.map(r=>r[4]||0));
   const res=((c.resumo.find(r=>/Resultado/.test(r[0]))||['',''])[1]).match(/R\$ ?([\d.,]+ ?mil)[^(]*\((≈?[\d%]+)\)/);
-  const cx='<div class="card" style="grid-column:1/-1"><h3>Caixa e unidade</h3><div class="kpis"><div><b>US$ 10</b><span>por hora aprovada</span></div><div><b>R$ 20</b><span>por hora para quem grava</span></div><div><b>'+(res?'≈ R$ '+esc(res[1]):'—')+'</b><span>resultado estimado do contrato'+(res?' ('+esc(res[2])+')':'')+'</span></div><div><b>'+brl(lo)+'</b><span>caixa mais baixo (Memories em 60 dias)</span></div></div>'+
-   '<div class="cx">'+c.meses.map(r=>'<div class="'+(r[5]===lo?'low':'')+'"><b>'+Math.round((r[5]||0)/1000)+'k</b><i style="height:'+((r[5]||0)/mx*88)+'%"></i><span>'+esc(r[0])+'</span></div>').join('')+'</div><p class="sm mute" style="margin:0">Caixa no fim de cada mês, se a Memories pagar em até 60 dias. '+esc(c.nota)+'</p><button class="btn" onclick="go(\'empresa\')">Ver gastos e contas</button></div>';
+  const cx='<div class="card" style="grid-column:1/-1"><h3>Caixa e unidade</h3><div class="kpis"><div><b>US$ 10</b><span>por hora aprovada</span></div><div><b>R$ 20</b><span>por hora para quem grava</span></div><div><b>'+(res?'≈ R$ '+esc(res[1]):'—')+'</b><span>resultado estimado do contrato'+(res?' ('+esc(res[2])+')':'')+'</span></div><div><b>'+brl(lo)+'</b><span>caixa mais baixo (Memories paga net 30 da fatura)</span></div></div>'+
+   '<div class="cx">'+c.meses.map(r=>'<div class="'+(r[4]===lo?'low':'')+'"><b>'+Math.round((r[4]||0)/1000)+'k</b><i style="height:'+((r[4]||0)/mx*88)+'%"></i><span>'+esc(r[0])+'</span></div>').join('')+'</div><p class="sm mute" style="margin:0">Caixa no fim de cada mês. '+esc(c.nota)+'</p><button class="btn" onclick="go(\'empresa\')">Ver gastos e contas</button></div>';
   const mem='<div class="card" style="grid-column:1/-1"><h3>Contrato Memories</h3><p style="margin:0">'+esc(D.memories.status)+'</p><details><summary class="sm">O que o contrato diz</summary><dl style="margin-top:10px">'+D.memories.termos.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></details></div>';
   return head('Painel','Para onde estamos indo e o que decide a meta.')+ritmo+pri+ris+fl+cx+mem;};
 
+
+function mkKpis(){if(!PN._c){PN._c=1;pnLoad();}
+  const w=D.mkt.semana,pub=(w.slots||[]).filter(x=>/public/i.test(x.state||'')).length,tot=(w.slots||[]).length;
+  if(!PN.d||!PN.d.pessoas)return '<div class="card au"><h3>Indicadores</h3><p class="mute" style="margin:0">'+(PN.erro?esc(PN.erro):'Carregando...')+'</p></div>';
+  const P=PN.d.pessoas,apr=(P.total-(P.por.cadastrado||0));
+  const top=(o,n)=>Object.entries(o||{}).sort((a,b)=>b[1]-a[1]).slice(0,n);
+  const sw=Object.entries(P.semanas||{}).sort((a,b)=>a[0]<b[0]?-1:1).slice(-6),mx=Math.max(1,...sw.map(x=>x[1]));
+  const prev=sw.length>1?sw[sw.length-2][1]:0,cur=sw.length?sw[sw.length-1][1]:0,delta=prev?Math.round((cur-prev)/prev*100):null;
+  const bars=(arr)=>'<div class="fn">'+arr.map(([k,v])=>'<div class="r"><span title="'+esc(k)+'" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(k)+'</span><div class="b"><i style="width:'+(v/Math.max(1,arr[0][1])*100)+'%"></i></div><span class="n">'+v+'</span></div>').join('')+'</div>';
+  return '<div class="card au"><h3>Indicadores de marketing</h3><div class="kpis">'+
+    '<div><b>'+P.novos7+'</b><span>cadastros nos últimos 7 dias'+'</span></div>'+
+    '<div><b>'+P.total+'</b><span>cadastros únicos no total</span></div>'+
+    '<div><b>'+Math.round(apr/Math.max(1,P.total)*100)+'%</b><span>aprovados ('+apr+' de '+P.total+')</span></div>'+
+    '<div><b>'+pub+' de '+tot+'</b><span>posts da semana publicados</span></div></div>'+
+    '<div class="cx" style="height:110px">'+sw.map(([k,v],i)=>'<div class="'+(i===sw.length-1?'low':'')+'"><b>'+v+'</b><i style="height:'+(v/mx*80)+'%"></i><span>'+dm(k)+'</span></div>').join('')+'</div><p class="sm mute" style="margin:0">Cadastros por semana, começando na segunda; a última está em andamento.</p></div>'+
+    '<div class="card"><h3>Como conheceram a TATO</h3>'+bars(top(P.conheceu,6))+'</div>'+
+    '<div class="card"><h3>Origem do link</h3>'+bars(top(P.canal,6))+'<p class="sm mute" style="margin:0">'+P.indicados+' vieram com código de indicação. Use os links com origem em cada post para separar Instagram, LinkedIn e WhatsApp.</p></div>'+
+    '<div class="card"><h3>Estados</h3>'+bars(top(P.uf,6))+'<p class="sm mute" style="margin:0">A operação começa no Rio: cadastros fora do RJ ficam na fila.</p></div>';}
 V.marketing=()=>{const m=D.mkt,w=m.semana;
   if(MK.sel){const p=pecaOf(MK.sel);if(p){window.__cap=p.caption||'';return head(esc(p.title),esc(p.kind)+' · '+esc((p.nets||[]).join(', ')))+
     '<button class="btn" onclick="MK.sel=null;render()">‹ Voltar</button>'+
@@ -206,8 +224,9 @@ V.marketing=()=>{const m=D.mkt,w=m.semana;
     ((p.slides||[]).length?'<div class="chips" style="gap:10px">'+p.slides.map(x=>'<img src="'+esc(x)+'" alt="" style="height:360px;border-radius:12px;flex:none">').join('')+'</div>':'')+
     '<div class="card"><h3>Legenda</h3><p style="margin:0;white-space:pre-wrap">'+esc(p.caption||'—')+'</p><div class="row"><button class="btn pri" onclick="copyTxt(window.__cap)">Copiar legenda</button>'+(p.video?'<a class="btn" href="'+esc(p.video)+'" download>Baixar vídeo</a>':'')+'<span class="sm mute" id="copied"></span></div></div>'+
     (p.note?'<p class="sm mute">'+esc(p.note)+'</p>':'');}}
-  const tabs=[['semana','Esta semana'],['resultados','Resultados'],['pecas','Peças'],['linkedin','LinkedIn']];
+  const tabs=[['indicadores','Indicadores'],['semana','Esta semana'],['resultados','Resultados'],['pecas','Peças'],['linkedin','LinkedIn']];
   let h=head('Marketing',esc(w.foco))+'<div class="chips">'+tabs.map(([k,l])=>'<button class="chip" aria-pressed="'+(MK.ver===k)+'" onclick="MK.ver=\''+k+'\';render()">'+l+'</button>').join('')+'</div>';
+  if(MK.ver==='indicadores')return h+mkKpis();
   if(MK.ver==='resultados'&&m.resultados){const r=m.resultados;
     h+='<div class="card au"><h3>De onde vêm os cadastros</h3><p class="sm mute" style="margin:0 0 8px">'+esc(r.nota)+'</p>'+r.canais.map(([c,n,u])=>'<div class="it"><div style="flex:1">'+esc(c)+'</div><div class="t">'+n+'</div><span class="tag">'+u+(u===1?' útil':' úteis')+'</span></div>').join('')+'<div class="it"><div style="flex:1"><b>Total</b></div><div class="t">'+r.total[0]+'</div><span class="tag">'+r.total[1]+' úteis</span></div></div>'+
     '<div class="card"><h3>Por semana</h3>'+r.semanas.map(([w,n,u])=>'<div class="it"><span class="when">'+esc(w)+'</span><div style="flex:1">'+n+' cadastros</div><span class="tag">'+u+(u===1?' útil':' úteis')+'</span></div>').join('')+'</div>'+

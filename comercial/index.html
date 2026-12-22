@@ -1323,12 +1323,12 @@ function weekPanel(){const since=iso(new Date(Date.now()-6*864e5)),ls=DB.leads;
   const next=touched<40?'Prioridade: mais primeiros contatos (faltam '+(40-touched)+' nesta semana).':conv<8?'Prioridade: transformar contatos em conversa, com follow-up.':vis<4?'Prioridade: marcar visitas com quem está em conversa.':'Prioridade: fechar os locais visitados e marcar o início.';
   return h('div',{class:'panel'},h('h3',{text:'Esta semana'}),h('div',{class:'kgrid week'},k(touched,40,'contatos em 7 dias'),k(conv,8,'em conversa'),k(vis,4,'visitas'),k(loc,2,'locais fechados')),h('p',{class:'hint',style:'margin:0',text:next}));}
 function metaPanel(compact){const ls=sites(),tot=ls.reduce((a,l)=>a+siteProj(l),0),gap=Math.max(0,META.total-tot);
-  const wd=workdays(addDays(today(),7)>META.ate?today():addDays(today(),7),META.ate,5)||1;const need=Math.ceil(gap/(wd*4));
+  const st0=today()<'2027-01-04'?'2027-01-04':today();const wd=workdays(st0,META.ate,5)||1;const need=Math.ceil(gap/(wd*4));
   const rec=ls.filter(l=>l.stage==='gravando').length;
   return h('div',{class:'panel meta-panel'},h('h3',{text:'Meta até 27/01'}),
     h('div',{class:'meta-top'},h('b',{text:nf(tot)+' h'}),h('span',{text:'de '+nf(META.total)+' h projetadas'})),
     h('div',{class:'bar big'},h('i',{style:'width:'+Math.min(100,Math.round(tot/META.total*100))+'%'})),
-    h('p',{class:'hint',style:'margin:0',text:ls.length+(ls.length===1?' local':' locais')+' ('+rec+' gravando)'+(gap?' · faltam '+nf(gap)+' h: umas '+need+' pessoas a mais gravando 4h por dia, começando em uma semana':' · meta coberta')}),
+    h('p',{class:'hint',style:'margin:0',text:ls.length+(ls.length===1?' local':' locais')+' ('+rec+' gravando)'+(gap?' · faltam '+nf(gap)+' h: umas '+need+' pessoas a mais gravando 4h por dia, a partir de 04/01':' · meta coberta')}),
     compact?h('button',{class:'btn sm',type:'button',onclick:()=>switchTab('locais'),text:'Ver locais'}):null);}
 function simPanel(){const v={p:4,h:4,d:20,r:META.rate,mh:META.bonusH,mb:META.bonus};const out=h('div',{style:'display:flex;flex-direction:column;gap:6px'});
   const calc=()=>{const hr=v.p*v.h*v.d,two=v.p*v.h*Math.min(10,v.d/2),ok=two>=v.mh;

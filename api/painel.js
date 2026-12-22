@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
 
   const [rc, rk] = await Promise.all([
     fetch(SB + '/rest/v1/comercial_estado?id=eq.principal&select=dados,atualizado', { headers: h }),
-    fetch(SB + '/rest/v1/cadastros?select=whatsapp,etapa,created_at&limit=2000', { headers: h })
+    fetch(SB + '/rest/v1/cadastros?select=whatsapp,etapa,created_at,como_conheceu,origem,codigo_indicacao,uf&limit=2000', { headers: h })
   ]);
   const resp = { locais: null, pessoas: null };
 
@@ -59,7 +59,26 @@ module.exports = async (req, res) => {
       por[e] = (por[e] || 0) + 1;
       if ((c.created_at || '') >= semana) novos7++;
     }
-    resp.pessoas = { total: vistos.size, por, novos7 };
+    // Marketing: de onde vêm, por semana, indicações e estados (só contagens)
+    const canal = {}, conheceu = {}, uf = {}, semanas = {};
+    let indicados = 0;
+    const norm = o => {
+      const t = String(o || '').toLowerCase();
+      const m = t.match(/utm_source=([a-z0-9_-]+)/);
+      if (m) return m[1];
+      if (/indic|ref=|codigo/.test(t)) return 'indicação';
+      if (!t) return 'direto';
+      return t.split('?')[0] || 'direto';
+    };
+    const wk = iso => { const d = new Date(iso); const day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day); return d.toISOString().slice(0, 10); };
+    for (const c of vistos.values()) {
+      const k1 = norm(c.origem); canal[k1] = (canal[k1] || 0) + 1;
+      const k2 = String(c.como_conheceu || 'Não informado').trim() || 'Não informado'; conheceu[k2] = (conheceu[k2] || 0) + 1;
+      const k3 = String(c.uf || '—').toUpperCase(); uf[k3] = (uf[k3] || 0) + 1;
+      if (c.codigo_indicacao) indicados++;
+      if (c.created_at) { const w = wk(c.created_at); semanas[w] = (semanas[w] || 0) + 1; }
+    }
+    resp.pessoas = { total: vistos.size, por, novos7, canal, conheceu, uf, semanas, indicados };
   }
   return out(res, 200, resp);
 };
