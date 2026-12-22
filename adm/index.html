@@ -161,7 +161,7 @@ function renderList(){const el=$('clist');if(!el)return;const q=ST.q.toLowerCase
       [['Próximo passo',r.prox],['Cargo',r.cargo],['Canal',r.canal],['Local',r.local],['Último contato',r.ult?dm(r.ult)+'/'+r.ult.slice(2,4):''],['Notas',r.obs]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><div class="row" style="margin-top:8px">'+(mail?'<a class="btn" href="mailto:'+esc(ct)+'">E-mail</a>':'')+(tel?'<a class="btn" href="tel:'+esc(ct.replace(/[^\d+]/g,''))+'">Ligar</a>':'')+(r.link&&/^https?:/.test(r.link)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(r.link)+'">Perfil</a>':'')+(!mail&&!tel&&ct?'<span class="sm mute">'+esc(ct)+'</span>':'')+'</div></details>';}).join('')+(s.length>120?'<p class="sm mute">Mostrando 120. Use a busca.</p>':'')+'</div>';}
   el.innerHTML=out||'<p class="mute">Nada encontrado.</p>';}
 
-const MK={sel:null,ver:'indicadores'};
+const MK={sel:null,ver:'estrategia'};
 function pecaOf(id){return (D.mkt.pecas||[]).find(p=>p.id===id);}
 function thumb(p,w){const src=p.poster||(p.slides||[])[0];return src?'<img src="'+esc(src)+'" alt="" loading="lazy" style="width:'+w+'px;height:'+Math.round(w*1.25)+'px;object-fit:cover;border-radius:10px;background:var(--sunk);flex:none">':'<div style="width:'+w+'px;height:'+Math.round(w*1.25)+'px;border-radius:10px;background:var(--sunk);flex:none"></div>';}
 function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);const b=document.getElementById('copied');if(b){b.textContent='Copiado';setTimeout(()=>b.textContent='',1500);}}
@@ -224,9 +224,15 @@ V.marketing=()=>{const m=D.mkt,w=m.semana;
     ((p.slides||[]).length?'<div class="chips" style="gap:10px">'+p.slides.map(x=>'<img src="'+esc(x)+'" alt="" style="height:360px;border-radius:12px;flex:none">').join('')+'</div>':'')+
     '<div class="card"><h3>Legenda</h3><p style="margin:0;white-space:pre-wrap">'+esc(p.caption||'—')+'</p><div class="row"><button class="btn pri" onclick="copyTxt(window.__cap)">Copiar legenda</button>'+(p.video?'<a class="btn" href="'+esc(p.video)+'" download>Baixar vídeo</a>':'')+'<span class="sm mute" id="copied"></span></div></div>'+
     (p.note?'<p class="sm mute">'+esc(p.note)+'</p>':'');}}
-  const tabs=[['indicadores','Indicadores'],['busca','Busca e IA'],['semana','Esta semana'],['resultados','Resultados'],['pecas','Peças'],['linkedin','LinkedIn']];
+  const tabs=[['estrategia','Estratégia'],['indicadores','Indicadores'],['busca','Busca e IA'],['semana','Esta semana'],['resultados','Resultados'],['pecas','Peças'],['linkedin','LinkedIn']];
   let h=head('Marketing',esc(w.foco))+'<div class="chips">'+tabs.map(([k,l])=>'<button class="chip" aria-pressed="'+(MK.ver===k)+'" onclick="MK.ver=\''+k+'\';render()">'+l+'</button>').join('')+'</div>';
   if(MK.ver==='indicadores')return h+mkKpis();
+  if(MK.ver==='estrategia'&&m.estrategia){const e=m.estrategia;
+    return h+'<div class="card au"><h3>Objetivo</h3><p style="margin:0">'+esc(e.objetivo)+'</p></div>'+
+    e.canais.map(c=>'<div class="card"><h3>'+esc(c.nome)+'</h3><dl><dt>Para quem</dt><dd>'+esc(c.publico)+'</dd><dt>Papel</dt><dd>'+esc(c.papel)+'</dd><dt>Ritmo</dt><dd>'+esc(c.cadencia)+'</dd><dt>Formatos</dt><dd>'+esc(c.formatos)+'</dd></dl>'+c.pilares.map(x=>'<div class="it"><div>'+esc(x)+'</div></div>').join('')+'</div>').join('')+
+    '<div class="card"><h3>Janeiro, semana a semana</h3>'+e.calendario.map(([w,t,d])=>'<div class="it"><span class="when">'+esc(w)+'</span><div style="flex:1;min-width:0"><div class="t">'+esc(t)+'</div><div class="d">'+esc(d)+'</div></div></div>').join('')+'</div>'+
+    '<div class="card"><h3>Metas de janeiro</h3><dl>'+e.metas.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></div>'+
+    e.prontos.map((p,i)=>'<div class="card"><h3>'+esc(p.canal)+'</h3><b>'+esc(p.titulo)+'</b><p style="margin:0;white-space:pre-wrap">'+esc(p.texto)+'</p><div class="row"><button class="btn pri" onclick="copyTxt(D.mkt.estrategia.prontos['+i+'].texto)">Copiar texto</button><span class="sm mute" id="copied"></span></div></div>').join('');}
   if(MK.ver==='busca'&&m.seo){const o=m.seo,mx=Math.max(1,...o.marcas.map(x=>x[1]));
     return h+'<div class="card au"><h3>Situação</h3>'+o.status.map(([k,v])=>'<div class="it"><div style="flex:1;min-width:0"><div class="t">'+esc(k)+'</div><div class="d">'+esc(v)+'</div></div></div>').join('')+'<p class="sm mute" style="margin:0">Atualizado em '+esc(o.atualizado)+'.</p></div>'+
     '<div class="card"><h3>O que as pessoas buscam</h3>'+o.palavras.map(([k,v,n])=>'<div class="it"><div style="flex:1;min-width:0"><div>'+esc(k)+'</div><div class="d">'+esc(n)+'</div></div><div class="t" style="font-variant-numeric:tabular-nums">'+esc(v)+'</div></div>').join('')+'<p class="sm mute" style="margin:0">'+esc(o.fonte_palavras)+'</p></div>'+
