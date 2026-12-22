@@ -389,7 +389,8 @@ body.sim-showon #screen-sim .wrap{padding-top:calc(var(--safe-t) + 10px)}
   .band-in,.wrap,.screen-head-in,.sheet-top-in,.sheet-body,.actionbar-in{max-width:1120px}
   .band{padding:28px 32px 24px}
   .band h1{font-size:30px}
-  .wrap{padding:20px 32px 96px}
+  .wrap{padding:20px 32px 96px;max-width:1184px}
+  .screen-head-in{max-width:1120px}
   .screen-head{padding:28px 32px 4px}
   .chips{margin:0;padding:2px 0;flex-wrap:wrap;overflow:visible}
   .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
@@ -402,6 +403,8 @@ body.sim-showon #screen-sim .wrap{padding-top:calc(var(--safe-t) + 10px)}
   .sheet-top{padding:14px 24px}
   .sheet-body{padding:20px 24px 28px}
 }
+#quem{display:none}
+@media (min-width:900px){#quem{display:block;margin-top:auto;border:0;background:none;color:var(--muted);font-size:13px;text-align:left;padding:8px 12px}#quem:hover{color:var(--ink)}}
 @media (min-width:1400px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -666,7 +669,7 @@ const segOf=id=>SEGS.find(s=>s.id===id)||SEGS[SEGS.length-1];
 const isMobileNum=p=>{const d=phoneDigits(p);return d.length===13;};
 function dueState(l){if(!l.next||CLOSED.includes(l.stage))return null;const t=today();if(l.next<t)return 'late';if(l.next===t)return 'today';return null;}
 function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(!d.startsWith('55')&&(d.length===10||d.length===11))d='55'+d;return d;}
-function fill(body,l){let t=String(body||'');const c=(l.contact||'').trim();t=c?t.replace(/\{contato\}/g,c):t.replace(/,?\s?\{contato\}/g,'');return t.replace(/\{empresa\}/g,l.name||'sua empresa');}
+function fill(body,l){let t=String(body||'');const c=(l.contact||'').trim();t=c?t.replace(/\{contato\}/g,c):t.replace(/,?\s?\{contato\}/g,'');t=t.replace(/\{empresa\}/g,l.name||'sua empresa');const q=(window.__quem||'').trim();if(q&&!/^miguel/i.test(q)){t=t.replace(/Miguel Klein/g,q).replace(/\bMiguel\b(?=, da TATO)/g,q.split(' ')[0]);}return t;}
 const waLink=(l,msg)=>'https://wa.me/'+phoneDigits(l.phone)+'?text='+encodeURIComponent(msg||'');
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2300);}
 function initials(name){const w=String(name||'?').replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(x=>x&&x.length>2);return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase();}
@@ -1503,16 +1506,17 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sheet.hid
 #lg input{width:100%;font:inherit;font-size:17px;padding:14px;border:1px solid #e5e5ea;border-radius:12px;background:#f5f5f7;color:#1d1d1f}
 #lg button{width:100%;margin-top:10px;font:inherit;font-weight:600;font-size:17px;padding:14px;border:0;border-radius:12px;background:#1d1d1f;color:#fff}
 #lg .e{color:#b42318;min-height:22px;margin-top:10px;font-size:15px}
-#sy{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9998;font:600 12px system-ui;background:#fff;border:1px solid #e5e5ea;border-radius:999px;padding:5px 10px;color:#6e6e73;display:none}
+#sy{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9998;font:600 12px system-ui;background:#fff;border:1px solid #e5e5ea;border-radius:999px;padding:5px 10px;color:#6e6e73;display:none}
 </style>
 <div id="lg" hidden><form id="lgf"><svg viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><h2>Comercial</h2><p>Entre com a senha da Central.</p><input id="lgp" type="password" autocomplete="current-password" aria-label="Senha"><button>Entrar</button><div class="e" id="lge"></div></form></div>
+<div id="nm" hidden style="position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;padding:24px;font-family:Barlow,system-ui,sans-serif"><form id="nmf" style="width:min(360px,100%);text-align:center"><h2 style="font-size:26px;font-weight:600;margin:0 0 6px;color:#1d1d1f">Quem está usando?</h2><p style="color:#6e6e73;margin:0 0 20px">Seu nome entra nas mensagens que o app escreve.</p><input id="nmi" autocomplete="name" placeholder="Nome e sobrenome" aria-label="Seu nome" style="width:100%;font:inherit;font-size:17px;padding:14px;border:1px solid #e5e5ea;border-radius:12px;background:#f5f5f7"><button style="width:100%;margin-top:10px;font:inherit;font-weight:600;font-size:17px;padding:14px;border:0;border-radius:12px;background:#1d1d1f;color:#fff">Continuar</button></form></div>
 <div id="sy"></div>
 <script>
 (()=>{const TK='tato_adm_tok',KEY='prospeccao-rio-v1';let tok=null,last=null,timer=null,pend=false;
 try{tok=localStorage.getItem(TK);if(!tok){const a=JSON.parse(localStorage.getItem('tato_adm')||'null');if(a&&a.token)tok=a.token}}catch(e){}
 const sy=document.getElementById('sy');const badge=(t,ms)=>{sy.textContent=t;sy.style.display='block';if(ms)setTimeout(()=>sy.style.display='none',ms)};
 const api=(m,b)=>fetch('/api/comercial',{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});
-function run(){const s=document.createElement('script');s.textContent=document.getElementById('app').textContent;document.body.appendChild(s)}
+function run(){let q=null;try{q=localStorage.getItem('tato_quem')}catch(e){}if(!q){const o=document.getElementById('nm');o.hidden=false;document.getElementById('nmi').focus();document.getElementById('nmf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('nmi').value.trim();if(!v)return;try{localStorage.setItem('tato_quem',v)}catch(e){}o.hidden=true;run()};return}window.__quem=q;if(!document.getElementById('quem')){const b=document.createElement('button');b.id='quem';b.type='button';b.textContent=q+' · trocar';b.onclick=()=>{try{localStorage.removeItem('tato_quem')}catch(e){}location.reload()};document.querySelector('.tabbar').appendChild(b)}const s=document.createElement('script');s.textContent=document.getElementById('app').textContent;document.body.appendChild(s)}
 async function boot(){
  const r=await api('GET');
  if(r.status===401){try{localStorage.removeItem(TK)}catch(e){}tok=null;askLogin();return}
