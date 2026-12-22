@@ -1,2 +1,2 @@
-{"name":"TATO Central","short_name":"TATO Central","lang":"pt-BR","start_url":"/adm/","scope":"/adm/","display":"standalone","orientation":"portrait","background_color":"#F5F5F7","theme_color":"#F5F5F7",
+{"name":"TATO Central","short_name":"TATO Central","lang":"pt-BR","start_url":"/adm/","scope":"/adm/","display":"standalone","orientation":"portrait","background_color":"#FFFFFF","theme_color":"#FFFFFF",
  "icons":[{"src":"/adm/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"/adm/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
