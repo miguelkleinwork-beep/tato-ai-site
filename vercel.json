@@ -56,5 +56,11 @@
       "destination": "/comercial/",
       "permanent": false
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/ping",
+      "schedule": "0 11 * * *"
+    }
   ]
 }
