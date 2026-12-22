@@ -50,6 +50,11 @@
       "source": "/central/index.html",
       "destination": "/adm/",
       "permanent": false
+    },
+    {
+      "source": "/campo",
+      "destination": "/comercial/",
+      "permanent": false
     }
   ]
 }

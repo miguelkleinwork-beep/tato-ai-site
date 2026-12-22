@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TATO Comercial</title>
+<title>TATO Campo</title>
 <meta name="theme-color" content="#FFFFFF"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: nunca)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="TATO Campo">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="robots" content="noindex">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="/comercial/icon-180.png"><meta name="robots" content="noindex">
+
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -379,7 +379,7 @@ body.sim-showon #screen-sim .wrap{padding-top:calc(var(--safe-t) + 10px)}
 @media (min-width:900px){
   body{flex-direction:row}
   .tabbar{order:-1;width:228px;flex:none;border-top:0;border-right:1px solid var(--line);flex-direction:column;justify-content:flex-start;padding:26px 14px 20px}
-  .tabbar::before{content:"TATO  Comercial";white-space:pre;font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:.02em;padding:0 12px 22px;color:var(--ink)}
+  .tabbar::before{content:"TATO  Campo";white-space:pre;font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:.02em;padding:0 12px 22px;color:var(--ink)}
   .tabbar-in{flex-direction:column;max-width:none;gap:2px}
   .tab{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 12px;font-size:15px;border-radius:10px;letter-spacing:0}
   .tab svg{width:20px;height:20px}
@@ -1502,7 +1502,7 @@ for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>
 /* ================= boot ================= */
 save();renderLeads();switchTab('hoje');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sheet.hidden){renderLeads();if(UI.tab==='hoje')renderHoje();if(UI.tab==='locais')renderLocais();}});
-/* sw removido */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/comercial/sw.js',{scope:'/comercial/'}).catch(()=>{})}
 </script><style>
 #lg{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;padding:24px;font-family:Barlow,system-ui,sans-serif}
 #lg form{width:min(360px,100%);text-align:center}#lg svg{height:20px;margin:0 auto 26px;display:block;color:#1d1d1f}
@@ -1512,7 +1512,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sheet.hid
 #lg .e{color:#b42318;min-height:22px;margin-top:10px;font-size:15px}
 #sy{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9998;font:600 12px system-ui;background:#fff;border:1px solid #e5e5ea;border-radius:999px;padding:5px 10px;color:#6e6e73;display:none}
 </style>
-<div id="lg" hidden><form id="lgf"><svg viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><h2>Comercial</h2><p>Entre com a senha da Central.</p><input id="lgp" type="password" autocomplete="current-password" aria-label="Senha"><button>Entrar</button><div class="e" id="lge"></div></form></div>
+<div id="lg" hidden><form id="lgf"><svg viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><h2>Campo</h2><p>Entre com a senha da Central.</p><input id="lgp" type="password" autocomplete="current-password" aria-label="Senha"><button>Entrar</button><div class="e" id="lge"></div></form></div>
 <div id="nm" hidden style="position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;padding:24px;font-family:Barlow,system-ui,sans-serif"><form id="nmf" style="width:min(360px,100%);text-align:center"><h2 style="font-size:26px;font-weight:600;margin:0 0 6px;color:#1d1d1f">Quem está usando?</h2><p style="color:#6e6e73;margin:0 0 20px">Seu nome entra nas mensagens que o app escreve.</p><input id="nmi" autocomplete="name" placeholder="Nome e sobrenome" aria-label="Seu nome" style="width:100%;font:inherit;font-size:17px;padding:14px;border:1px solid #e5e5ea;border-radius:12px;background:#f5f5f7"><button style="width:100%;margin-top:10px;font:inherit;font-weight:600;font-size:17px;padding:14px;border:0;border-radius:12px;background:#1d1d1f;color:#fff">Continuar</button></form></div>
 <div id="sy"></div>
 <script>
