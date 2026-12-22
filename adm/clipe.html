@@ -173,6 +173,8 @@ $('lgo').onclick=async()=>{
   for(const j of jobs){
     n++;$('lotest').textContent=n+' de '+jobs.length;
     if(j.prompt){
+      // a Fifth Nine aceita no máximo 3 vídeos gerando ao mesmo tempo: espera abrir vaga
+      for(let w=0;w<80;w++){const pend=load().filter(k=>k.status!=='completed'&&k.status!=='failed'&&Date.now()-k.t<3600e3).length;if(pend<3)break;$('lotest').textContent=n+' de '+jobs.length+' · esperando vaga na fila';await new Promise(r=>setTimeout(r,15000));await poll();}
       const r=await fetch('/api/clipe',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify(j)});
       const d=await r.json().catch(()=>({}));
       if(r.ok){const js=load();js.unshift({id:d.id,status:d.status||'queued',prompt:(j.nome?j.nome+': ':'')+j.prompt,seconds:d.seconds,size:d.size,t:Date.now()});save(js);render();}
