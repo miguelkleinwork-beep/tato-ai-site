@@ -1,112 +1,137 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TATO · Onboarding</title><meta name="robots" content="noindex,nofollow">
+<title>TATO · Onboarding</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#141416,#f2f2f4);--mute:light-dark(#66666d,#a0a0a8);--line:light-dark(#e7e7eb,#26262b);--soft:light-dark(#f5f5f7,#161619);--acc:light-dark(#4b56d6,#9aa3ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:860px;margin:0 auto;padding:0 22px}h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(28px,4vw,38px);font-weight:600;margin-bottom:14px}h3{font-size:20px;font-weight:600}
-p{margin:0 0 14px}section{padding:56px 0;border-top:1px solid var(--line)}.n{color:var(--acc);font-weight:600;font-size:15px;display:block;margin-bottom:10px}
-a{color:var(--acc)}.m{color:var(--mute)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-#gate{position:fixed;inset:0;z-index:99;background:#0a0a0a;color:#fff;display:grid;place-items:center;padding:24px}
-#gate form{width:min(380px,100%);text-align:center}#gate .wm{height:22px;margin:0 auto 28px;color:#fff}
-#gate h2{font-size:28px;font-weight:400;margin-bottom:8px}#gate p{color:rgba(255,255,255,.65);margin:0 0 22px;font-size:16px}
-#gate input{width:100%;font:inherit;font-size:18px;text-align:center;letter-spacing:.08em;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;text-transform:uppercase}
-#gate button{width:100%;margin-top:12px;font:inherit;font-weight:600;font-size:17px;padding:14px;border:0;border-radius:10px;background:#fff;color:#1d1d1f;cursor:pointer}
-#gate .err{color:#f08a7a;min-height:22px;margin-top:10px;font-size:15px}#gate .bar{height:4px;background:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff);border-radius:2px;margin-top:28px}
+:root{color-scheme:light;--bg:#fff;--ink:#141416;--mute:#66666d;--line:#e7e7eb;--soft:#f5f5f7;--acc:#4b56d6}
+*{box-sizing:border-box;min-width:0}html{background:#fff}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.w{max-width:820px;margin:0 auto;padding:0 22px}h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(27px,4vw,36px);font-weight:600;margin-bottom:14px;text-wrap:balance}h3{font-size:19px;font-weight:600}
+p{margin:0 0 14px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:6px 0}
+section{padding:52px 0;border-top:1px solid var(--line)}.n{color:var(--acc);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:10px}
+a{color:var(--acc)}.m{color:var(--mute)}.sm{font-size:16px}
+.wm{height:17px;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#gate{position:fixed;inset:0;z-index:99;background:#fff;color:var(--ink);display:grid;place-items:center;padding:24px}
+#gate form{width:min(360px,100%);text-align:center}#gate .wm{height:22px;margin:0 auto 28px}
+#gate h2{font-size:28px;margin-bottom:6px}#gate p{color:var(--mute);margin:0 0 22px;font-size:16px}
+#gate input{width:100%;font:inherit;font-size:18px;text-align:center;letter-spacing:.08em;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-transform:uppercase}
+#gate button{width:100%;margin-top:10px;font:inherit;font-weight:600;font-size:17px;padding:14px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer}
+#gate .err{color:#b42318;min-height:22px;margin-top:10px;font-size:15px}
 body.locked{overflow:hidden}
-</style>
-<div id="gate"><form id="gf"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><h2>Onboarding</h2><p>Digite o código que você recebeu da TATO.</p><input id="gc" autocomplete="off" autocapitalize="characters" aria-label="Código de acesso" placeholder="CÓDIGO"><button>Entrar</button><div class="err" id="ge"></div><div class="bar"></div></form></div>
+
+.top{padding:22px 0}
+.intro{padding:44px 0 56px}.intro h1{font-size:clamp(34px,5.6vw,52px);font-weight:600;max-width:17ch;text-wrap:balance}
+.intro p{font-size:20px;color:var(--mute);max-width:54ch;margin-top:20px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 20px;margin-top:30px;font-size:16px;counter-reset:t}
+.toc a{text-decoration:none;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line);counter-increment:t}.toc a::before{content:counter(t) "  ";color:var(--acc);font-weight:600}
+.quote{font-size:clamp(21px,3vw,26px);line-height:1.38;font-weight:500;border-left:3px solid var(--acc);padding-left:20px;margin:26px 0}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:24px 0 8px}
+.chain div{background:var(--soft);padding:16px;font-size:16px}.chain div:first-child{border-radius:12px 0 0 12px}.chain div:last-child{border-radius:0 12px 12px 0}
+.chain b{display:block;font-size:17px}.chain span{color:var(--mute);font-size:15px;line-height:1.4;display:block;margin-top:2px}.chain .us{background:var(--ink);color:#fff}.chain .us span{color:rgba(255,255,255,.7)}
+@media(max-width:640px){.chain{grid-template-columns:minmax(0,1fr)}.chain div{border-radius:0!important}.chain div:first-child{border-radius:12px 12px 0 0!important}.chain div:last-child{border-radius:0 0 12px 12px!important}}
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}.tbl th,.tbl td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{color:var(--mute);font-weight:500;font-size:14px}
+@media(max-width:640px){.tbl thead{display:none}.tbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.tbl td{display:block;border:0;padding:2px 0}.tbl td:last-child{color:var(--mute)}}
+.unit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 10px}
+.unit div{background:var(--soft);border-radius:12px;padding:18px}.unit b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}.unit span{font-size:15px;color:var(--mute);line-height:1.45;display:block}
+@media(max-width:640px){.unit{grid-template-columns:minmax(0,1fr)}}
+.tl{position:relative;margin:26px 0 0;padding-left:28px}.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:14px;width:2px;background:var(--line)}
+.tl div{position:relative;padding-bottom:20px}.tl div::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--acc)}
+.tl div.now::before{background:var(--acc)}.tl b{display:block}.tl span{color:var(--mute);font-size:16px}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 12px}
+.need div{border:1px solid var(--line);border-radius:12px;padding:16px}.need b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.need span{color:var(--mute);font-size:15px}
+.three{display:grid;gap:10px;margin:18px 0}.three div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}.three div b{color:var(--acc)}
+@media(max-width:560px){.three div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.roles div{border:1px solid var(--line);border-radius:12px;padding:18px;font-size:16px;color:var(--mute)}.roles h3{margin-bottom:6px;color:var(--ink)}
+@media(max-width:700px){.roles{grid-template-columns:minmax(0,1fr)}}
+.rules{background:var(--soft);border-radius:12px;padding:18px 20px;margin-top:22px;font-size:16px}.rules b{display:block;margin-bottom:6px}.rules ul{margin:0}
+.read a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.read a::after{content:"↗";color:var(--mute)}.read span{grid-column:1;color:var(--mute);font-size:15px}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style></head><body>
+<div id="gate"><form id="gf"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><h2>Onboarding</h2><p>Digite o código que você recebeu da TATO.</p><input id="gc" autocomplete="off" autocapitalize="characters" aria-label="Código de acesso" placeholder="CÓDIGO"><button>Entrar</button><div class="err" id="ge"></div></form></div>
 <script>{const ok=()=>{document.getElementById('gate').remove();document.body.classList.remove('locked')};document.body.classList.add('locked');try{if(localStorage.getItem('tato_onb')==='1')ok()}catch(e){}
 document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('gc').value.trim().toUpperCase()==='TATO2026'){try{localStorage.setItem('tato_onb','1')}catch(e){}ok()}else document.getElementById('ge').textContent='Código incorreto. Confira com o Miguel.'})}</script>
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.wm{height:17px;display:block}
-.intro{padding:56px 0 64px}.intro h1{font-size:clamp(34px,5.4vw,54px);font-weight:600;max-width:18ch}
-.intro p{font-size:21px;color:var(--mute);max-width:56ch;margin-top:20px}
-.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:16px}.toc a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
-</style>
-<div class="w"><div class="top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg><span class="m" style="font-size:15px">Leitura de boas-vindas · 15 min</span></div>
-<div class="intro"><h1>Rafael, isto é o que você precisa saber para começar na TATO.</h1>
-<p>A TATO paga pessoas no Brasil para gravarem o próprio trabalho em primeira pessoa e vende esse vídeo a empresas que treinam IA e robôs. O contrato que está começando agora define se a empresa escala em janeiro.</p>
-<div class="toc"><a href="#tese">1. A tese</a><a href="#mercado">2. O mercado</a><a href="#modelo">3. Como ganhamos dinheiro</a><a href="#agora">4. O momento</a><a href="#gargalo">5. O desafio</a><a href="#voce">6. Onde você entra</a><a href="#ler">7. Para ler</a></div></div></div>
-<style>.quote{font-size:clamp(22px,3vw,28px);line-height:1.35;font-weight:500;border-left:3px solid var(--acc);padding-left:20px;margin:26px 0}</style>
-<section id="tese"><div class="w"><span class="n">1 · A tese</span>
-<h2>Robôs vão aprender trabalho físico vendo pessoas trabalhando</h2>
-<p>Modelos de linguagem aprenderam com o texto da internet. Robôs e agentes que agem no mundo físico precisam de outra coisa: ver, do ponto de vista de quem faz, como mãos de verdade trocam um pneu, montam uma peça ou preparam um prato.</p>
-<div class="quote">Esse vídeo quase não existe pronto. Alguém precisa organizar quem grava, onde grava e com que qualidade. É esse o papel da TATO.</div>
-<p>O Brasil é um bom lugar para isso: muita diversidade de ofícios, custo por hora menor que nos EUA e quase ninguém organizando essa oferta de forma profissional.</p>
+
+<div class="w"><div class="top"><svg class="wm" viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></div>
+<div class="intro"><h1>Bem-vindo, Rafael. Aqui está o que importa para começar.</h1>
+<p>A TATO paga pessoas no Brasil para gravarem o próprio trabalho, do ponto de vista de quem faz, e vende esses vídeos para empresas que treinam IA e robôs. Janeiro decide o ritmo da empresa, e você chega no meio disso.</p>
+<nav class="toc"><a href="#tese">A tese</a><a href="#mercado">O mercado</a><a href="#modelo">Como ganhamos dinheiro</a><a href="#agora">O momento</a><a href="#desafio">O desafio</a><a href="#voce">Onde você entra</a><a href="#ferramentas">Ferramentas</a><a href="#ler">Para ler</a></nav></div></div>
+
+<section id="tese"><div class="w"><span class="n">A tese</span>
+<h2>Robôs vão aprender trabalho físico vendo gente trabalhar</h2>
+<p>Os modelos de linguagem aprenderam com o texto da internet. Robôs e agentes que agem no mundo físico precisam de outra coisa: ver, pelos olhos de quem faz, como mãos de verdade trocam um pneu, montam uma peça ou preparam um prato.</p>
+<div class="quote">Esse vídeo quase não existe pronto. Alguém precisa organizar quem grava, onde grava e com que qualidade. Esse é o trabalho da TATO.</div>
+<p>O Brasil tem vantagem aqui: muitos ofícios diferentes, custo por hora menor que nos EUA e quase ninguém organizando essa oferta de forma profissional.</p>
 </div></section>
-<style>
-.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{color:var(--mute);font-weight:500;font-size:14px}
-.chain{display:flex;gap:0;margin:26px 0 8px;flex-wrap:wrap}
-.chain div{flex:1 1 150px;background:var(--soft);padding:16px;border-right:3px solid var(--bg)}.chain div:first-child{border-radius:10px 0 0 10px}.chain div:last-child{border-radius:0 10px 10px 0;border-right:0}
-.chain b{display:block}.chain span{font-size:15px;color:var(--mute)}.chain .us{background:var(--ink);color:var(--bg)}.chain .us span{color:var(--bg);opacity:.7}
-@media(max-width:600px){.chain div{border-radius:0!important;border-right:0;border-bottom:3px solid var(--bg)}}
-</style>
-<section id="mercado"><div class="w"><span class="n">2 · O mercado</span>
+
+<section id="mercado"><div class="w"><span class="n">O mercado</span>
 <h2>Quem compra, o que compra e quem mais está nisso</h2>
-<p>A cadeia tem quatro elos. Hoje a TATO vende para intermediários; o contato direto com laboratórios vem depois de ter volume.</p>
-<div class="chain"><div><b>Quem grava</b><span>Trabalhadores e autônomos</span></div><div class="us"><b>TATO</b><span>Recruta, organiza, garante qualidade</span></div><div><b>Intermediário</b><span>Empresas de dados nos EUA</span></div><div><b>Laboratório</b><span>Treina o modelo ou o robô</span></div></div>
-<table class="tbl"><thead><tr><th>Tipo de dado</th><th>O que é</th><th>Situação na TATO</th></tr></thead><tbody>
-<tr><td><b>Primeira pessoa (POV)</b></td><td>Celular na cabeça, mãos visíveis, tarefa real</td><td>Primeiro contrato grande começando em 28/12</td></tr>
-<tr><td><b>Veicular</b></td><td>Câmeras de frotas gravando a rua</td><td>Conversas com empresas de frota e telemetria</td></tr>
-<tr><td><b>Máquinas fora de estrada</b></td><td>Tratores, máquinas agrícolas, carrinhos de golfe</td><td>Pedido de comprador; montando lista de empresas</td></tr>
+<p>A cadeia tem quatro elos. Hoje a TATO vende para empresas de dados que atendem os laboratórios. Vender direto para os laboratórios vem depois, quando tivermos volume.</p>
+<div class="chain"><div><b>Quem grava</b><span>Trabalhadores e autônomos</span></div><div class="us"><b>TATO</b><span>Recruta, organiza e garante a qualidade</span></div><div><b>Empresa de dados</b><span>Compra, trata e revende, nos EUA</span></div><div><b>Laboratório</b><span>Treina o modelo ou o robô</span></div></div>
+<table class="tbl"><thead><tr><th>Tipo de vídeo</th><th>Como é</th><th>Onde a TATO está</th></tr></thead><tbody>
+<tr><td><b>Primeira pessoa</b></td><td>Celular na cabeça, mãos à vista, tarefa real</td><td>Primeiro contrato grande começando agora</td></tr>
+<tr><td><b>Veicular</b></td><td>Câmeras em carros e frotas gravando a rua</td><td>Conversas com empresas de frota</td></tr>
+<tr><td><b>Máquinas</b></td><td>Tratores, máquinas agrícolas, empilhadeiras</td><td>Pedido de comprador, mapeando empresas</td></tr>
 </tbody></table>
-<p class="m" style="margin-top:16px;font-size:16px">Quem mais paga pessoas para gravar: Hub, Humyn Labs, Clonex, Minute e as próprias empresas de robótica, como a Figure. A diferença da TATO é trabalhar com empresas e locais de trabalho de verdade, não só com quem grava em casa.</p>
+<p class="m sm" style="margin-top:18px">Outros que pagam gente para gravar: Hub, Humyn Labs, Clonex, Minute e as próprias empresas de robótica. A diferença da TATO é gravar em locais de trabalho de verdade, com empresas parceiras, e não só com quem grava em casa.</p>
 </div></section>
-<style>
-.unit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
-.unit div{background:var(--soft);border-radius:10px;padding:18px}.unit b{display:block;font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.unit span{font-size:15px;color:var(--mute)}
-.split{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:14px;font-weight:600;margin:8px 0 6px}.split i{display:flex;align-items:center;padding:0 10px;font-style:normal;white-space:nowrap}
-@media(max-width:600px){.unit{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="modelo"><div class="w"><span class="n">3 · Como ganhamos dinheiro</span>
-<h2>Cada hora aceita pelo comprador vira receita</h2>
-<p>O comprador paga por hora de vídeo aceita. A TATO paga quem gravou e o local, e fica com a diferença para cobrir equipamento, operação e margem.</p>
-<div class="unit"><div><b>Por hora</b><span>o comprador paga por hora de vídeo aceita, em dólar</span></div><div><b>R$ 20</b><span>o que quem grava recebe por hora aprovada, por Pix</span></div><div><b>A diferença</b><span>cobre equipamento, bônus do local, operação e margem</span></div></div>
-<p class="m" style="font-size:15px">Os números do contrato o Miguel mostra pessoalmente.</p>
-<p>O comprador não cobra percentual nem assinatura. Ele fornece o app de gravação, e o vídeo bruto vai direto para ele. No futuro, a TATO quer um app próprio para controlar o processo e vender para mais de um comprador.</p>
-<p><b>Regra:</b> com fornecedores e locais nunca citamos o comprador nem o preço de venda. Dizemos "empresa americana de IA".</p>
+
+<section id="modelo"><div class="w"><span class="n">Como ganhamos dinheiro</span>
+<h2>Cada hora aprovada pelo comprador vira receita</h2>
+<p>O comprador paga por hora de vídeo aprovada. A TATO paga quem gravou e o local parceiro, e fica com a diferença.</p>
+<div class="unit"><div><b>Por hora</b><span>O comprador paga em dólar por hora aprovada</span></div><div><b>R$ 20</b><span>Quem grava recebe por hora aprovada, via Pix</span></div><div><b>A diferença</b><span>Cobre equipamento, bônus do local, operação e margem</span></div></div>
+<p class="m sm">Os números do contrato o Miguel mostra pessoalmente.</p>
+<p>O comprador fornece o app de gravação e recebe o vídeo direto dele. Mais para frente, a TATO quer um app próprio para controlar o processo e vender para mais de um comprador.</p>
 </div></section>
-<style>
-.tl{position:relative;margin:28px 0 0;padding-left:26px}.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl div{position:relative;padding-bottom:20px}.tl div::before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:3px;background:var(--bg);border:2px solid var(--acc)}
-.tl div.now::before{background:var(--acc)}.tl b{display:block}.tl span{color:var(--mute);font-size:16px}
-</style>
-<section id="agora"><div class="w"><span class="n">4 · O momento</span>
-<h2>Até 2.000 horas gravadas no Brasil até 27 de janeiro</h2>
-<p>O primeiro comprador encomendou até 2.000 horas aceitas. Outros compradores já disseram que querem começar quando a TATO tiver mais de 1.000 horas entregues. Bater essa meta abre a porta para eles.</p>
+
+<section id="agora"><div class="w"><span class="n">O momento</span>
+<h2>Meta: 2.000 horas aprovadas até 27 de janeiro</h2>
+<p>O primeiro comprador encomendou até 2.000 horas. Outros já disseram que entram quando a TATO passar de 1.000 horas entregues. Bater essa meta abre a porta para eles.</p>
 <div class="tl">
-<div class="now"><b>Agora</b><span>Contrato em ajuste final, suportes de cabeça sendo comprados, demos para mostrar aos locais, cerca de 35 pessoas cadastradas no site.</span></div>
-<div><b>28/12</b><span>Acesso ao app do comprador e primeiras gravações.</span></div>
-<div><b>04/01</b><span>Empresas voltam do recesso: ativar os locais no Rio.</span></div>
-<div><b>27/01</b><span>Meta: 2.000 horas aceitas. Cerca de 65 horas por dia a partir de 28/12.</span></div>
+<div class="now"><b>Agora</b><span>Contrato em ajuste final, suportes de cabeça chegando, demos para mostrar aos locais e as primeiras dezenas de pessoas cadastradas no site.</span></div>
+<div><b>Fim de dezembro</b><span>Acesso ao app do comprador e primeiras gravações.</span></div>
+<div><b>Início de janeiro</b><span>As empresas voltam do recesso: hora de ativar os locais no Rio.</span></div>
+<div><b>27 de janeiro</b><span>2.000 horas aprovadas. Na prática, cerca de 65 horas por dia.</span></div>
 </div></div></section>
-<style>.fun div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:16px}.fun i{display:block;height:28px;border-radius:6px;background:var(--acc)}</style>
-<section id="gargalo"><div class="w"><span class="n">5 · O desafio</span>
-<h2>O gargalo não é vender. É ter gente gravando, todo dia, com qualidade</h2>
-<p>Comprador já existe. O que limita a receita é quantas horas aprovadas conseguimos produzir. Para 2.000 horas em um mês, a conta é mais ou menos esta:</p>
-<div class="fun"><div><span>~35 cadastros</span><i style="width:100%;opacity:.25"></i></div><div><span>40–60 pessoas gravando</span><i style="width:70%;opacity:.5"></i></div><div><span>8–10 locais ativos</span><i style="width:40%;opacity:.75"></i></div><div><span>~65 h aceitas por dia</span><i style="width:22%"></i></div></div>
-<p class="m" style="font-size:15px;margin-top:12px">Estimativa para orientar o esforço, não um número fechado.</p>
-<p>Três coisas decidem se a gente chega lá:</p>
-<ul><li><b>Ativação:</b> fechar locais rápido (oficinas, cozinhas, obras, limpeza) e colocar as pessoas para gravar no mesmo dia.</li><li><b>Qualidade:</b> luz, mãos visíveis e tarefa certa. Hora reprovada é hora perdida.</li><li><b>Ritmo:</b> acompanhar todo dia quem gravou, quanto foi aprovado e quem parou.</li></ul>
+
+<section id="desafio"><div class="w"><span class="n">O desafio</span>
+<h2>O gargalo não é vender. É ter gente gravando todo dia, com qualidade</h2>
+<p>Comprador já existe. O que limita a receita é quantas horas aprovadas a gente consegue produzir. Para chegar a ~65 horas por dia, precisamos de algo assim:</p>
+<div class="need"><div><b>8 a 10</b><span>locais parceiros ativos</span></div><div><b>40 a 60</b><span>pessoas gravando com frequência</span></div></div>
+<p class="m sm">É uma estimativa para orientar o esforço, não um número fechado.</p>
+<div class="three">
+<div><b>Ativação</b><span>Fechar locais rápido (oficinas, cozinhas, obras, confecções, limpeza) e colocar a equipe gravando no mesmo dia.</span></div>
+<div><b>Qualidade</b><span>Boa luz, mãos à vista e a tarefa certa. Hora reprovada é hora perdida.</span></div>
+<div><b>Ritmo</b><span>Acompanhar todo dia quem gravou, quanto foi aprovado e quem parou.</span></div>
+</div>
 </div></section>
-<style>.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.roles div{border:1px solid var(--line);border-radius:10px;padding:18px;font-size:16px}.roles h3{margin-bottom:6px}@media(max-width:700px){.roles{grid-template-columns:minmax(0,1fr)}}</style>
-<section id="voce"><div class="w"><span class="n">6 · Onde você entra</span>
-<h2>Três frentes onde você pode fazer diferença já em janeiro</h2>
-<div class="roles"><div><h3>Operação de captura</h3>Treinar quem grava, conferir qualidade e acompanhar as horas do dia.</div><div><h3>Prospecção de locais</h3>Mapear negócios no Rio, marcar demos e fechar parcerias.</div><div><h3>Dados e controle</h3>Organizar cadastros, funil e indicadores na Central da TATO.</div></div>
-<p style="margin-top:22px">Para pensar antes da conversa:</p>
-<ol><li>Por que um dono de oficina toparia ter a equipe gravando? O que faria ele dizer não?</li><li>Como garantir qualidade sem estar no local?</li><li>Que outros tipos de vídeo do Brasil uma empresa de IA compraria?</li></ol>
-<p class="m" style="font-size:16px">E como a gente trabalha: nunca chamamos nada de "piloto", falamos de forma simples com quem grava ("renda extra, hora gravada, Pix"), "a gente apoia com o equipamento", e toda pessoa que aparece no vídeo assina consentimento (LGPD).</p>
+
+<section id="voce"><div class="w"><span class="n">Onde você entra</span>
+<h2>Três frentes em que você pode fazer diferença já em janeiro</h2>
+<div class="roles"><div><h3>Captura</h3>Treinar quem grava, conferir a qualidade e acompanhar as horas do dia.</div><div><h3>Locais</h3>Mapear negócios no Rio, marcar demonstrações e fechar parcerias.</div><div><h3>Dados</h3>Manter cadastros, funil e indicadores organizados.</div></div>
+<p style="margin-top:24px">Para pensar antes da nossa conversa:</p>
+<ol><li>Por que o dono de uma oficina toparia ter a equipe gravando? O que faria ele dizer não?</li><li>Como garantir qualidade sem estar no local?</li><li>Que outros vídeos do Brasil uma empresa de IA compraria?</li></ol>
+<div class="rules"><b>Como a gente fala com locais e com quem grava</b><ul>
+<li>Simples e direto: renda extra, hora gravada, pagamento por Pix.</li>
+<li>"A gente apoia com o equipamento."</li>
+<li>Nunca citamos o comprador nem o preço de venda. Dizemos "uma empresa americana de IA".</li>
+<li>Toda pessoa que aparece no vídeo assina o consentimento (LGPD).</li>
+</ul></div>
 </div></section>
-<style>.read a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.read span{color:var(--mute);font-size:16px}footer{padding:40px 0 60px;color:var(--mute);font-size:15px}</style>
-<section id="ler"><div class="w"><span class="n">7 · Para ler</span>
+
+<section id="ferramentas"><div class="w"><span class="n">Ferramentas</span>
+<h2>Onde o trabalho acontece</h2>
+<div class="read">
+<a href="https://www.tatodata.com/comercial"><b>TATO Comercial</b><span>Funil de locais, mensagens prontas, mapa e visitas. Instale no celular.</span></a>
+<a href="https://www.tatodata.com/adm"><b>Central da TATO</b><span>Cadastros de quem quer gravar e a gestão do dia a dia.</span></a>
+</div>
+<p class="m sm" style="margin-top:14px">O Miguel passa a senha pessoalmente.</p>
+</div></section>
+
+<section id="ler"><div class="w"><span class="n">Para ler</span>
 <h2>Uma hora de leitura para chegar com contexto</h2>
-<div class="read"><a href="https://www.tatodata.com"><b>tatodata.com</b><span>Como nos apresentamos a empresas e laboratórios</span></a><a href="https://www.tatodata.com/gravar"><b>tatodata.com/gravar</b><span>O que oferecemos a quem grava</span></a><a href="https://ego4d-data.org"><b>Ego4D</b><span>O maior dataset acadêmico de vídeo em primeira pessoa</span></a><a href="https://humyn.id/autonomos"><b>Humyn Labs</b><span>Como um concorrente fala com autônomos</span></a></div></div></section>
+<div class="read"><a href="https://www.tatodata.com"><b>tatodata.com</b><span>Como nos apresentamos para empresas e laboratórios</span></a><a href="https://www.tatodata.com/gravar"><b>tatodata.com/gravar</b><span>O que oferecemos a quem grava</span></a><a href="https://ego4d-data.org"><b>Ego4D</b><span>O maior conjunto acadêmico de vídeo em primeira pessoa</span></a><a href="https://humyn.id/autonomos"><b>Humyn Labs</b><span>Um concorrente que paga pessoas para gravar</span></a></div>
+</div></section>
 <footer><div class="w">TATO DATA TECNOLOGIA LTDA · Rio de Janeiro · contato@tatodata.com</div></footer>
 </body></html>
