@@ -374,6 +374,35 @@ body.rua-fullon .tabbar{display:none}
 .sim-adj{color:var(--muted);font-size:13px}.sim-adj summary{cursor:pointer;padding:6px 0}
 body.sim-showon .tabbar,body.sim-showon #screen-sim .screen-head,body.sim-showon .sim-adj{display:none}
 body.sim-showon #screen-sim .wrap{padding-top:calc(var(--safe-t) + 10px)}
+
+/* desktop e tablet: barra lateral, conteúdo largo, ficha do lead como painel à direita */
+@media (min-width:900px){
+  body{flex-direction:row}
+  .tabbar{order:-1;width:228px;flex:none;border-top:0;border-right:1px solid var(--line);flex-direction:column;justify-content:flex-start;padding:26px 14px 20px}
+  .tabbar::before{content:"TATO  Comercial";white-space:pre;font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:.02em;padding:0 12px 22px;color:var(--ink)}
+  .tabbar-in{flex-direction:column;max-width:none;gap:2px}
+  .tab{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 12px;font-size:15px;border-radius:10px;letter-spacing:0}
+  .tab svg{width:20px;height:20px}
+  .tab:hover{background:var(--sunk);color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--sunk);color:var(--ink)}
+  #scroller{min-width:0}
+  .band-in,.wrap,.screen-head-in,.sheet-top-in,.sheet-body,.actionbar-in{max-width:1120px}
+  .band{padding:28px 32px 24px}
+  .band h1{font-size:30px}
+  .wrap{padding:20px 32px 96px}
+  .screen-head{padding:28px 32px 4px}
+  .chips{margin:0;padding:2px 0;flex-wrap:wrap;overflow:visible}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+  .card,.dcard{transition:border-color .15s,box-shadow .15s}
+  .card:hover,.dcard:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line));box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fab{right:32px;bottom:32px}
+  .sheet{left:auto;width:min(600px,100%);border-left:1px solid var(--line);box-shadow:-18px 0 40px rgba(0,0,0,.08)}
+  .sheet .sheet-body,.sheet .sheet-top-in,.sheet .actionbar-in{max-width:none}
+  .sheet-top{padding:14px 24px}
+  .sheet-body{padding:20px 24px 28px}
+}
+@media (min-width:1400px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
