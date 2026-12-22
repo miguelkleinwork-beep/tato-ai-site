@@ -67,6 +67,16 @@ video{width:100%;max-height:70vh;border-radius:12px;background:#000}
   </div>
 
   <div class="card">
+    <h3>Narração</h3>
+    <textarea id="tts" placeholder="Texto da narração em português"></textarea>
+    <div class="row">
+      <select id="voice"><option value="todas">Testar 3 vozes (onyx, echo, nova)</option><option value="onyx">Voz grave (onyx)</option><option value="echo">Voz masculina (echo)</option><option value="nova">Voz feminina (nova)</option><option value="shimmer">Voz feminina suave (shimmer)</option><option value="alloy">Neutra (alloy)</option><option value="fable">Fable</option></select>
+      <button id="gv">Gerar narração</button>
+    </div>
+    <div id="vozes"></div>
+  </div>
+
+  <div class="card">
     <h3>Clipes</h3>
     <div id="jobs"><p class="meta">Nenhum clipe ainda.</p></div>
   </div>
@@ -133,6 +143,21 @@ $('go').onclick=async()=>{
   }catch(e){aviso('Sem internet.');}
   $('go').disabled=false;
 };
+const VK='tato_vozes';
+const lv=()=>{try{return JSON.parse(localStorage.getItem(VK)||'[]')}catch(e){return[]}};
+function rv(){$('vozes').innerHTML=lv().map(v=>'<div class="job"><div class="meta">'+v.voice+(v.seg?' · '+v.seg.toFixed(1)+' s':'')+'</div><div class="p">'+v.texto.replace(/</g,'&lt;')+'</div><audio controls src="'+v.url+'" style="width:100%"></audio><a class="meta" href="'+v.url+'" target="_blank" rel="noopener">Link da narração (6 h)</a></div>').join('');}
+$('gv').onclick=async()=>{
+  const texto=$('tts').value.trim();if(texto.length<4){aviso('Escreva o texto da narração.');return;}
+  $('gv').disabled=true;aviso('');
+  for(const voice of ($('voice').value==='todas'?['onyx','echo','nova']:[$('voice').value])){
+    const r=await fetch('/api/clipe',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({tts:texto,voice})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){aviso(d.erro||('Erro '+r.status));break;}
+    const v=lv();v.unshift({voice,texto,url:d.url,seg:d.segundos,t:Date.now()});try{localStorage.setItem(VK,JSON.stringify(v.slice(0,20)))}catch(e){}
+  }
+  rv();$('gv').disabled=false;
+};
+rv();
 render();poll();setInterval(poll,15000);
 load().filter(k=>k.status==='completed'&&!k.link&&Date.now()-k.t<3600e3).forEach(k=>baixar(k.id));
 </script>

@@ -37,23 +37,39 @@ module.exports = async (req, res) => {
     let b = req.body;
     if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
     b = b || {};
-    if (b.guardar) {   // copia o MP4 pronto para o Storage do Supabase (bucket privado) e devolve um link assinado de 6 h
-      const sk = process.env.SUPABASE_SECRET_KEY;
-      if (!sk) return out(res, 503, { erro: 'Falta SUPABASE_SECRET_KEY na Vercel.' });
-      const gid = String(b.guardar).replace(/[^\w-]/g, '');
-      const v = await fetch(API + '/' + gid + '/content', { headers: h });
-      if (!v.ok) return out(res, v.status, { erro: 'Não deu para pegar o vídeo (' + v.status + ').' });
-      const buf = Buffer.from(await v.arrayBuffer());
-      const SB = 'https://yxkokflubesxvnyfnpwc.supabase.co/storage/v1';
+    const sk = process.env.SUPABASE_SECRET_KEY;
+    const SB = 'https://yxkokflubesxvnyfnpwc.supabase.co/storage/v1';
+    async function guardar(buf, nome, tipo) {   // bucket privado "clipes"; devolve link assinado de 6 h
       const sh = { apikey: sk, Authorization: 'Bearer ' + sk };
       await fetch(SB + '/bucket', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, sh), body: JSON.stringify({ id: 'clipes', name: 'clipes', public: false }) }).catch(() => {});
-      const nome = 'fifthnine/' + crypto.createHash('sha256').update(gid).digest('hex').slice(0, 16) + '.mp4';
-      const up = await fetch(SB + '/object/clipes/' + nome, { method: 'POST', headers: Object.assign({ 'Content-Type': 'video/mp4', 'x-upsert': 'true' }, sh), body: buf });
-      if (!up.ok) return out(res, 502, { erro: 'O Supabase não guardou o vídeo (' + up.status + ').' });
+      const up = await fetch(SB + '/object/clipes/' + nome, { method: 'POST', headers: Object.assign({ 'Content-Type': tipo, 'x-upsert': 'true' }, sh), body: buf });
+      if (!up.ok) throw new Error('O Supabase não guardou o arquivo (' + up.status + ').');
       const sg = await fetch(SB + '/object/sign/clipes/' + nome, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, sh), body: JSON.stringify({ expiresIn: 21600 }) });
       const sj = await sg.json().catch(() => ({}));
-      if (!sg.ok || !sj.signedURL) return out(res, 502, { erro: 'Guardou, mas não gerou o link.' });
-      return out(res, 200, { url: 'https://yxkokflubesxvnyfnpwc.supabase.co/storage/v1' + sj.signedURL, bytes: buf.length });
+      if (!sg.ok || !sj.signedURL) throw new Error('Guardou, mas não gerou o link.');
+      return SB + sj.signedURL;
+    }
+    if (b.guardar || b.tts) {
+      if (!sk) return out(res, 503, { erro: 'Falta SUPABASE_SECRET_KEY na Vercel.' });
+      try {
+        if (b.guardar) {   // copia o MP4 pronto para o Storage
+          const gid = String(b.guardar).replace(/[^\w-]/g, '');
+          const v = await fetch(API + '/' + gid + '/content', { headers: h });
+          if (!v.ok) return out(res, v.status, { erro: 'Não deu para pegar o vídeo (' + v.status + ').' });
+          const buf = Buffer.from(await v.arrayBuffer());
+          const nome = 'fifthnine/' + crypto.createHash('sha256').update(gid).digest('hex').slice(0, 16) + '.mp4';
+          return out(res, 200, { url: await guardar(buf, nome, 'video/mp4'), bytes: buf.length });
+        }
+        // narração (TTS da Fifth Nine)
+        const input = String(b.tts).trim().slice(0, 4000);
+        const voice = ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'].includes(b.voice) ? b.voice : 'onyx';
+        const speed = Math.max(0.5, Math.min(2, Number(b.speed) || 1.05));
+        const t = await fetch('https://api.fifthnine.com/v1/audio/speech', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: JSON.stringify({ model: 'tts', voice, input, response_format: 'mp3', speed }) });
+        if (!t.ok) { const e = await t.text(); return out(res, t.status, { erro: 'A Fifth Nine não gerou a voz (' + t.status + '): ' + e.slice(0, 200) }); }
+        const buf = Buffer.from(await t.arrayBuffer());
+        const nome = 'voz/' + crypto.createHash('sha256').update(voice + speed + input).digest('hex').slice(0, 16) + '.mp3';
+        return out(res, 200, { url: await guardar(buf, nome, 'audio/mpeg'), segundos: Number(t.headers.get('x-audio-duration-seconds')) || null, voice });
+      } catch (e) { return out(res, 502, { erro: e.message }); }
     }
     const prompt = String(b.prompt || '').trim().slice(0, 2000);
     if (prompt.length < 8) return out(res, 400, { erro: 'Escreva uma descrição de pelo menos 8 letras.' });
