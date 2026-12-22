@@ -63,6 +63,26 @@ nav button svg{width:22px;height:22px}nav button[aria-selected="true"]{color:var
 #login input{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px 14px;font-size:16px}
 .err{color:var(--bad);font-size:13px;min-height:18px}
 .foot{font-size:12px;color:var(--mute);text-align:center}
+
+@media (max-width:899px){nav button{font-size:10px;letter-spacing:-.01em;min-width:0;padding:4px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (min-width:900px){
+  body{flex-direction:row}
+  nav{position:static;order:-1;width:228px;flex:none;flex-direction:column;justify-content:flex-start;gap:2px;border-top:0;border-right:1px solid var(--line);padding:26px 14px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;overflow-y:auto}
+  nav::before{content:"TATO  Central";white-space:pre;font-weight:700;font-size:19px;letter-spacing:.02em;padding:0 12px 22px}
+  nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:11px 12px;border-radius:10px;color:var(--mute)}
+  nav button svg{width:20px;height:20px}
+  nav button:hover{background:var(--sunk);color:var(--ink)}
+  nav button[aria-selected="true"]{background:var(--sunk)}
+  #main{flex:1;min-width:0}
+  .wrap{max-width:1180px;padding:28px 32px 60px}
+  .wrap>.wm{display:none}
+  .chips{margin:0;padding:0;flex-wrap:wrap;overflow:visible}
+  .card{padding:18px}
+}
+@media (min-width:1150px){
+  .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+  .wrap>:not(.card),.wrap>.card.au,.wrap>.card:has(table),.wrap>.card:has(.search),.wrap>.card:only-of-type{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -95,7 +115,7 @@ const V={};
 V.hoje=()=>{const t=today(),pz=D.prazos.filter(p=>p[0]>=t).slice(0,5),mine=D.pend.filter(p=>p.status!=='Feito'&&/Miguel/.test(p.quem||'')),wait=D.pend.filter(p=>p.status==='Aguardando resposta');
   const dd=daysTo(D.meta.ate);
   return head('Central',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+
-  '<div class="card au"><h3>Contrato Memories</h3><div class="row" style="justify-content:space-between"><span class="big">'+D.meta.total.toLocaleString('pt-BR')+' h</span><span class="mute sm">até 27/01 · faltam '+dd+' dias</span></div><p class="sm mute" style="margin:0">'+esc(D.memories.status)+'</p><div class="row"><a class="btn" href="https://miguelkleinwork-beep.github.io/prospeccao-rio/">Abrir o app de campo</a><button class="btn" onclick="go(\'memories\')">Ver contrato</button></div></div>'+
+  '<div class="card au"><h3>Contrato Memories</h3><div class="row" style="justify-content:space-between"><span class="big">'+D.meta.total.toLocaleString('pt-BR')+' h</span><span class="mute sm">até 27/01 · faltam '+dd+' dias</span></div><p class="sm mute" style="margin:0">'+esc(D.memories.status)+'</p><div class="row"><a class="btn" href="/comercial/">Abrir o Comercial</a><button class="btn" onclick="go(\'memories\')">Ver contrato</button></div></div>'+
   '<div class="card"><h3>Próximos prazos</h3>'+pz.map(p=>'<div class="it"><span class="when">'+dm(p[0])+'</span><div><div class="t">'+esc(p[1])+'</div><div class="d">'+(daysTo(p[0])===0?'hoje':daysTo(p[0])===1?'amanhã':'em '+daysTo(p[0])+' dias')+'</div></div></div>').join('')+'</div>'+
   '<div class="card"><h3>Com você ('+mine.length+')</h3>'+mine.slice(0,7).map(p=>'<div class="it"><div style="flex:1"><div class="t">'+esc(p.item)+'</div>'+(p.prox?'<div class="d">'+esc(p.prox)+'</div>':'')+'</div>'+(p.quando?'<span class="tag">'+esc(p.quando)+'</span>':'')+'</div>').join('')+(mine.length>7?'<button class="btn" onclick="go(\'tarefas\')">Ver todas</button>':'')+'</div>'+
   '<div class="card"><h3>Esperando outros ('+wait.length+')</h3>'+wait.map(p=>'<div class="it"><div style="flex:1"><div class="t">'+esc(p.item)+'</div><div class="d">'+esc(p.quem||'')+'</div></div></div>').join('')+'</div>'+
