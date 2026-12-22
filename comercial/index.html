@@ -1509,13 +1509,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sheet.hid
 <div id="sy"></div>
 <script>
 (()=>{const TK='tato_adm_tok',KEY='prospeccao-rio-v1';let tok=null,last=null,timer=null,pend=false;
-try{tok=localStorage.getItem(TK)}catch(e){}
+try{tok=localStorage.getItem(TK);if(!tok){const a=JSON.parse(localStorage.getItem('tato_adm')||'null');if(a&&a.token)tok=a.token}}catch(e){}
 const sy=document.getElementById('sy');const badge=(t,ms)=>{sy.textContent=t;sy.style.display='block';if(ms)setTimeout(()=>sy.style.display='none',ms)};
 const api=(m,b)=>fetch('/api/comercial',{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});
 function run(){const s=document.createElement('script');s.textContent=document.getElementById('app').textContent;document.body.appendChild(s)}
 async function boot(){
  const r=await api('GET');
- if(r.status===401){askLogin();return}
+ if(r.status===401){try{localStorage.removeItem(TK)}catch(e){}tok=null;askLogin();return}
  const j=await r.json().catch(()=>({}));
  if(!r.ok){badge(j.erro||'Sem conexão: usando dados deste aparelho');run();return}
  if(j.dados){try{localStorage.setItem(KEY,JSON.stringify(j.dados))}catch(e){}last=j.atualizado}
