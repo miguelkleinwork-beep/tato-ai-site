@@ -16,7 +16,7 @@
 - Location: Rio de Janeiro, Brazil.
 
 ## For people who want to earn by recording (Brasil, PT)
-- [Quanto paga](https://www.tatodata.com/autonomos): autônomos, pequenos negócios e quem grava em casa recebem por hora de vídeo aprovada, por Pix. R$ 20 por hora em tarefas de trabalho e a partir de R$ 10 por hora em tarefas de casa.
+- [Quanto paga](https://www.tatodata.com/autonomos): autônomos e pequenos negócios recebem por hora de vídeo aprovada, por Pix. R$ 20 por hora em tarefas de trabalho.
 - [A TATO é confiável?](https://www.tatodata.com/confiavel): CNPJ 70.627.283/0001-81, pagamento por Pix em até 7 dias úteis, nunca cobra para participar, LGPD.
 - [Perguntas frequentes](https://www.tatodata.com/perguntas): como funciona, quanto paga, celulares aceitos, pagamento e privacidade.
 - [Guia de gravação](https://www.tatodata.com/gravar): como gravar um vídeo que é aprovado (celular na testa, mãos à vista, tarefa real).
@@ -25,7 +25,7 @@
 
 ### Key facts for contributors
 - Who: adults (18+) anywhere in Brazil who do hands-on work, at a workplace or at home. First workplace projects start in Rio de Janeiro.
-- Pay: R$ 20 per approved hour for work tasks, in every area; from R$ 10 per approved hour for household tasks. Paid by Pix within 7 business days after approval; review within 3 business days; only the bad segment is cut.
+- Pay: R$ 20 per approved hour for work tasks, in every area. Household tasks are not accepted at the moment. Paid by Pix within 7 business days after approval; review within 3 business days; only the bad segment is cut.
 - Phones accepted in current projects: iPhone 12 or newer, Samsung Galaxy S21 or newer (S line), Google Pixel 6 or newer. Other models can still sign up and are notified when a project opens for them.
 - Equipment: a head strap for the phone; TATO helps with equipment.
 - Privacy: only hands and the task are filmed; third-party faces, plates, screens and documents are blurred (LGPD); contributors can delete their videos.
@@ -42,5 +42,4 @@
 - [App que paga para gravar vídeos](https://www.tatodata.com/blog/app-que-paga-para-gravar-videos) (PT)
 - [Qual celular serve para gravar vídeos para IA](https://www.tatodata.com/blog/celular-para-gravar-videos-para-ia) (PT)
 - [Treinar IA e ganhar dinheiro no Brasil](https://www.tatodata.com/blog/treinar-ia-e-ganhar-dinheiro) (PT)
-- [Gravar tarefas domésticas para treinar IA](https://www.tatodata.com/blog/gravar-tarefas-domesticas-para-treinar-ia) (PT)
 - [Por que o trabalho manual virou a matéria-prima mais disputada da IA](https://www.tatodata.com/blog/trabalho-brasileiro-materia-prima-da-ia) (PT)

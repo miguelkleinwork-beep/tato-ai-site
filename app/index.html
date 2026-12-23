@@ -295,7 +295,7 @@ function renderOnb(){const s=OB[ob],last=ob===OB.length-1;
  ${s.consent?`<form class="consent" id="f-termo">
   <p style="font-weight:800;color:#ff8a7d;letter-spacing:.04em;font-size:13px">NUNCA GRAVE</p><div class="nogo"><span>Pessoas sem permissão</span><span>Crianças</span><span>Telas e senhas</span><span>Documentos e cartões</span><span>Placas de veículos</span><span>Banheiros e vestiários</span></div>
   <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Tenho 18 anos ou mais.</label>
-  <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Vou gravar só em casa ou onde o dono ou gerente autorizou, e peço permissão antes de filmar qualquer pessoa.</label>
+  <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Vou gravar só onde o dono ou gerente autorizou, e peço permissão antes de filmar qualquer pessoa.</label>
   <label class="chk"><input type="checkbox" required ${mine.consent?'checked':''}>Autorizo a TATO a usar e licenciar os vídeos que eu enviar, como diz o termo.</label>
   <label class="chk" style="display:grid;gap:6px;cursor:default"><span>Código de convite ou indicação (opcional)</span><input id="ref" maxlength="24" value="${esc(mine.ref||refGuess())}" placeholder="Ex.: naty ou o código da sua empresa" style="min-height:44px;background:rgba(255,255,255,.9);color:#111;border:0"></label>
   <details class="terms"><summary>Ler o termo completo</summary><div>

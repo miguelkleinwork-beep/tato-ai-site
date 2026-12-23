@@ -65,7 +65,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 
 <div id="pfBox"><p class="pfh">Como você quer participar?</p>
 <div class="pf" id="pf">
-<button type="button" data-p="sozinho" aria-pressed="false"><b>Gravo sozinho(a)</b><span>Quero gravar o meu trabalho ou tarefas de casa.</span></button>
+<button type="button" data-p="sozinho" aria-pressed="false"><b>Gravo sozinho(a)</b><span>Quero gravar o meu trabalho.</span></button>
 <button type="button" data-p="equipe" aria-pressed="false"><b>Tenho um negócio com até 20 pessoas</b><span>Eu e minha equipe gravamos as tarefas do dia a dia.</span></button>
 <button type="button" data-p="empresa" aria-pressed="false"><b>Empresa com mais de 20 pessoas</b><span>A equipe grava a operação e a empresa recebe por hora aprovada.</span></button>
 <a href="/parceiros" data-p="indicar"><b>Quero indicar e ganhar</b><span>Indique pessoas ou negócios e ganhe por hora aprovada.</span></a>
@@ -94,7 +94,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 </fieldset>
 
 <fieldset><legend>Onde você vai gravar?</legend>
-<div class="chips" data-one="onde_grava"><button type="button" data-v="trabalho">No trabalho</button><button type="button" data-v="casa">Em casa</button><button type="button" data-v="os dois">Nos dois</button></div>
+<div class="chips" data-one="onde_grava"><button type="button" data-v="trabalho">No trabalho</button></div>
 </fieldset>
 
 <fieldset><legend>Quanto tempo você tem?</legend>
@@ -138,7 +138,7 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 <script>
 {
 const SB='https://yxkokflubesxvnyfnpwc.supabase.co',KEY='sb_publishable_xuzZfFjgtQMfopmEglap4w_3xnGAJz8';
-const A=[['Elétrica, encanamento, ar-condicionado',20],['Obra',20],['Oficina mecânica',20],['Restaurante e cozinha',20],['Marcenaria',20],['Agro e jardinagem',20],['Varejo e supermercado',20],['Indústria',20],['Armazém e logística',20],['Limpeza comercial',20],['Indústria de alimentos',20],['Eventos',20],['Hotelaria',20],['Salão de beleza',20],['Pet shop',20],['Tarefas de casa',10]];
+const A=[['Elétrica, encanamento, ar-condicionado',20],['Obra',20],['Oficina mecânica',20],['Restaurante e cozinha',20],['Marcenaria',20],['Agro e jardinagem',20],['Varejo e supermercado',20],['Indústria',20],['Armazém e logística',20],['Limpeza comercial',20],['Indústria de alimentos',20],['Eventos',20],['Hotelaria',20],['Salão de beleza',20],['Pet shop',20]];
 const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const f=document.getElementById('f'),$=s=>f.querySelector(s);
 $('[name=uf]').insertAdjacentHTML('beforeend',UF.map(u=>`<option>${u}</option>`).join(''));
