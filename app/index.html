@@ -270,7 +270,7 @@ const perH=r=>brl((+r||0)*60).replace(',00','');
 const EXC={'Casa':'louca','Cozinha':'cortar','Oficina':'ferramenta','Obra':'furadeira','Armazém':'caixas'};
 const exOf=t=>t.ex||EXC[t.cat]||'cortar';
 const CATIMG={'Casa':'/app/ph/c-casa.jpg','Cozinha':'/app/ph/c-cozinha.jpg','Oficina':'/app/ph/c-oficina.jpg','Obra':'/app/ph/s-obra.jpg','Armazém':'/app/ph/c-armazem.jpg'};
-const SOON=[['Entregas de moto','/app/ph/s-entrega.jpg'],['Direção','/app/ph/s-direcao.jpg'],['Empilhadeira','/app/ph/s-empilhadeira.jpg'],['Linha de produção','/app/ph/s-esteira.jpg']];
+const SOON=[['Empilhadeira','/app/ph/s-empilhadeira.jpg'],['Linha de produção','/app/ph/s-esteira.jpg']];
 
 let db=null,assets=null,user=null,uid=null,admin=false,tasks=[],mine={items:[]},cat='Todas',cur=null,file=null,dur=0,allSubs=[],subsDocs={},rf='analise',ready=false,me=null;
 const isPanel=()=>location.hash.startsWith('#painel');
