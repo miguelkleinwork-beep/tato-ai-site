@@ -20,3 +20,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://www.tatodata.com/sitemap.xml
+Disallow: /m/
