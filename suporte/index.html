@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Manual do suporte de celular</title>
+<meta name="claude:search" content="Manual interativo da TATO para montar um suporte de celular no capacete MSA V-Gard. A pessoa gira o modelo 3D, toca em cada peça para ver o nome, a função e o link de compra, segue 10 passos animados, calcula a lista de compras e baixa os arquivos STL para impressão 3D. Visual preto e branco com detalhe lilás.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.tatodata.com/suporte"><meta property="og:image" content="https://www.tatodata.com/suporte/capa.png"><meta property="og:title" content="TATO · Manual do suporte de celular"><meta property="og:description" content="Onde vai cada peça, o que comprar e o que imprimir em 3D.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Cpath d=%27M8 25l8-18 8 18%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0a0a0a;--soft:#6e6e73;--line:#e3e3e1;--gr:linear-gradient(90deg,#a5e8ff,#b4bcff 55%,#dcc2ff)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.band{padding:clamp(64px,8vw,110px) max(4vw,20px)}.in{max-width:1200px;margin:auto}
+h1,h2,h3,p,ul,ol{margin:0}h2{font-weight:400;font-size:clamp(34px,3.8vw,48px);line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}h3{font-weight:500;font-size:20px;line-height:1.25;letter-spacing:-.01em}b{font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:16px}.tag::before{content:"";border-top:7px solid currentColor;border-left:7px solid transparent}
+a{color:inherit;text-decoration:none}button,.btn{font:500 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:1px solid #cfcfcc;background:transparent;color:inherit;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s,background .15s}
+button:hover,.btn:hover{background:#f0f0ee}.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.pri:hover{background:var(--ink);opacity:.85}
+.grd{background:var(--gr);border-color:transparent;color:var(--ink)}.grd:hover{background:var(--gr);opacity:.88}
+:focus-visible{outline:2px solid #8b7bff;outline-offset:2px}button:disabled{opacity:.35;cursor:default}
+.lead{max-width:62ch;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:#fff;height:64px;display:flex;align-items:center;gap:34px;padding:0 max(22px,2vw)}.nav svg{height:20px;display:block}.nav nav{display:flex;gap:26px;font-size:14px;font-weight:500;margin-right:auto}.nav nav a{padding:12px 0;opacity:.85}.nav .btn{min-height:40px;font-size:14px}
+.hero{margin:0 12px 12px;background:#0a0a0a;color:#f5f5f3;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:min(calc(100vh - 76px),820px);overflow:hidden}
+.hero button:hover,.hero .btn:hover{background:#262625}.hero button,.hero .btn{border-color:#3a3a39}.hero .pri,.hero .pri:hover{background:#fff;color:#0a0a0a;border-color:#fff}.hero .grd,.hero .grd:hover{background:var(--gr);color:#0a0a0a;border-color:transparent}
+.left{display:flex;flex-direction:column;padding:26px 0 18px 28px}.left h1{font-weight:400;font-size:clamp(30px,3.5vw,50px);line-height:1.08;letter-spacing:-.035em;max-width:15em}
+#stage{position:relative;flex:1;min-height:400px}#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#a1a1a0}
+.hot{position:absolute;left:0;top:0;width:30px;height:30px;min-height:0;margin:-15px;padding:0;border-radius:50%;font-size:14px;transition:opacity .2s}.hero .hot{border:1px solid #0a0a0a;background:#fff;color:#0a0a0a}.hero .hot:hover{background:#c9bbff}
+#nome{position:absolute;left:0;top:0;background:#fff;color:#0a0a0a;font-weight:500;font-size:15px;padding:5px 11px;border-radius:7px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+.zoom{position:absolute;right:16px;top:8px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:20px;background:#0a0a0acc}
+.dica{position:absolute;left:0;bottom:6px;font-size:14px;color:#a1a1a0;pointer-events:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-right:20px}
+#bar{display:flex;flex:1 1 300px;gap:4px}#bar button{flex:1;padding:0;min-width:0;border-color:transparent;background:#1d1d1c;color:#a1a1a0}#bar button.on{background:#fff;color:#0a0a0a}
+.side{display:flex;flex-direction:column;gap:12px;padding:16px;border-left:1px solid #2a2a29}
+#ficha{background:#fff;color:#0a0a0a;border-radius:12px;padding:22px;flex:1}
+@media(min-width:981px){#ficha{min-height:462px}}#ficha .k{color:var(--soft);font-size:15px}#ficha h3{font-weight:400;font-size:30px;letter-spacing:-.03em;line-height:1.12;margin:4px 0 10px}#ficha dl{margin:16px 0;border-top:1px solid var(--line)}#ficha dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}#ficha dt{color:var(--soft)}#ficha dd{margin:0;font-weight:500}
+#ficha .ac{display:grid;gap:8px;margin-top:14px}#ficha .ac .row{display:flex;flex-wrap:wrap;gap:8px}#ficha .ac .row>*{flex:1}#ficha button,#ficha .btn{border-color:#cfcfcc}#ficha button:hover{background:#f0f0ee}#ficha .pri{background:#0a0a0a;color:#fff;border-color:#0a0a0a}#ficha .grd{background:var(--gr);border-color:transparent}
+.warn{background:#f5f5f7;border-radius:8px;padding:10px 14px;margin-top:14px;font-weight:500;font-size:16px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.hero .chips button{justify-content:flex-start;text-align:left;border-color:transparent;background:#1a1a19;padding:5px 10px;font-size:14px;font-weight:400}.chips i{font-style:normal;flex:none;width:18px;color:#a1a1a0}
+.hero .chips button:hover{background:#2a2a29}.hero .chips [aria-pressed=true],.hero .chips [aria-pressed=true]:hover{background:#c9bbff;color:#0a0a0a}.chips [aria-pressed=true] i{color:inherit}
+@media(max-width:980px){.hero{display:flex;flex-direction:column;gap:12px;min-height:0;padding:20px 14px 14px}.left,.side{display:contents}#stage{flex:none;height:46vh;min-height:310px}.steps{padding:0;margin:0;order:2}#bar{flex-basis:100%;order:9}#ficha{order:1;flex:none}.chips{order:3}.zoom{right:0}}
+@media(max-width:620px){.nav{gap:18px;padding:0 16px}.nav nav{gap:16px}.nav .btn{display:none}.hero{margin:0 6px 6px}}
+</style>
+<header class="nav"><a href="https://www.tatodata.com/" aria-label="TATO, início"><svg viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a><nav><a href="#comprar">Comprar</a><a href="#imprimir">Imprimir</a><a href="#testar">Testar</a></nav><a class="btn pri" href="#imprimir">Baixar arquivos 3D</a></header>
+<main class="hero" id="modelo"><div class="left"><h1>Suporte de celular para o capacete MSA V-Gard</h1>
+<div id="stage"><div id="wait">Carregando o modelo 3D</div><div id="nome"></div><div class="zoom"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zall" aria-label="Ver tudo" title="Ver tudo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div><div class="dica">Arraste para girar. Clique em uma peça.</div></div>
+<div class="steps"><button id="play" class="pri">Ver montagem animada</button><button id="sep">Separar as peças</button><button id="prev">Voltar</button><button id="next">Próximo</button><div id="bar" role="group" aria-label="Passos"></div></div></div>
+<div class="side"><div id="ficha" aria-live="polite"></div><div class="chips" id="chips"></div></div></main>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:28px 0 12px}.qty{display:inline-flex;align-items:center;gap:8px;font-weight:500}.qty label{margin-right:6px}.qty input{width:74px;font:500 19px Barlow,system-ui;text-align:center;min-height:44px;border:1px solid #cfcfcc;border-radius:8px;background:#fff;color:var(--ink)}.qty button{width:44px;padding:0;font-size:20px}
+.item{display:grid;grid-template-columns:28px 88px minmax(0,1.6fr) minmax(0,1fr) 210px;gap:8px 20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.item:has(input:checked) .tx{opacity:.45;text-decoration:line-through}
+.item input{width:22px;height:22px;accent-color:#0a0a0a;margin:0}.item img,.item svg.th{width:88px;height:88px;border-radius:10px;background:#f5f5f7;object-fit:contain;mix-blend-mode:multiply;padding:4px}
+.item p{font-size:16px;color:var(--soft)}.qt{font-size:21px;letter-spacing:-.01em;line-height:1.25}.qt small{display:block;font-size:15px;color:var(--soft);letter-spacing:0}
+.see,.see:hover{border:0;padding:0;min-height:34px;background:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b9b9b6}
+@media(min-width:861px){.item .btn{justify-self:end}}
+.tot{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;border-top:1px solid var(--ink);padding-top:20px}.tot strong{font-weight:400;font-size:44px;letter-spacing:-.035em;line-height:1.1}
+@media(max-width:860px){.item{grid-template-columns:26px 70px minmax(0,1fr)}.item img,.item svg.th{width:70px;height:70px}.item .qt,.item .btn{grid-column:3;justify-self:start}}
+</style>
+<section class="band" id="comprar"><div class="in"><div class="tag">Lista de compras</div><h2>O que comprar</h2><p class="lead">Compre primeiro um kit só. A faixa e a garra precisam ser medidas antes de imprimir o calço.</p>
+<div class="ctl"><span class="qty"><label for="kits">Quantos kits?</label><button id="kmenos" aria-label="Menos um kit">−</button><input id="kits" type="number" inputmode="numeric" min="1" max="200" value="1"><button id="kmais" aria-label="Mais um kit">+</button></span><button id="copia">Copiar lista</button></div>
+<div id="lista"></div><div class="tot"><strong id="total"></strong><span class="lead">Sem frete, impressão, celular e capacete. Preços vistos em dezembro de 2026.</span></div>
+<p class="lead" style="margin-top:14px">Só em altura ou perto de máquina em movimento: compre também um cordão de segurança para o celular (cerca de R$ 37).</p></div></section>
+
+<style>
+#imprimir{background:#0a0a0a;color:#f5f5f3}#imprimir .tag,#imprimir>.in>.lead{color:#a1a1a0}#cpf{border-color:#3a3a39}#cpf:hover{background:#262625}
+.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 12px}.pc article,.prod>div{background:#fff;color:var(--ink);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}.pc img{width:100%;height:190px;object-fit:contain}.pc p{font-size:16px;color:var(--soft)}.pc .n{font-size:38px;letter-spacing:-.035em;line-height:1.1}.dl{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:auto;padding-top:8px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.prod pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.5 Barlow,system-ui;margin:0}.prod ol{padding-left:20px}.prod li{margin-bottom:8px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 32px);background:#0a0a0a;color:#fff;font-weight:500;padding:12px 18px;border-radius:9px;border:1px solid #3a3a39}#msg:empty{display:none}
+@media(max-width:860px){.pc,.prod{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="imprimir"><div class="in"><div class="tag">Produção</div><h2>O que imprimir em 3D</h2><p class="lead">Baixe o pacote e mande para a produção. Os arquivos STL já estão em milímetros e na posição de imprimir.</p>
+<div class="ctl"><button class="grd" id="tudo">Baixar tudo para a produção (.zip)</button><button id="cpf">Copiar a ficha</button></div><div id="msg" role="status"></div>
+<div class="pc" id="pc"></div>
+<div class="prod"><div><h3 style="margin-bottom:10px">Ficha para a produção</h3><pre id="fic"></pre></div><div><h3 style="margin-bottom:10px">Ordem certa</h3><ol><li><b>Agora:</b> 1 clipe de cada altura (16, 20 e 24 mm) e 1 protetor.</li><li><b>Quando a faixa chegar:</b> meça a placa da frente (o desenho usa 50 x 56 mm) e a garra (37 mm de largura).</li><li><b>Se baterem:</b> imprima o calço e 4 clipes da altura que serviu.</li><li><b>Se não baterem:</b> não imprima o calço. Ele precisa ser ajustado antes.</li></ol></div></div></div></section>
+
+<style>.t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:36px}.t div{border-top:1px solid var(--ink);padding-top:14px;color:var(--soft)}.t b{display:block;font-weight:400;font-size:24px;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}.reg{background:#f5f5f7;border-radius:12px;padding:clamp(24px,4vw,44px);margin-top:64px}.reg ul{padding-left:20px;margin-top:6px}.reg li{margin-bottom:8px;max-width:75ch}.reg h2{font-size:clamp(28px,3vw,36px)}@media(max-width:760px){.t{grid-template-columns:minmax(0,1fr)}}footer{border-top:1px solid var(--line);padding:26px max(4vw,20px);color:var(--soft);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer svg{height:18px;color:var(--ink);display:block}</style>
+<section class="band" id="testar"><div class="in"><div class="tag">Antes do campo</div><h2>Teste antes de usar</h2><p class="lead">Faça longe de máquinas, com um pano grosso embaixo. Se um teste falhar, o kit não vai a campo.</p><div class="t">
+<div><b>Celular na garra</b>Com as reutilizáveis fechadas, puxe o celular com 3 kgf para a frente e para os lados. Não pode se mexer.</div>
+<div><b>Clipes</b>Puxe cada clipe para baixo e para fora com 3 kgf. Não pode soltar nem trincar.</div>
+<div><b>Movimento</b>Faça 10 “sim” e 10 “não” rápidos com a cabeça. A placa pode mudar até 3 mm.</div>
+<div><b>Degrau</b>Desça um degrau alto 5 vezes. Nada pode descer nem girar.</div>
+<div><b>Imagem</b>Grave 1 minuto em 0,5x. As mãos aparecem, sem moldura nem reflexo.</div>
+<div><b>Conforto</b>Use por 30 minutos. Sem dor no pescoço nem pressão na testa.</div></div><div class="reg"><h2>Regras de segurança</h2><ul><li>Um técnico de segurança precisa aprovar por escrito o kit montado antes do uso.</li><li>Só use com o equipamento desligado. O celular, o parafuso e a mola da garra e a presilha da cinta conduzem eletricidade.</li><li>Não fure, não pinte e não cole nada no casco.</li><li>Nada foi testado fisicamente ainda. Os resultados até aqui são cálculos de computador.</li></ul></div></section>
+<footer><div class="in"><a href="https://www.tatodata.com/" aria-label="TATO"><svg viewBox="0 0 150 40" role="img" aria-label="TATO"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M6 8h22M17 8v26"/><path d="M42 34l11-26 11 26"/><path d="M76 8h22M87 8v26"/><circle cx="125" cy="21" r="12.5"/></g></svg></a><span>© 2026 TATO. Este kit não é um produto da MSA.</span><a href="mailto:contato@tatodata.com">contato@tatodata.com</a></div></footer>
+<script src="/suporte/three.min.js"></script><script src="/suporte/OrbitControls.js"></script>
+<script>{
+const B='/suporte/',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// peças: m = malhas, a = ponto do número, d = de onde a câmera olha
+const PE=[
+{id:'capacete',t:'Capacete MSA V-Gard',m:['helmet'],a:[40,-60,142],d:[.8,-1,.6],o:'Já tem',f:'Protege a cabeça. O kit só se apoia nele: nada é furado nem colado no casco.',w:'Base de tudo',z:'Aba frontal, com jugular e suspensão originais',s:3},
+{id:'faixa',g:['helmet','clipe_a','clipe_b','clipe_c','clipe_d'],t:'Faixa de cabeça',m:['strap'],a:[62,-92,22],d:[.7,-1,.35],o:'Comprar',f:'Dá a volta no capacete e leva a placa da frente, onde a garra encaixa.',w:'Em volta do capacete, com a placa no centro da frente',z:'Cerca de 40 mm de largura',s:1,b:'faixa'},
+{id:'borracha',g:['strap','clamp','clamp_top'],t:'Borrachas',m:['borracha','t1','t2','b3'],a:[0,-117,37],an:1,d:[.9,.6,.5],so:1,o:'Comprar',f:'Ajuda a placa a não escorregar no casco e o celular a não escorregar na garra.',w:'1 atrás da placa, 2 dentro da garra e 1 dobrada entre o celular e as abraçadeiras',z:'1 mm. Cortes de 50 x 55, 37 x 15 (2) e 37 x 60 mm',s:1,b:'borracha'},
+{id:'clipe',g:['helmet','strap'],t:'Clipes da borda',m:['clipe_a','clipe_b','clipe_c','clipe_d'],a:[107,-18,30],d:[1,-.35,.25],zo:1.0,fc:'clipe_a',o:'Imprimir',f:'Prendem a faixa na borda do capacete. São para impedir que ela suba e saia.',w:'Na borda, 2 de cada lado, entre as saliências',z:'65,5, 69,5 ou 73,5 x 16,4 x 18 mm',s:2,p:1},
+{id:'cinta',g:['helmet','strap','clipe_a','clipe_b','clipe_c','clipe_d','brace'],t:'Cinta de 25 mm',m:['belt'],a:[75,-84,51],d:[.75,-1,.4],o:'Comprar',f:'É a peça que mais importa para o conjunto não girar. Aperta o calço e a placa contra o capacete.',w:'Passa pela fenda do calço e por dentro dos clipes, com a presilha atrás',z:'25 mm x 1 m, sem catraca. Aperto de 4,5 kgf',s:4,b:'cinta'},
+{id:'calco',g:['helmet','strap','belt','clamp','clamp_top','hinge_screw','f1','f2'],t:'Calço de 45°',m:['brace'],a:[20,-147,72],d:[1,-.75,.45],o:'Imprimir',f:'Mantém a câmera apontada para as mãos. Se o parafuso afrouxar, é ele que segura o ângulo.',w:'Entre a placa da frente e a garra',z:'48 x 47 x 41,2 mm, com 2 furos para as abraçadeiras',s:4,p:1},
+{id:'garra',g:['helmet','strap','belt','brace','f1','f2'],t:'Garra e parafuso',m:['clamp','clamp_top','hinge_screw'],a:[10,-205,110],d:[.95,-1,.3],o:'Vem com a faixa',f:'A mola segura o celular no dia a dia.',w:'Encostada na rampa do calço e presa na placa pelo parafuso',z:'37 mm de largura. Meça a sua',s:5,b:'faixa'},
+{id:'reut',g:['helmet','strap','belt','brace','clamp','clamp_top','phone','hinge_screw'],t:'Abraçadeiras reutilizáveis',m:['r1','r2'],a:[-16,-222,104],d:[-.75,-1,.45],o:'Comprar',f:'São para impedir a garra de abrir e soltar o celular em um tranco. A trava abre para tirar o celular.',w:'2 voltas ao redor da garra e do celular, uma de cada lado do disco',z:'7,6 x 300 mm. 4 por kit, emendadas de 2 em 2. Servem em qualquer celular que a garra segurar',s:6,b:'reut'},
+{id:'f200',g:['helmet','strap','belt','brace','clamp','clamp_top','hinge_screw'],t:'Abraçadeiras de 200 mm',m:['f1','f2'],a:[20,-160,64],d:[1,-.7,.3],so2:1,o:'Comprar',f:'Prendem a garra no calço, para os dois não se separarem.',w:'Em volta da garra e pelos 2 furos do calço',z:'4,8 x 200 mm. 2 por kit',s:7,b:'f200'},
+{id:'celular',g:['helmet','strap','belt','brace','clamp','clamp_top','r1','r2','hinge_screw'],t:'Celular',m:['phone'],a:[-55,-195,68],d:[-.6,-1,.4],o:'Já tem',f:'Grava as mãos em 0,5x. A capinha é a que ele já usa.',w:'Deitado na garra, com as lentes para fora',z:'Até a largura que a garra abrir',s:8},
+{id:'prot',g:['helmet','strap','belt','brace','clamp','clamp_top','r1','r2','phone','window'],t:'Protetor da câmera',m:['shield'],a:[88,-200,100],d:[-.35,-1,.35],o:'Imprimir',f:'Segura a chapa transparente na frente das lentes. É a primeira peça a trocar depois de uma batida.',w:'Encaixa na borda de cima do celular e desliza até as lentes',z:'79,5 x 26,9 x 78,5 mm',s:9,p:1},
+{id:'chapa',g:['shield','phone','clamp','clamp_top','r1','r2'],t:'Chapa transparente',m:['window'],a:[58,-206,64],d:[-.35,-1,.35],o:'Comprar',f:'Fica na frente das lentes para poupar a câmera de respingo e batida.',w:'Entra pela fenda de cima do protetor',z:'Policarbonato de 2 mm, 68 x 68 mm',s:9,b:'chapa'}];
+// passos: m = malha:[dx,dy,dz] de onde ela chega
+const PA=[
+{t:'Cole as borrachas',x:'Cole o pedaço de 50 x 55 mm atrás da placa da faixa, nunca no casco. Cole as 2 tiras de 37 x 15 mm dentro da garra.',m:{strap:[0,0,60],borracha:[0,80,0]},h:['borracha'],d:[.8,1,.55]},
+{t:'Ponha os 4 clipes na faixa',x:'Enfie a faixa de lado na abertura de cada clipe. A boca pequena do clipe fica para baixo.',m:{clipe_a:[70,-8,-20],clipe_b:[-70,-8,-20],clipe_c:[70,20,-20],clipe_d:[-70,20,-20]},d:[.55,-1,.5]},
+{t:'Vista no capacete',x:'Deixe a placa no centro da frente. Encaixe os 4 clipes na borda, 2 de cada lado, entre as saliências.',m:{helmet:[0,0,-190]},d:[.62,-1,.42]},
+{t:'Calço e cinta',x:'Encoste o calço no meio da placa. Passe a cinta pela fenda do calço e por dentro dos clipes.',w:'Puxe a cinta até 4,5 kgf na balança de mala.',m:{brace:[0,-90,20],belt:[0,-20,130]},d:[.7,-1,.45]},
+{t:'Prenda a garra',x:'Encoste a garra na rampa do calço: ela já fica a 45°. Aperte o parafuso.',m:{clamp:[0,-80,60],clamp_top:[0,-80,60],t1:[0,-80,60],t2:[0,-80,60],hinge_screw:[90,0,0]},d:[.9,-1,.4],c:'garra'},
+{t:'Passe as reutilizáveis',x:'Emende de 2 em 2, a ponta de uma na trava da outra. Passe as 2 voltas atrás da garra, uma de cada lado do disco, e deixe abertas.',m:{r1:[-40,30,90],r2:[40,30,90]},d:[-.8,-1,.5],c:'garra'},
+{t:'Feche as de 200 mm',x:'Passe as 2 em volta da garra e pelos furos do calço. Aperte e corte a sobra.',m:{f1:[80,0,0],f2:[80,0,0]},d:[1,-.75,.35],c:'f200',k:2.2},
+{t:'Prenda o celular',x:'Celular deitado, com as lentes para fora. Ponha a borracha dobrada em 3 e aperte as 2 voltas. Deixe 8 cm de sobra, para servir em outro celular.',w:'Puxe com 3 kgf: não pode se mexer.',m:{phone:[-150,0,0],b3:[0,-70,-50]},d:[-.6,-1,.42],c:'celular'},
+{t:'Encaixe o protetor',x:'Ponha a chapa na fenda de cima. Encaixe o protetor na borda do celular e deslize até ver todas as lentes.',m:{shield:[90,0,0],window:[90,40,90]},d:[-.45,-1,.42],c:'prot',k:1.7},
+{t:'Vista e confira',x:'Ajuste a catraca e prenda a jugular. Grave 10 segundos em 0,5x e confira se as mãos aparecem.',w:'Faça os testes no fim desta página antes de usar.',m:{},d:[-.75,-1,.42]}];
+const by=Object.fromEntries(PE.map(p=>[p.id,p]));
+let step=-1,sel=null,timer=0,api=null;
+
+$('chips').innerHTML=PE.map((p,i)=>`<button data-p="${p.id}" aria-pressed="false"><i>${i+1}</i>${p.t}</button>`).join('');
+$('bar').innerHTML=PA.map((p,i)=>`<button data-s="${i}" aria-label="Passo ${i+1}: ${p.t}">${i+1}</button>`).join('');
+function ficha(){
+ const e=$('ficha');
+ if(sel){const p=by[sel],c=p.b&&CO.find(x=>x.id===p.b),d=p.p&&PC.find(x=>x.k===p.id);
+  e.innerHTML=`<div class="k">Peça ${PE.indexOf(p)+1} · ${p.o}</div><h3>${p.t}</h3><p>${p.f}</p><dl><div><dt>Onde vai</dt><dd>${p.w}</dd></div><div><dt>Medida</dt><dd>${p.z}</dd></div>${c?`<div><dt>Preço visto</dt><dd>${R(c.r)}${c.k==='manta'?', a manta':c.k?', o pacote':''}</dd></div>`:''}</dl><div class="ac">${c?`<a class="btn grd" href="${esc(c.u)}" target="_blank" rel="noopener">Comprar em ${c.l} ›</a>`:''}${d?`<div class="row">${d.a.map(a=>`<button class="grd" data-stl="${a[0]}" data-f="${a[2]}">${d.a.length>1?'STL '+a[1]:'Baixar arquivo STL'}</button>`).join('')}</div>`:''}<div class="row"><button data-ir="${p.s-1}">Ver no passo ${p.s}</button><button data-cp="${p.id}">Copiar link</button></div></div>`}
+ else if(step<0)e.innerHTML=`<div class="k">12 peças, 10 passos</div><h3>Onde vai cada coisa</h3><p>Toque em uma peça no desenho ou na lista. O desenho aproxima e mostra a função, a medida e onde comprar ou baixar.</p><p style="margin-top:10px">As linhas tracejadas mostram onde cada uma encaixa.</p><div class="ac"><button class="pri" data-ir="0">Começar pelo passo 1</button></div>`;
+ else{const s=PA[step];e.innerHTML=`<div class="k">Passo ${step+1} de ${PA.length}</div><h3>${s.t}</h3><p>${s.x}</p>${s.w?`<div class="warn">${s.w}</div>`:''}`}
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===sel));
+ document.querySelectorAll('[data-s]').forEach(b=>{b.classList.toggle('on',+b.dataset.s<=step&&!sel);b.toggleAttribute('aria-current',+b.dataset.s===step)});
+ $('prev').disabled=!sel&&step<=0;$('sep').setAttribute('aria-pressed',step<0&&!sel);$('next').disabled=!sel&&step===PA.length-1;
+}
+function stop(){clearTimeout(timer);timer=0;$('play').textContent='Ver montagem animada'}
+function go(i,anim=true){sel=null;step=Math.max(-1,Math.min(PA.length-1,i));ficha();api?.passo(step,anim)}
+function peca(id){stop();sel=sel===id?null:id;ficha();if(sel&&innerWidth<981)scrollTo({top:$('stage').getBoundingClientRect().top+scrollY-70,behavior:still?'auto':'smooth'});sel?api?.foco(by[id]):api?.passo(step,false)}
+function toca(){go(step+1);if(step<PA.length-1)timer=setTimeout(toca,4200);else timer=setTimeout(()=>{stop();api?.passo(step,false)},2500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-s],[data-ir],[data-v],[data-stl],[data-cp]');if(!b)return;const d=b.dataset;
+ if(d.stl)baixar(d.f,async()=>new Blob([(await pegar())[d.stl]]));else if(d.cp)cp(b,location.href.split('#')[0]+'#peca-'+d.cp);else if(d.p)peca(d.p);else if(d.s){stop();go(+d.s)}else if(d.ir!==undefined){stop();go(+d.ir)}else if(d.v){sel=null;peca(d.v);if(innerWidth>980)$('modelo').scrollIntoView({behavior:still?'auto':'smooth'})}});
+$('prev').onclick=()=>{stop();go(sel?step:step-1)};$('next').onclick=()=>{stop();go(sel?step:step+1)};
+$('sep').onclick=()=>{stop();go(-1)};$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Parar';go(0);timer=setTimeout(toca,4200)};
+
+// vista separada: para onde cada malha vai
+const EX={helmet:[0,0,0],strap:[0,0,95],belt:[0,0,-95],clipe_a:[55,0,0],clipe_b:[-55,0,0],clipe_c:[55,0,0],clipe_d:[-55,0,0],borracha:[0,-45,0],brace:[0,-62,-14],clamp:[0,-108,-8],clamp_top:[0,-108,-8],t1:[0,-108,-8],t2:[0,-108,-8],hinge_screw:[45,-78,-32],f1:[62,-62,50],f2:[62,-62,50],r1:[0,-105,112],r2:[0,-105,112],b3:[0,-170,-20],phone:[-20,-175,-30],shield:[62,-165,-52],window:[84,-215,-66]};
+// ---------- compras
+const R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const bal='<svg class="th" viewBox="0 0 100 100" fill="none" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"><path d="M22 30h56l6 12-6 14H22l-6-14z" fill="#eee"/><rect x="36" y="36" width="28" height="13" fill="#fff"/><path d="M50 56v12m0 0c9 0 11 14 0 14-6 0-8-4-8-7M34 30c0-16 32-16 32 0"/></svg>';
+const CO=[
+{id:'faixa',t:'Faixa de cabeça com garra',x:'Cerca de 40 mm, com tira por cima da cabeça. É a base do suporte.',i:'faixa',v:'faixa',l:'Meu Dome',u:'https://meudome.com/products/novo-suporte-de-cabeca-para-celular-meudome',r:46.9,q:n=>[n,'1 por kit']},
+{id:'cinta',t:'Cinta de poliéster 25 mm x 1 m',x:'Presilha de pressão, sem catraca. Aperta tudo no capacete.',i:'cinta',v:'cinta',l:'Casa dos Mosquetões',u:'https://www.casadosmosquetoes.com.br/www-casadosmosquetoes-com-br/correntes-e-cintas/cinta/cinta-para-amarracao-presilha-25mm',r:19.97,q:n=>[n,'1 por kit']},
+{id:'f200',t:'Abraçadeira de nylon 4,8 x 200 mm',x:'Prende a garra no calço.',i:'f200',v:'f200',l:'Amazon',u:'https://www.amazon.com.br/Abra%C3%A7adeiras-Nylon-200X4-8-Preta-100/dp/B077VL5TPW',r:14.9,k:'pacote',q:n=>[Math.ceil(n*2/100),`usa ${n*2} de ${Math.ceil(n*2/100)*100} unidades`]},
+{id:'reut',t:'Abraçadeira reutilizável 7,6 x 300 mm',x:'Com trava que abre. É para o celular não soltar da garra. A mesma para todos os celulares.',i:'reut',v:'reut',l:'Life Pesca',u:'https://www.lifepesca.com.br/camping/utensilios-domesticos/abracadeira-de-nylon-reutilizavel-hm-277-7-60x300mm-50-pecas',r:13.49,k:'pacote',q:n=>[Math.ceil(n*4/50),`usa ${n*4} de ${Math.ceil(n*4/50)*50} unidades`]},
+{id:'borracha',t:'Borracha lisa de 1 mm',x:'Corte 50 x 55 mm (1), 37 x 15 mm (2) e 37 x 60 mm (1) por kit.',i:'borr',v:'borracha',l:'Amazon',u:'https://www.amazon.com.br/Manta-Len%C3%A7ol-Borracha-Antiderrapante-Celpan/dp/B0DTJ8P597',r:32.15,k:'manta',q:n=>[Math.ceil(n/60),'80 cm x 1 m, dá para uns 60 kits']},
+{id:'chapa',t:'Policarbonato 2 mm, 68 x 68 mm',x:'Chapa da câmera. Confirme com a loja: o anúncio fala em acrílico, que quebra mais fácil.',i:'chapa',v:'chapa',l:'iSinaliza',u:'https://isinaliza.com/products/placa-de-acrilico-transparente-cristal-id',r:5.88,q:n=>[n,'1 por kit. Compre 2 a mais de reserva']},
+{id:'balanca',t:'Balança de mala',x:'Ferramenta para medir o aperto da cinta e fazer os testes.',svg:bal,l:'Amazon',u:'https://www.amazon.com.br/Balan%C3%A7a-Port%C3%A1til-Met%C3%A1lico-Refor%C3%A7ado-refor%C3%A7ada/dp/B0G3CNH5MN',r:25.9,q:()=>[1,'para todos os kits']}];
+let st={n:1,ok:{}};try{const s=JSON.parse(localStorage.getItem('suporte-v1'));if(s&&s.n)st={n:s.n,ok:s.ok||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('suporte-v1',JSON.stringify(st))}catch(e){}};
+$('lista').innerHTML=CO.map(c=>`<div class="item"><input type="checkbox" id="c-${c.id}" aria-label="Já comprei: ${c.t}">${c.svg||`<img src="${B}img/${c.i}.webp" alt="" width="92" height="92">`}<div class="tx"><h3>${c.t}</h3><p>${c.x}</p>${c.v?`<button class="see" data-v="${c.v}">Ver onde vai</button>`:''}</div><div class="qt" id="q-${c.id}"></div><a class="btn" href="${esc(c.u)}" target="_blank" rel="noopener">${c.l}</a></div>`).join('');
+const pl=(q,k)=>k?`${q} ${k}${q>1?'s':''}`:String(q);
+const ficTx=n=>`Suporte de celular para capacete: ${n} kit${n>1?'s':''}
+
+Peças
+• Clipe da borda: ${4*n} (escolher a altura 16, 20 ou 24 mm depois do teste)
+• Protetor da câmera: ${n}
+• Calço de 45°: ${n} (só depois de confirmar as medidas)
+• Para o teste: 1 clipe de cada altura
+
+Material: PETG preto fosco. ASA preto fosco para uso no sol. PLA não serve.
+Paredes: 4. Preenchimento: 100%. Camada: 0,2 mm.
+Suportes: sem suportes. Posição: como o arquivo abre. Unidade: milímetros.
+Plástico: cerca de ${(121*n).toLocaleString('pt-BR')} g, mais os clipes de teste (32 g).`;
+function calc(){let t=0;for(const c of CO){const[q,x]=c.q(st.n);t+=q*c.r;$('q-'+c.id).innerHTML=`${pl(q,c.k)} · ${R(q*c.r)}<small>${x}</small>`;$('c-'+c.id).checked=!!st.ok[c.id]}
+ $('total').textContent=`Cerca de ${R(Math.round(t)).replace(/,00$/,'')}`;$('kmenos').disabled=st.n<=1;$('fic').textContent=ficTx(st.n);
+ const N={clipe:4,prot:1,calco:1};for(const k in N)$('n-'+k).textContent=N[k]*st.n+(N[k]*st.n>1?' peças':' peça');save()}
+const setN=n=>{st.n=Math.max(1,Math.min(200,Math.round(n)||1));$('kits').value=st.n;calc()};
+$('kmenos').onclick=()=>setN(st.n-1);$('kmais').onclick=()=>setN(st.n+1);$('kits').onchange=e=>setN(+e.target.value);
+$('lista').onchange=e=>{if(e.target.id.startsWith('c-')){st.ok[e.target.id.slice(2)]=e.target.checked;save()}};
+async function cp(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=o,1800)}
+$('copia').onclick=e=>cp(e.target,`Lista de compras para ${st.n} kit${st.n>1?'s':''}\n\n`+CO.map(c=>{const[q,x]=c.q(st.n);return`• ${c.t}: ${pl(q,c.k)} (${x}), ${R(q*c.r)}\n  ${c.l}: ${c.u}`}).join('\n')+`\n\n${$('total').textContent}, sem frete`);
+
+// ---------- impressão
+const PC=[{k:'clipe',i:'clipe',v:'clipe',t:'Clipe da borda',x:'65,5, 69,5 ou 73,5 x 16,4 x 18 mm. 10 a 12 g cada. Teste as 3 alturas e use só a que encaixar.',a:[['clipe16','16 mm','Clipe 16 mm.stl'],['clipe20','20 mm','Clipe 20 mm.stl'],['clipe24','24 mm','Clipe 24 mm.stl']]},{k:'prot',i:'prot',v:'prot',t:'Protetor da câmera',x:'79,5 x 26,9 x 78,5 mm. 43 g. Pode imprimir agora.',a:[['protetor','Baixar STL','Protetor da camera.stl']]},{k:'calco',i:'calco',v:'calco',t:'Calço de 45°',x:'48 x 47 x 41,2 mm. 29 g. Só imprima depois de medir a faixa.',a:[['calco','Baixar STL','Calco de 45 graus.stl']]}];
+$('pc').innerHTML=PC.map(p=>`<article><img src="${B}img/${p.i}.webp" alt="Desenho: ${p.t}"><h3>${p.t}</h3><div class="n" id="n-${p.k}"></div><p>${p.x}</p><div class="dl">${p.a.map(a=>`<button data-stl="${a[0]}" data-f="${a[2]}">${a[1]}</button>`).join('')}<button class="see" data-v="${p.v}">Ver onde vai</button></div></article>`).join('');
+setN(st.n);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let stl=null,dl=null;
+const pegar=()=>stl||(stl=fetch(B+'pecas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>Object.fromEntries(a.map(o=>[o.id,b64(o.stl)]))).catch(e=>{stl=null;throw e}));pegar().catch(()=>{});
+const capD=Promise.resolve(window.claude?.use?.('downloads')).then(d=>dl=d||null).catch(()=>null);
+const crcT=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function zip(fs){const E=new TextEncoder(),out=[],cd=[];let off=0;const U=(...a)=>{const b=new Uint8Array(a.reduce((s,x)=>s+x[0],0)),v=new DataView(b.buffer);let p=0;for(const[l,x]of a){l===2?v.setUint16(p,x,true):v.setUint32(p,x,true);p+=l}return b};
+ const now=new Date(),dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),tm=(now.getHours()<<11)|(now.getMinutes()<<5);
+ for(const[n,d]of fs){const N=E.encode(n);let c=0xFFFFFFFF;for(const x of d)c=crcT[(c^x)&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;const h=[[2,20],[2,0x800],[2,0],[2,tm],[2,dt],[4,c],[4,d.length],[4,d.length],[2,N.length],[2,0]];
+  out.push(U([4,0x04034b50],...h),N,d);cd.push(U([4,0x02014b50],[2,20],...h,[2,0],[2,0],[2,0],[4,0],[4,off]),N);off+=30+N.length+d.length}
+ const L=cd.reduce((s,x)=>s+x.length,0);return new Blob([...out,...cd,U([4,0x06054b50],[2,0],[2,0],[2,fs.length],[2,fs.length],[4,L],[4,off],[2,0])],{type:'application/zip'})}
+window.__zip=zip;
+let mt=0;async function baixar(nome,fn){const m=$('msg');clearTimeout(mt);mt=setTimeout(()=>m.textContent='',9000);m.textContent='Preparando o arquivo';try{await capD;const data=await fn();if(!dl){if(window.claude){m.textContent='O download não funciona nesta tela. Abra o manual em tatodata.com/suporte.';return}const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);m.textContent=`Pronto: ${nome}`;return}
+ await dl.save({filename:nome,data});m.textContent=`Pronto: ${nome}`}catch(e){m.textContent=e?.code==='declined'?'Download cancelado.':'Não deu para baixar agora. Tente de novo.'}}
+$('cpf').onclick=e=>cp(e.target,ficTx(st.n));
+const pacote=async()=>{const p=await pegar(),n=st.n,E=new TextEncoder();return zip([['LEIA PRIMEIRO - ficha de producao.txt',E.encode('\ufeff'+ficTx(n).replace(/\n/g,'\r\n'))],
+ ['1 Testar primeiro/Clipe 16 mm - imprimir 1.stl',p.clipe16],['1 Testar primeiro/Clipe 20 mm - imprimir 1.stl',p.clipe20],['1 Testar primeiro/Clipe 24 mm - imprimir 1.stl',p.clipe24],['1 Testar primeiro/Protetor da camera - imprimir 1.stl',p.protetor],...(n>1?[[`2 Imprimir depois do teste/Protetor da camera - imprimir ${n-1}.stl`,p.protetor]]:[]),
+ [`2 Imprimir depois do teste/Calco de 45 graus - imprimir ${n}.stl`,p.calco],...[16,20,24].map(h=>[`2 Imprimir depois do teste/Clipe ${h} mm - imprimir ${4*n} da altura que serviu.stl`,p['clipe'+h]])])};
+window.__pacote=pacote;
+const abre=()=>{const p=by[location.hash.replace('#peca-','')];if(p&&sel!==p.id)peca(p.id)};addEventListener('hashchange',abre);ficha();abre();
+$('tudo').onclick=()=>baixar(`Suporte de celular - ${st.n} kit${st.n>1?'s':''} para producao.zip`,pacote);
+
+// ---------- 3D
+(async()=>{
+ const stage=$('stage'),wait=$('wait');let dados;
+ try{const r=await fetch(B+'cena.json');if(!r.ok)throw 0;const rd=r.body?.getReader();if(rd){const pt=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;pt.push(value);g+=value.length;wait.textContent=`Carregando o modelo 3D (${(g/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} MB)`}dados=JSON.parse(await new Blob(pt).text())}else dados=await r.json()}
+ catch(e){wait.textContent='O modelo 3D não carregou. As instruções e as listas continuam abaixo.';return}
+ let ren;try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){wait.textContent='Este aparelho não mostra 3D. As instruções e as listas continuam abaixo.';return}
+ ren.setPixelRatio(Math.min(devicePixelRatio||1,2));stage.prepend(ren.domElement);wait.remove();
+ const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,20,6000);cam.up.set(0,0,1);
+ S.add(new THREE.HemisphereLight(0xffffff,0x9a9aa2,.95));const L=new THREE.DirectionalLight(0xffffff,.35);L.position.set(500,-700,900);S.add(L);
+ const O=new THREE.OrbitControls(cam,ren.domElement);O.enableDamping=!still;O.enablePan=false;O.enableZoom=false;O.minDistance=150;O.maxDistance=2500;
+ ren.domElement.addEventListener('pointerdown',()=>O.enableZoom=true);stage.addEventListener('pointerleave',()=>O.enableZoom=false);
+ const M={},V3=THREE.Vector3,tv=new V3(),cv=new V3();
+ for(const o of dados){const p=new Int16Array(b64(o.p).buffer),q=new Int8Array(b64(o.q).buffer),g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(p,x=>x/100),3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(q,x=>x/127),3));g.computeBoundingBox();
+  const jan=o.n==='window',m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide,transparent:true,opacity:1,polygonOffset:true,polygonOffsetFactor:1.2,polygonOffsetUnits:2}));
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,o.n==='helmet'?40:28),new THREE.LineBasicMaterial({color:0x121212,transparent:true}));m.add(e);S.add(m);
+  M[o.n]={m,e,jan,on:1,op:1,of:new V3(),ex:new V3(),px:new V3(),ap:1,cor:new THREE.Color(0xffffff)}}
+ const dono={};for(const p of PE)for(const n of p.m)dono[n]=p.id;
+ const ordem={};PA.forEach((s,i)=>{for(const n in s.m)ordem[n]=i});
+ // números
+ const HT=PE.map((p,i)=>{const b=document.createElement('button');b.className='hot';b.dataset.p=p.id;b.textContent=i+1;b.setAttribute('aria-label',p.t);b.setAttribute('aria-pressed','false');stage.append(b);return{b,p,v:new V3(...p.a),q:new V3(),c:['capacete','faixa','clipe','cinta'].includes(p.id)?null:M[p.m[0]].m.geometry.boundingBox.getCenter(new V3())}});
+ let W=1,H=1,need=1,voo=null,livre=0;
+ // linhas tracejadas da vista separada
+ const TR=[],tm=new THREE.LineDashedMaterial({color:0xcfcfcc,dashSize:6,gapSize:5,transparent:true,opacity:0});for(const n of ['strap','belt','clipe_a','clipe_b','clipe_c','clipe_d','brace','clamp','hinge_screw','f2','r2','phone','window']){const c=M[n].m.geometry.boundingBox.getCenter(new V3());if(n==='strap'||n==='belt')c.y=-125;if(n==='strap')c.z=60;const g=new THREE.BufferGeometry().setFromPoints([c,c.clone().add(new V3(...EX[n]))]),l=new THREE.Line(g,tm);l.computeLineDistances();S.add(l);TR.push(l)}
+ const rh=new THREE.Raycaster();
+ const caixa=ns=>{const b=new THREE.Box3();for(const n of ns)b.union(M[n].m.geometry.boundingBox);return b.getBoundingSphere(new THREE.Sphere())};
+ const dist=r=>{const a=Math.min(1,W/H);return r/Math.sin(cam.fov*Math.PI/360)/a};
+ function voar(c,r,d,k=1){const u=new V3(...d).normalize(),p=c.clone().addScaledVector(u,Math.min(2400,Math.max(170,dist(r)*k)));voo={t0:performance.now(),dur:still?1:900,p0:cam.position.clone(),a0:O.target.clone(),p1:p,a1:c.clone()};need=1}
+ function separar(){for(const n in M){const o=M[n];o.on=1;o.ap=1;o.cor.set(0xffffff);o.t0=0;o.ex.set(...EX[n])}enq(Object.keys(M),[.85,-1,.12])}
+  function enq(ns,d){const u=new V3(...d).normalize(),dx=new V3(0,0,1).cross(u).normalize(),dy=u.clone().cross(dx),b=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(const n of ns){const o=M[n],a=o.m.geometry.attributes.position;for(let i=0;i<a.count;i+=7){tv.fromBufferAttribute(a,i).add(o.ex);[dx,dy,u].forEach((e,k)=>{const v=tv.dot(e);if(v<b[2*k])b[2*k]=v;if(v>b[2*k+1])b[2*k+1]=v})}}
+   const m=k=>(b[2*k]+b[2*k+1])/2,f=Math.tan(cam.fov*Math.PI/360),c=dx.clone().multiplyScalar(m(0)).addScaledVector(dy,m(1)).addScaledVector(u,m(2)),dd=Math.max((b[3]-b[2])/2/f/.86,(b[1]-b[0])/2/f/(W/H)/.93)+(b[5]-b[4])*.32;
+   voo={t0:performance.now(),dur:still?1:900,p0:cam.position.clone(),a0:O.target.clone(),p1:c.clone().addScaledVector(u,Math.min(2400,dd)),a1:c};need=1}
+  function passo(i,anim){if(i<0)return separar();const s=PA[i];for(const n in M)M[n].ex.set(0,0,0);
+  for(const n in M){const o=M[n],d=ordem[n];o.on=d<=i?1:0;o.cor.set(d===i&&(!s.h||s.h.includes(n))?0xb7a4ff:0xffffff);o.ap=1;if(d===i&&anim&&!still){o.of.set(...s.m[n]);o.t0=performance.now()+500;o.op=0}else if(d<=i){o.of.set(0,0,0);o.t0=0}}
+  if(s.c){const q=caixa(by[s.c].m);voar(q.center,q.radius*(s.k||1.6),s.d)}else if(i===PA.length-1)enq(Object.keys(M),s.d);else{const q=i<2?{center:new V3(0,-10,75),radius:170}:{center:new V3(8,-50,72),radius:178};voar(q.center,q.radius,s.d,.92)}}
+ function foco(p){for(const n in M){const o=M[n],eu=p.m.includes(n);o.ex.set(0,0,0);o.on=1;o.of.set(0,0,0);o.t0=0;o.cor.set(eu?0xb7a4ff:0xffffff);o.ap=eu?1:!p.g||p.g.includes(n)?.38:0}
+  const q=caixa(p.fc?[p.fc]:p.m);voar(q.center,Math.max(q.radius,26)*(p.fc?1.5:1.25),p.d)}
+ api={passo,foco};
+ // nome da peça ao lado dela
+ let rot=0;const nm=$('nome');function rotulo(t,x,y,k=1){rot=t?k:0;if(t){nm.textContent=t;const w=nm.offsetWidth;nm.style.transform=`translate(${Math.max(4,Math.min(W-w-66,x-w/2))}px,${Math.max(4,Math.min(H-60,y-16))}px)`}nm.style.opacity=t?1:0}
+ const acha=e=>{const r=ren.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const h=ray.intersectObjects(Object.values(M).filter(o=>o.on&&o.ap>.01).map(o=>o.m),false);const t=h.find(q=>Object.values(M).find(o=>o.m===q.object).ap===1)||h[0];return t&&dono[Object.keys(M).find(k=>M[k].m===t.object)]};
+ let hv=0;ren.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||sel||timer||performance.now()-hv<60)return;hv=performance.now();const id=acha(e),r=ren.domElement.getBoundingClientRect();ren.domElement.style.cursor=id?'pointer':'grab';id?rotulo(by[id].t,e.clientX-r.left,e.clientY-r.top-30,2):rot===2&&rotulo('')});ren.domElement.addEventListener('pointerleave',()=>rot===2&&rotulo(''));
+ // clique direto na peça
+ const ray=new THREE.Raycaster();let px=0,py=0;ren.domElement.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;voo=null;need=1});
+ ren.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>6)return;const id=acha(e);if(id){if(id!==sel)peca(id)}else if(sel)peca(sel)});
+ const zoom=f=>{const c=O.target.clone(),d=cam.position.clone().sub(c);d.setLength(Math.min(2400,Math.max(150,d.length()*f)));voo={t0:performance.now(),dur:still?1:260,p0:cam.position.clone(),a0:c,p1:c.clone().add(d),a1:c.clone()}};
+ $('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1.4);$('zall').onclick=()=>{stop();go(step<0?-1:PA.length-1,false)};
+ O.addEventListener('change',()=>need=1);
+ const rs=new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientHeight;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();need=1;if(ini&&!sel&&(step<0||step===PA.length-1))passo(step,false)});rs.observe(stage);
+ const ez=t=>1-Math.pow(1-t,3);let ini=0;
+ (function loop(now){requestAnimationFrame(loop);if(document.hidden||!W)return;
+  if(!ini){ini=1;W=stage.clientWidth;H=stage.clientHeight;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();sel?foco(by[sel]):passo(step,false);voo.dur=1}
+  now=performance.now();
+  if(voo){const k=Math.min(1,Math.max(0,(now-voo.t0)/voo.dur)),z=ez(k);O.target.lerpVectors(voo.a0,voo.a1,z);const r0=voo.p0.clone().sub(voo.a0),r1=voo.p1.clone().sub(voo.a1),l=r0.length()*(1-z)+r1.length()*z;r0.lerp(r1,z);if(r0.length()<1)r0.copy(r1);r0.z+=0;cam.position.copy(O.target).add(r0.setLength(l));need=1;if(k>=1)voo=null}
+  O.update();{const a=step<0&&!sel?.75:0;if(Math.abs(tm.opacity-a)>.01){tm.opacity+=(a-tm.opacity)*(still?1:.12);need=1}for(const l of TR)l.visible=tm.opacity>.02}
+  for(const n in M){const o=M[n];let k=1;if(o.t0){k=Math.min(1,Math.max(0,(now-o.t0)/1400));if(k>=1)o.t0=0;need=1}
+   if(o.px.distanceToSquared(o.ex)>.05){o.px.lerp(o.ex,still?1:.11);need=1}else o.px.copy(o.ex);
+   o.m.position.copy(o.of).multiplyScalar(1-ez(k)).add(o.px);const alv=o.on*o.ap*(o.t0?Math.min(1,k*5+(now>o.t0-450?.4:0)):1);
+   if(Math.abs(o.op-alv)>.01){o.op+=(alv-o.op)*(still?1:.16);need=1}else o.op=alv;
+   const mt=o.m.material;if(!mt.color.equals(o.cor)){mt.color.lerp(o.cor,still?1:.2);if(Math.abs(mt.color.r-o.cor.r)+Math.abs(mt.color.g-o.cor.g)+Math.abs(mt.color.b-o.cor.b)<.01)mt.color.copy(o.cor);need=1}
+   o.m.visible=o.op>.02;mt.opacity=o.op*(o.jan?(sel==='chapa'?.75:.35):1);mt.depthWrite=mt.opacity>.95;const fan=o.ap<1&&o.on;if(fan){mt.opacity*=.32;mt.depthWrite=false}o.e.material.color.set(fan?0xffffff:0x0a0a0a);o.e.material.opacity=fan?o.op*1.1:Math.min(1,o.op*1.15);o.m.renderOrder=mt.depthWrite?0:1}
+  if(!need){if(livre&&now-livre>140){livre=0;nums()}return}need=0;livre=now;ren.render(S,cam);
+  for(const h of HT){const o=M[h.p.fc||h.p.m[0]];if(step<0&&!sel&&h.c)h.q.copy(h.c);else h.q.copy(h.v);h.q.add(o.px);tv.copy(h.q).project(cam);h.x=(tv.x+1)/2*W;h.y=(1-tv.y)/2*H;h.b.style.transform=`translate(${h.x}px,${h.y}px)`;if(voo||sel){h.b.style.opacity=0;h.b.style.visibility='hidden'}}
+  if(sel){const h=HT.find(h=>h.p.id===sel);rotulo(h.p.t,h.x,h.y-30)}else if(rot===1)rotulo('')
+ })();
+ // números: só os que estão à vista e sem bater um no outro
+ function nums(){const vs=Object.values(M).filter(o=>o.m.visible).map(o=>o.m),ja=[];
+  for(const h of HT){const o=M[h.p.fc||h.p.m[0]];let ok=!sel&&!timer&&o.on&&h.x>18&&h.x<W-18&&h.y>18&&h.y<H-34&&!(h.x>W-76&&h.y<186);
+   if(ok&&!(step<0&&h.c)){cv.copy(h.q).sub(cam.position);const d=cv.length();rh.set(cam.position,cv.normalize());const t=rh.intersectObjects(vs,false)[0];if(t&&t.distance<d-9)ok=false}
+   if(ok&&ja.some(p=>Math.hypot(p.x-h.x,p.y-h.y)<31))ok=false;if(ok)ja.push(h);h.b.style.opacity=ok?1:0;h.b.style.visibility=ok?'visible':'hidden'}}
+ window.__ok=1;
+})();
+}</script>
+</body></html>
