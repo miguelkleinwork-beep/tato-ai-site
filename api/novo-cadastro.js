@@ -1,5 +1,5 @@
 // Aviso de novo cadastro (Supabase Database Webhook -> esta função).
-// Manda e-mail para o Miguel (via SMTP do Zoho) e uma mensagem no WhatsApp dele (CallMeBot).
+// Manda e-mail para o Miguel e o Rafael (via SMTP do Zoho) e uma mensagem no WhatsApp dele (CallMeBot).
 //
 // Variáveis de ambiente na Vercel:
 //   WEBHOOK_SECRET      segredo enviado pelo Supabase no cabeçalho x-webhook-secret
@@ -39,6 +39,11 @@ async function enviar({ fromName, to, replyTo, subject, text, html }) {
   return 'smtp';
 }
 const temEnvio = () => !!(process.env.ZEPTO_TOKEN || (process.env.ZOHO_SMTP_USER && process.env.ZOHO_SMTP_PASS));
+// Aviso de novo cadastro: vai sempre para o Miguel (NOTIFY_EMAIL ou o Gmail dele) e para o Rafael.
+const destinatariosAviso = () => [...new Set(
+  [...(process.env.NOTIFY_EMAIL || '').split(','), 'miguelkleinwork@gmail.com', 'rafael@tatodata.com']
+    .map(e => e.trim().toLowerCase()).filter(Boolean)
+)];
 const list = v => (Array.isArray(v) ? v.join(', ') : v || '—');
 
 module.exports = async (req, res) => {
@@ -103,7 +108,7 @@ module.exports = async (req, res) => {
       });
       await t.sendMail({
         from: `TATO avisos <${process.env.ZOHO_SMTP_USER}>`,
-        to: process.env.NOTIFY_EMAIL || 'miguelkleinwork@gmail.com',
+        to: destinatariosAviso(),
         replyTo: r.email || undefined,
         subject: assunto, text: texto, html,
       });
